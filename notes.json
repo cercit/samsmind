@@ -85,8 +85,8 @@
    "interactive-map"
   ],
   "summary": "My coin collection site displays my Numista collection on an interactive world map searchable by country, issuer, and coin.",
-  "link": "https://cercit.github.io/coins/",
-  "body": "My coin collection site\nPublic exhibition of my Numista collection\nhttps://cercit.github.io/coins/\n\nA personal numismatic collection, explorable on an interactive world map and by country, issuer and coin."
+  "link": "https://samsm.vercel.app/coins/",
+  "body": "My coin collection site\nPublic exhibition of my Numista collection\nhttps://samsm.vercel.app/coins/\n\nA personal numismatic collection, explorable on an interactive world map and by country, issuer and coin."
  },
  {
   "id": "23e49a78",
