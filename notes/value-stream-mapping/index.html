@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value stream mapping | SamsMind notes</title>
+<meta name="description" content="Value stream mapping separates touch time from queue time using observed timestamps, illustrated with a loan disbursement example.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/value-stream-mapping/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Value stream mapping">
+<meta property="og:description" content="Value stream mapping separates touch time from queue time using observed timestamps, illustrated with a loan disbursement example.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/value-stream-mapping/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/value-stream-mapping/#article","headline":"Value stream mapping","description":"Value stream mapping separates touch time from queue time using observed timestamps, illustrated with a loan disbursement example.","url":"https://samsm.vercel.app/samsmind/notes/value-stream-mapping/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/value-stream-mapping/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Six Sigma","keywords":"value-stream-mapping, loan-disbursement, process-mapping, six-sigma, lean","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Value stream mapping","item":"https://samsm.vercel.app/samsmind/notes/value-stream-mapping/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Six Sigma</nav>
+<article>
+<h1>Value stream mapping</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Six Sigma · value-stream-mapping, loan-disbursement, process-mapping, six-sigma, lean</p>
+<p class="summary">Value stream mapping separates touch time from queue time using observed timestamps, illustrated with a loan disbursement example.</p>
+
+<div class="body">
+<p>Mapping a process end to end so that <strong>touch time</strong> and <strong>queue time</strong> are visible separately. It is
+the Measure-phase tool that shows where lead time actually goes.</p>
+<h3>Worked example: a loan disbursement stream</h3>
+<p>Measure four things for each step: touch time, queue or wait time, rework rate, and work in progress
+(the backlog by ageing).</p>
+<p>In a lending disbursement, the pattern I expect is a small amount of real hands-on work sitting inside
+days of elapsed time. The usual causes are work split across teams and systems, repeated validation,
+missing documents and payment exceptions. That gap between work time and waiting time is the case
+for Lean in a lending process.</p>
+<h3>Process boxes in the disbursement stream</h3>
+<p>Pre-checklist → Agreement → Validation → Instruction → Payout → Reconcile / notify</p>
+<h3>Data collection sheet</h3>
+<p>For each process box, record <strong>actual</strong> values:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it captures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume / day</td>
+<td>Throughput</td>
+</tr>
+<tr>
+<td>Touch time</td>
+<td>Hands-on work</td>
+</tr>
+<tr>
+<td>Queue time</td>
+<td>Waiting before the box</td>
+</tr>
+<tr>
+<td>FPY / rework</td>
+<td>First-pass yield</td>
+</tr>
+<tr>
+<td>Owner / system</td>
+<td>Who and where</td>
+</tr>
+</tbody>
+</table>
+<h3>The rule that matters most</h3>
+<blockquote>
+<p><strong>Do not estimate queue time from SLA alone.</strong> Observe timestamps, ageing and actual handoffs.</p>
+</blockquote>
+<p>This is the instruction most likely to be impossible to follow — the timestamps may not exist in the
+system for every handoff. Where nothing logs a handoff, that absence is itself a finding.</p>
+<h3>Future state — controlled straight-through flow</h3>
+<p>The illustrative target design:</p>
+<ol>
+<li>Digital readiness check — prevent incomplete cases entering</li>
+<li>Single case file + e-sign — one source of truth</li>
+<li>Rules-based validation — auto-clear the standard cases</li>
+<li>Risk lane for exceptions — specialist review only where needed</li>
+<li>Payout API + confirmation — status and UTR captured</li>
+<li>Auto-reconcile + notify — close the loop same day</li>
+</ol>
+<p>Targets: same-day or defined promise · higher first-pass yield · live ageing and exception
+visibility · controls risk-based and auditable.</p>
+<h3>Kaizen plan</h3>
+<p>The future state becomes owned actions: problem → countermeasure → owner → date. Without the owner
+and the date it is a wish, not a plan.</p>
+<p>Related: [[8-Wastes]] · [[DMAIC-Roadmap]] · [[Gemba-Plant-Visit]] · [[Six-Sigma-INDEX]]</p>
+</div>
+</article>
+<section class="more">
+<h2>More on Six Sigma</h2><ul><li><a href="../choosing-a-green-belt-project/">Choosing a green belt project</a></li><li><a href="../dmaic-roadmap-15-steps/">DMAIC roadmap 15 steps</a></li><li><a href="../gemba-walk-insights-for-lending/">Gemba walk insights for lending</a></li><li><a href="../six-sigma-core-concepts/">Six sigma core concepts</a></li><li><a href="../six-sigma-for-product-management-roles/">Six sigma for product management roles</a></li><li><a href="../statistics-core-concepts/">Statistics core concepts</a></li><li><a href="../the-eight-wastes/">The eight wastes</a></li></ul>
+<a class="back" href="../../#8bd111f1">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

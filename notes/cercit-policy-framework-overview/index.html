@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cercit policy framework overview | SamsMind notes</title>
+<meta name="description" content="The cercit policy framework outlines four components, ownership, and change management to govern AI-assisted lending decisions.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/cercit-policy-framework-overview/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Cercit policy framework overview">
+<meta property="og:description" content="The cercit policy framework outlines four components, ownership, and change management to govern AI-assisted lending decisions.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/cercit-policy-framework-overview/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/cercit-policy-framework-overview/#article","headline":"Cercit policy framework overview","description":"The cercit policy framework outlines four components, ownership, and change management to govern AI-assisted lending decisions.","url":"https://samsm.vercel.app/samsmind/notes/cercit-policy-framework-overview/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/cercit-policy-framework-overview/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"cercit","keywords":"cercit, policy-framework, policy-change-management, model-risk-management, credit-policy","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Cercit policy framework overview","item":"https://samsm.vercel.app/samsmind/notes/cercit-policy-framework-overview/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › cercit</nav>
+<article>
+<h1>Cercit policy framework overview</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · cercit · cercit, policy-framework, policy-change-management, model-risk-management, credit-policy</p>
+<p class="summary">The cercit policy framework outlines four components, ownership, and change management to govern AI-assisted lending decisions.</p>
+
+<div class="body">
+<h2>cercit policy framework — overview</h2>
+<p>Status: draft for review
+Owner: Sameer Mittimani
+Created: 16 Sep 2026
+Scope: cercit Phase 1 — new car loans, salaried, single applicant, direct leads</p>
+<p>Related: [[01-Role-Policy-Manager]] · [[02-Access-Control-and-SoD]] · [[03-Policy-Change-Management]] · [[04-Model-Risk-Management]] · [[05-Credit-Policy]] · [[06-KYC-Policy]] · [[07-Policy-Gap-Register]]</p>
+<hr />
+<h3>Why this exists</h3>
+<p>cercit is built on one principle: AI assists, policy decides. That makes the policy the regulated artifact, not the model. If the rule set is the thing that actually approves or declines a loan, then how rules get changed matters more than how the model scores.</p>
+<p>Right now the system has 18 policy rules, a rate grid, and an XGBoost model — and no governed way to change any of them. <code>togglePolicyRule()</code> writes straight to <code>policy_rules.is_active</code> with no approval and no audit trail. A person who can open the Policy Rules screen can switch off the CIBIL floor, and nothing in the system records that it happened or who did it.</p>
+<p>This framework closes that, and sets up the wider policy suite a lender is expected to hold.</p>
+<h3>The four components, and what governs each</h3>
+<p>cercit separates four things that are often conflated. Each attracts a different policy owner.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Question it answers</th>
+<th>Governing policy</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document AI</td>
+<td>What does the document say?</td>
+<td>Document Verification &amp; Authenticity; Outsourcing (AWS is material outsourcing); Records Retention</td>
+<td>Operations / CIO</td>
+</tr>
+<tr>
+<td>Data &amp; Feature Engine</td>
+<td>What does the borrower's behaviour look like?</td>
+<td>Income Assessment; Account Aggregator Consent; Bureau Usage</td>
+<td>Credit Head</td>
+</tr>
+<tr>
+<td>ML Risk Model</td>
+<td>How risky is this pattern historically?</td>
+<td>[[04-Model-Risk-Management]]</td>
+<td>Chief Risk Officer</td>
+</tr>
+<tr>
+<td>Policy &amp; Decision Engine</td>
+<td>Does this qualify under approved policy?</td>
+<td>[[05-Credit-Policy]]; Delegation of Authority; Deviation &amp; Exception</td>
+<td>Credit Head, changes routed through Policy Manager</td>
+</tr>
+</tbody>
+</table>
+<p>Keeping these apart is what lets you answer an auditor's question. "The model said grade A but you declined" is only defensible if the policy that overrode it is versioned, approved, and pinned to that decision.</p>
+<h3>Module to policy map</h3>
+<p>Mapped against what is actually built, not a generic lender.</p>
+<table>
+<thead>
+<tr>
+<th>cercit module</th>
+<th>Where it lives</th>
+<th>Policies required</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apply flow, eligibility check</td>
+<td><code>/apply</code>, <code>/check-eligibility</code></td>
+<td>KYC/CDD, Data Protection &amp; Privacy, Consent Management, Fair Practices Code</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Document upload &amp; extraction</td>
+<td><code>aws/</code> Lambdas, <code>document-orchestrator.ts</code></td>
+<td>Document Verification &amp; Authenticity, Outsourcing/Vendor, Data Localisation, Records Retention</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Bureau pull &amp; parsing</td>
+<td><code>ccr-parser.ts</code>, <code>bureau_reports</code></td>
+<td>Credit Bureau Usage (CIC Act — purpose limitation, consent, no bulk pulls), Bureau Recalibration handling</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Bank statement / AA</td>
+<td><code>bank-statement-parser.ts</code>, <code>cashflow-analyzer.ts</code></td>
+<td>Account Aggregator Consent, Income Assessment, Transaction Categorisation standards</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>ML risk model</td>
+<td><code>risk-score-model.ts</code>, <code>public/models/*.onnx</code></td>
+<td>[[04-Model-Risk-Management]]</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Policy rule engine</td>
+<td><code>policy-rule-engine.ts</code>, <code>policy_rules</code></td>
+<td>[[05-Credit-Policy]], [[03-Policy-Change-Management]], Deviation &amp; Exception</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Rate grid / pricing</td>
+<td><code>rate_grid</code>, <code>employer_category_pricing</code></td>
+<td>Pricing Policy, Fair Practices Code (APR and charge disclosure)</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Officer decision, override</td>
+<td><code>fn_officer_decision</code>, <code>override_logs</code></td>
+<td>Delegation of Authority, Deviation &amp; Exception, Segregation of Duties</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Approval &amp; sanction letters</td>
+<td><code>/applications/$id/approval</code>, <code>/sanction</code></td>
+<td>Fair Practices Code, Sanction Letter standards, Adverse Action / reason communication</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Audit log</td>
+<td><code>audit_events</code>, <code>/audit-log</code></td>
+<td>Audit Trail, Records Retention, IT &amp; Information Security</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Users &amp; roles</td>
+<td><code>users</code>, <code>auth.ts</code></td>
+<td>[[02-Access-Control-and-SoD]], Know Your Employee</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>Dashboard / MIS</td>
+<td><code>/dashboard</code></td>
+<td>Risk Reporting &amp; MIS</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>Employer master</td>
+<td><code>/employers</code></td>
+<td>Employer Categorisation Policy</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>Grievance</td>
+<td>not built</td>
+<td>Grievance Redressal</td>
+<td>Must before live</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td>not built (out of Phase 1)</td>
+<td>Collections &amp; Recovery, Repossession</td>
+<td>Won't — Phase 1</td>
+</tr>
+</tbody>
+</table>
+<h3>MoSCoW for Phase 1</h3>
+<p>Phase 1 is a portfolio-grade build on synthetic data, not a licensed lender. That changes what is genuinely required <em>now</em> versus what has to exist before a single real customer is onboarded. Both columns matter — the second is what makes the build credible as a product artifact.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Needed for Phase 1 build</th>
+<th>Needed before real customers</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit Policy &amp; Underwriting</td>
+<td>Must</td>
+<td>Must</td>
+<td>Already implicit in 18 rules; needs writing down</td>
+</tr>
+<tr>
+<td>Policy Change Management</td>
+<td>Must</td>
+<td>Must</td>
+<td>The live gap — see [[07-Policy-Gap-Register]]</td>
+</tr>
+<tr>
+<td>Access Control &amp; SoD</td>
+<td>Must</td>
+<td>Must</td>
+<td>Role permissions are client-side only today</td>
+</tr>
+<tr>
+<td>Model Risk Management</td>
+<td>Must</td>
+<td>Must</td>
+<td>Model is live with no validation record</td>
+</tr>
+<tr>
+<td>KYC/AML/CFT</td>
+<td>Should</td>
+<td>Must</td>
+<td>Synthetic data now, but the flow shape must be right</td>
+</tr>
+<tr>
+<td>Data Protection &amp; Privacy</td>
+<td>Should</td>
+<td>Must</td>
+<td>PAN/mobile encryption written, not yet applied</td>
+</tr>
+<tr>
+<td>Fair Practices Code</td>
+<td>Should</td>
+<td>Must</td>
+<td>Letters already disclose rate and charges</td>
+</tr>
+<tr>
+<td>Grievance Redressal</td>
+<td>Could</td>
+<td>Must</td>
+<td>Not built</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Should</td>
+<td>Must</td>
+<td>Rate grid exists, policy does not</td>
+</tr>
+<tr>
+<td>Outsourcing / Vendor</td>
+<td>Could</td>
+<td>Must</td>
+<td>AWS + Supabase are material outsourcing</td>
+</tr>
+<tr>
+<td>Fraud Risk Management</td>
+<td>Could</td>
+<td>Must</td>
+<td><code>fraud_signals</code> table exists, unused</td>
+</tr>
+<tr>
+<td>IT &amp; Cybersecurity</td>
+<td>Could</td>
+<td>Must</td>
+<td></td>
+</tr>
+<tr>
+<td>BCP / DR</td>
+<td>Won't</td>
+<td>Must</td>
+<td></td>
+</tr>
+<tr>
+<td>Liquidity, Capital Adequacy, ALCO</td>
+<td>Won't</td>
+<td>Must (as a licensed entity)</td>
+<td>Balance-sheet policies, not system policies — out of scope for the build</td>
+</tr>
+<tr>
+<td>CSR / ESG</td>
+<td>Won't</td>
+<td>Could</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The bottom three rows are worth stating explicitly: they are real obligations for an NBFC but they have no representation in this system and never will. A build like cercit should not pretend to cover them.</p>
+<h3>Ownership and review calendar</h3>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Owner role</th>
+<th>Approver</th>
+<th>Review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit Policy &amp; rule thresholds</td>
+<td>Policy Manager (author)</td>
+<td>Credit Head / Risk Committee</td>
+<td>Annual + on trigger</td>
+</tr>
+<tr>
+<td>Rate grid / pricing</td>
+<td>Policy Manager (author)</td>
+<td>Credit Head + CFO</td>
+<td>Quarterly</td>
+</tr>
+<tr>
+<td>Model Risk</td>
+<td>Model owner</td>
+<td>CRO / Risk Committee</td>
+<td>Annual + on drift breach</td>
+</tr>
+<tr>
+<td>KYC/AML</td>
+<td>Compliance Officer (MLRO)</td>
+<td>Board</td>
+<td>Annual</td>
+</tr>
+<tr>
+<td>Access &amp; SoD</td>
+<td>Admin</td>
+<td>Compliance</td>
+<td>Semi-annual access review</td>
+</tr>
+<tr>
+<td>Data Protection</td>
+<td>DPO / Legal</td>
+<td>Board</td>
+<td>Annual</td>
+</tr>
+<tr>
+<td>Fair Practices Code</td>
+<td>Business Head</td>
+<td>Board</td>
+<td>Bi-annual</td>
+</tr>
+</tbody>
+</table>
+<p>Ad-hoc review triggers, any policy: a regulatory change, a material incident (fraud, breach, mass decline), a model drift breach, a new product or segment, or an audit finding.</p>
+<h3>The one structural decision</h3>
+<p>Everything else follows from this: <strong>a Policy Manager must be able to author a policy change but never to activate one alone.</strong></p>
+<p>Giving one role unilateral write access to the rule engine creates a larger blast radius than any underwriter has. An underwriter can mis-decide one case. A policy change mis-applied silently re-decides every case after it. So the role gets authoring rights plus a mandatory second approver, effective dating, and a full version history — see [[03-Policy-Change-Management]].</p>
+<h3>Open questions</h3>
+<ol>
+<li>Does the Policy Manager sit under Credit or under Risk? Under Risk gives better independence from the sales-side pressure to loosen rules; under Credit gives faster turnaround. Recommendation: Risk, with a service-level commitment on turnaround so Credit does not lose speed.</li>
+<li>Who is the second approver when the change is small (a fee, a display label) versus material (a bureau cut-off)? A single approval path for both will get bypassed. See the change-tiering proposal in [[03-Policy-Change-Management]].</li>
+<li>Should a model version promotion follow the same workflow as a rule change? They have different risk shapes but the same need for a sign-off record.</li>
+</ol>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../credit-policy-for-cercit-phase-1/">Credit policy for cercit Phase 1</a></li><li><a href="../policy-change-management-sop-for-cercit-credit-appraisal/">Policy change management SOP for cercit credit appraisal</a></li><li><a href="../cercit-lending-platform-blueprint/">Cercit lending platform blueprint</a></li></ul><h2>More on cercit</h2><ul><li><a href="../access-control-and-segregation-of-duties/">Access control and segregation of duties</a></li><li><a href="../ai-powered-credit-appraisal-system-for-new-vehicle-finance/">AI-powered credit appraisal system for new vehicle finance</a></li><li><a href="../cercit-core-rule-ai-assists-appraisal-policy-decides-humans-handle/">Cercit core rule: AI assists appraisal, policy decides, humans handle exceptions</a></li><li><a href="../cercit-phase-1-kyc-policy/">Cercit phase 1 KYC policy</a></li><li><a href="../kyc-norms-in-india/">KYC norms in India</a></li><li><a href="../lending-and-compliance-glossary/">Lending and compliance glossary</a></li><li><a href="../model-risk-management-for-cercit-risk-v1/">Model risk management for cercit-risk-v1</a></li><li><a href="../platform-architecture-for-cercit-lending-platform/">Platform architecture for cercit lending platform</a></li></ul>
+<a class="back" href="../../#7a0b0cae">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

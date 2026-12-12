@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model risk management for cercit-risk-v1 | SamsMind notes</title>
+<meta name="description" content="Model risk management for cercit-risk-v1 outlines scope, gaps, and required actions before deploying the XGBoost credit model.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/model-risk-management-for-cercit-risk-v1/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Model risk management for cercit-risk-v1">
+<meta property="og:description" content="Model risk management for cercit-risk-v1 outlines scope, gaps, and required actions before deploying the XGBoost credit model.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/model-risk-management-for-cercit-risk-v1/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/model-risk-management-for-cercit-risk-v1/#article","headline":"Model risk management for cercit-risk-v1","description":"Model risk management for cercit-risk-v1 outlines scope, gaps, and required actions before deploying the XGBoost credit model.","url":"https://samsm.vercel.app/samsmind/notes/model-risk-management-for-cercit-risk-v1/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/model-risk-management-for-cercit-risk-v1/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"cercit","keywords":"model-risk-management, cercit-risk-v1, xgboost, onnx, synthetic-data, validation-gaps","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Model risk management for cercit-risk-v1","item":"https://samsm.vercel.app/samsmind/notes/model-risk-management-for-cercit-risk-v1/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › cercit</nav>
+<article>
+<h1>Model risk management for cercit-risk-v1</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · cercit · model-risk-management, cercit-risk-v1, xgboost, onnx, synthetic-data, validation-gaps</p>
+<p class="summary">Model risk management for cercit-risk-v1 outlines scope, gaps, and required actions before deploying the XGBoost credit model.</p>
+
+<div class="body">
+<h2>Model risk management</h2>
+<p>Status: draft for review
+Created: 16 Sep 2026
+Applies to: <code>cercit-risk-v1</code> (XGBoost, ONNX) and any successor
+Related: [[00-Policy-Framework-Overview]] · [[03-Policy-Change-Management]] · [[05-Credit-Policy]]</p>
+<hr />
+<h3>Scope</h3>
+<p>Any analytical model whose output influences a credit decision, price, or limit. Today that is one model, plus several rule-based calculators that are deliberately excluded because they are deterministic arithmetic, not inference.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>In scope</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cercit-risk-v1</code> XGBoost classifier</td>
+<td>Yes</td>
+<td>Probabilistic, trained, drifts</td>
+</tr>
+<tr>
+<td><code>risk-score-model.ts</code> grade bands</td>
+<td>Yes</td>
+<td>Maps model output to a decision-relevant grade</td>
+</tr>
+<tr>
+<td><code>policy-rule-engine.ts</code></td>
+<td>No</td>
+<td>Deterministic rules — governed by [[03-Policy-Change-Management]]</td>
+</tr>
+<tr>
+<td>FOIR, LTV, EMI calculators</td>
+<td>No</td>
+<td>Fixed formulas</td>
+</tr>
+<tr>
+<td><code>bureau-score-interpreter.ts</code></td>
+<td>Borderline</td>
+<td>Rule-based today; in scope if it becomes fitted</td>
+</tr>
+</tbody>
+</table>
+<h3>Model inventory</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Current value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model ID</td>
+<td><code>cercit-risk-v1</code></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>XGBoost binary classifier</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>30+ DPD within 12 months</td>
+</tr>
+<tr>
+<td>Features</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Training data</td>
+<td>10,000 synthetic profiles generated from industry benchmarks</td>
+</tr>
+<tr>
+<td>AUC-ROC</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td>0.61</td>
+</tr>
+<tr>
+<td>Brier</td>
+<td>0.023</td>
+</tr>
+<tr>
+<td>Base rates in training</td>
+<td>bad30 4.0%, default90 1.1%</td>
+</tr>
+<tr>
+<td>Serving</td>
+<td>ONNX via <code>onnxruntime-web</code>, wasm, in the browser</td>
+</tr>
+<tr>
+<td>Output use</td>
+<td>P(30+DPD) mapped to grades A–E; advisory to the officer</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Unassigned — <strong>gap</strong></td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>None performed — <strong>gap</strong></td>
+</tr>
+<tr>
+<td>Approval to deploy</td>
+<td>None recorded — <strong>gap</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Tiering</h3>
+<p>Tier the model by consequence, and let the tier drive how much governance it attracts.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Definition</th>
+<th>This model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>Auto-decisions without human review</td>
+<td>Phase 2 target</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Materially shapes a human decision, or sets price</td>
+<td><strong>Current — Phase 1</strong></td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Informational, no decision influence</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>cercit is Phase 1: the officer decides and the model advises. That is High, not Critical. But the gap between the two is one product decision — the moment auto-approval turns on, this becomes Critical and needs independent validation before, not after.</p>
+<h3>Findings on the current model</h3>
+<p>Four, from reading the implementation. The first two are governance; the last two are design choices that are defensible but must be written down rather than discovered.</p>
+<p><strong>The model file is publicly served.</strong> <code>public/models/cercit-risk-v1.onnx</code> ships as a static asset, so anyone who loads the site can download the trained model. Two consequences: the model is extractable IP, and more importantly it is probeable — a broker can run it offline and find the exact feature combination that lands grade A, then shape applications to hit it. For a Phase 1 demo on synthetic data this is acceptable and worth noting. Before real lending, scoring moves server-side.</p>
+<p><strong>Inference runs on the client.</strong> The score is computed in the borrower-facing or officer-facing browser. Anything computed client-side can be manipulated client-side. If a score computed in the browser is ever written back and stored as the official risk score, the trust boundary is broken — the server would be accepting a number it did not compute. This needs checking before launch, and server-side scoring is the fix.</p>
+<p><strong>Contributions are counterfactual, not SHAP.</strong> <code>risk-score-model.ts</code> produces per-feature deltas by swapping a feature to its training mean and re-running inference. That is a reasonable, cheap approximation and it is honest — but it is not Shapley, and the UI should not imply it is. True SHAP importances exist only as global values in the meta JSON. If an officer or a regulator is told "this is why the model scored the file", the method has to be stated accurately.</p>
+<p><strong>The known limitation is a policy dependency, not a defect.</strong> A clean file with one blemish — bureau 640, nothing else wrong — still scores grade A, because in the training data such files mostly perform. The policy engine catches it with a hard floor at 650. This is the intended division of labour, and it means the model's weakness is load-bearing on a specific rule. If <code>BUREAU_FLOOR</code> is ever relaxed, this limitation becomes live exposure. That coupling should be recorded against both the model and the rule.</p>
+<h3>Development standards</h3>
+<ul>
+<li>Training data lineage documented: source, generation method, date, row count, base rates. For synthetic data, the benchmark assumptions have to be written down and attributed — they currently live in <code>car-loan-industry-knowledge</code> and <code>scripts/generate-training-data.ts</code> and nowhere else.</li>
+<li>Feature definitions with the exact transformation, and an explicit check that no feature is a proxy for a protected attribute</li>
+<li>Train/test split and its rationale; no leakage from target into features</li>
+<li>Reproducible: seed, versions, and a regenerable pipeline</li>
+<li>Model card per version covering intended use, out-of-scope use, performance by segment, and known failure modes</li>
+</ul>
+<p>Synthetic training data deserves its own caution. A model fitted to data generated from assumptions will reproduce those assumptions with high confidence and no external validation. AUC 0.91 against synthetic holdout says the model learned the generator, not that it predicts real defaults. That distinction must be stated wherever the metric is quoted, including in portfolio material.</p>
+<h3>Validation</h3>
+<p>Independent of the developer. For a team too small for a separate function, an external reviewer or a structured self-challenge with documented dissent.</p>
+<p>Before any version goes live:</p>
+<ul>
+<li>Conceptual soundness — do the features make credit sense, and is the target definition right</li>
+<li>Performance on a holdout the developer did not see</li>
+<li>Performance by segment: employer category, CIBIL band, ticket size, geography. A model that is strong overall and weak on Category C is a model that misprices a specific population.</li>
+<li>Stability — PSI on features between training and recent applications</li>
+<li>Calibration, not just discrimination. Grade bands are cut on absolute probability thresholds (A &lt; 1%, B &lt; 2.5%), so a mis-calibrated model puts files in the wrong band even with a good AUC. Brier 0.023 is a start; a reliability curve is the actual test.</li>
+<li>Benchmark against the rules-only baseline. <code>computeRiskScoreLegacy</code> still exists and is the natural challenger — if the model does not beat it, it is complexity without return.</li>
+<li>Bias testing across age, gender, and geography, given DPDP and fairness expectations</li>
+</ul>
+<h3>Approval and deployment</h3>
+<p>Model promotion follows the material-change path in [[03-Policy-Change-Management]]:</p>
+<ol>
+<li>Model owner proposes with the model card and validation report</li>
+<li>Impact simulation against recent applications — decision flips in each direction</li>
+<li>Credit Head plus CRO approve; Risk Committee notes</li>
+<li>Effective date scheduled; <code>model_version</code> pinned to every decision from that point</li>
+<li>Prior version retained and re-activatable</li>
+</ol>
+<p>No model version reaches production without a recorded approver, the same rule as policy.</p>
+<h3>Ongoing monitoring</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Frequency</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score distribution vs training</td>
+<td>Monthly</td>
+<td>Mean shift beyond tolerance</td>
+</tr>
+<tr>
+<td>Feature PSI</td>
+<td>Monthly</td>
+<td>PSI &gt; 0.2 on any feature</td>
+</tr>
+<tr>
+<td>Grade band mix</td>
+<td>Monthly</td>
+<td>Material shift in band proportions</td>
+</tr>
+<tr>
+<td>Calibration — predicted vs actual bad rate by band</td>
+<td>Quarterly, once vintages mature</td>
+<td>Actual outside predicted band range</td>
+</tr>
+<tr>
+<td>Discrimination — AUC on realised outcomes</td>
+<td>Semi-annual</td>
+<td>Drop below an agreed floor</td>
+</tr>
+<tr>
+<td>Override rate against model grade</td>
+<td>Monthly</td>
+<td>Officers systematically disagreeing is a signal about the model</td>
+</tr>
+<tr>
+<td>Segment performance</td>
+<td>Semi-annual</td>
+<td>Any segment materially worse</td>
+</tr>
+</tbody>
+</table>
+<p>Two of these cannot run yet and should be stated as such: calibration and realised AUC need actual repayment outcomes, which a synthetic-data Phase 1 does not have. Until real vintages exist, the model is unvalidated against reality regardless of its holdout metrics.</p>
+<h3>Retirement</h3>
+<p>A version is retired when a successor is approved, when monitoring breaches persist without remediation, or when the portfolio it was fitted on no longer resembles the book. Retired versions stay archived and readable — decisions made under them must remain reconstructible.</p>
+<h3>Gaps to close, in order</h3>
+<ol>
+<li>Assign a model owner — nobody is accountable today</li>
+<li>Record a deployment approval for <code>cercit-risk-v1</code>, retrospectively if need be</li>
+<li>Write the model card, including the synthetic-data caveat</li>
+<li>Pin <code>model_version</code> to stored decisions</li>
+<li>Move scoring server-side before any real customer data</li>
+<li>Stand up drift monitoring</li>
+<li>Independent validation before Phase 2 auto-decisioning</li>
+</ol>
+</div>
+</article>
+<section class="more">
+<h2>More on cercit</h2><ul><li><a href="../access-control-and-segregation-of-duties/">Access control and segregation of duties</a></li><li><a href="../ai-powered-credit-appraisal-system-for-new-vehicle-finance/">AI-powered credit appraisal system for new vehicle finance</a></li><li><a href="../cercit-core-rule-ai-assists-appraisal-policy-decides-humans-handle/">Cercit core rule: AI assists appraisal, policy decides, humans handle exceptions</a></li><li><a href="../cercit-lending-platform-blueprint/">Cercit lending platform blueprint</a></li><li><a href="../cercit-phase-1-kyc-policy/">Cercit phase 1 KYC policy</a></li><li><a href="../cercit-policy-framework-overview/">Cercit policy framework overview</a></li><li><a href="../credit-policy-for-cercit-phase-1/">Credit policy for cercit Phase 1</a></li><li><a href="../kyc-norms-in-india/">KYC norms in India</a></li></ul>
+<a class="back" href="../../#da440a6a">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

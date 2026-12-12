@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six sigma core concepts | SamsMind notes</title>
+<meta name="description" content="Six sigma core concepts cover quality, Y = f(x), process stability, cause validation, wastes, and RTY.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/six-sigma-core-concepts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Six sigma core concepts">
+<meta property="og:description" content="Six sigma core concepts cover quality, Y = f(x), process stability, cause validation, wastes, and RTY.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/six-sigma-core-concepts/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/six-sigma-core-concepts/#article","headline":"Six sigma core concepts","description":"Six sigma core concepts cover quality, Y = f(x), process stability, cause validation, wastes, and RTY.","url":"https://samsm.vercel.app/samsmind/notes/six-sigma-core-concepts/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/six-sigma-core-concepts/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Six Sigma","keywords":"six-sigma, lean, quality, process-stability, cause-validation, wastes","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Six sigma core concepts","item":"https://samsm.vercel.app/samsmind/notes/six-sigma-core-concepts/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Six Sigma</nav>
+<article>
+<h1>Six sigma core concepts</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Six Sigma · six-sigma, lean, quality, process-stability, cause-validation, wastes</p>
+<p class="summary">Six sigma core concepts cover quality, Y = f(x), process stability, cause validation, wastes, and RTY.</p>
+
+<div class="body">
+<h3>Quality</h3>
+<p>The ISO 9000 definition I work from: <strong>quality is the degree to which a set of inherent characteristics of an object fulfils requirements.</strong></p>
+<h4>Stated and unstated needs</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Rough share</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stated</td>
+<td>20%</td>
+<td>What the customer explicitly asks for</td>
+</tr>
+<tr>
+<td>Unstated / implied</td>
+<td>80%</td>
+<td>What the customer expects but never says</td>
+</tr>
+</tbody>
+</table>
+<p>Stated needs are about a fifth of what a customer wants. Unstated does not mean unknown. It means implied: things the customer assumes will happen and only mentions when they don't. The company that wins is the one that delivers the unstated needs at the most economical and sustainable cost, and works them out before the customer complains.</p>
+<h4>Quality management cycle</h4>
+<pre><code class="language-mermaid">graph LR
+    A[Measure&lt;br/&gt;Data] --&gt; B[Monitor]
+    B --&gt; C[Review]
+    C --&gt; D[Improve /&lt;br/&gt;Action]
+    D --&gt; E[Control]
+    E --&gt; A
+</code></pre>
+<p>Data that passes through several hands without changing the customer's outcome is non-value-added work. Collecting and processing data nobody acts on is waste too.</p>
+<h3>Process and system</h3>
+<ul>
+<li><strong>Process:</strong> a sequence of activities that converts input into something the customer wants.</li>
+<li><strong>System:</strong> a chain of inter-related processes that starts with the customer and ends with the customer.</li>
+</ul>
+<p>The test for value added is simple: would the customer pay for this step?</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it is</th>
+<th>What I do with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td>The X's: causes, controllable factors</td>
+<td>Control</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>The Y: result, response</td>
+<td>Measure</td>
+</tr>
+</tbody>
+</table>
+<h3>Measuring performance</h3>
+<ul>
+<li><strong>Efficiency</strong> = Output / Input × 100. How much I got out of what I put in.</li>
+<li><strong>Effectiveness</strong> = <strong>DIRFT</strong>, Do It Right First Time. No rework, no second attempt.</li>
+</ul>
+<h4>TGR and TGW</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Stands for</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TGR</strong></td>
+<td>Things Gone Right</td>
+<td>Increase these</td>
+</tr>
+<tr>
+<td><strong>TGW</strong></td>
+<td>Things Gone Wrong</td>
+<td>Decrease these</td>
+</tr>
+</tbody>
+</table>
+<p>TGW shows me what to fix. TGR shows me what is working and worth copying into the next product or process. Tracking both turns experience into something the next team can use.</p>
+<p>The principle underneath all of it: <strong>output is measured, input is controlled.</strong> I can't change the output directly. I change the inputs and the output follows.</p>
+<h3>Y = f(x)</h3>
+<blockquote>
+<p><strong>Y = f(x)</strong>: the output (Y) is a function of the inputs (X's).</p>
+</blockquote>
+<p>In Six Sigma I control only the X's, never the Y directly.</p>
+<ul>
+<li>X = the controllable causes, where I can act</li>
+<li>Y = the result I measure</li>
+<li>The problem sits in the X's</li>
+</ul>
+<h4>7M + 1E input categories</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Factor</th>
+<th>Lending example</th>
+<th>Controllable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Men</td>
+<td>Field and credit officer skill, officer capacity</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Material</td>
+<td>Documents, KYC papers, application forms</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Money</td>
+<td>Sanction limits, funds available for disbursement</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Management</td>
+<td>Approval authority, delegation matrix</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Machine</td>
+<td>Loan origination system, CRM, portals</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Method</td>
+<td>SOP for credit appraisal or collections</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Measurement</td>
+<td>TAT tracking, MIS, defect counts</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>Environment</td>
+<td>Regulation, market conditions, competition</td>
+<td>No, uncontrollable (UC)</td>
+</tr>
+</tbody>
+</table>
+<h4>Ishikawa (fishbone, cause and effect) diagram</h4>
+<pre><code class="language-mermaid">graph LR
+    Men --&gt; Y[&quot;Effect (Y)&quot;]
+    Material --&gt; Y
+    Money --&gt; Y
+    Management --&gt; Y
+    Machine --&gt; Y
+    Method --&gt; Y
+    Measurement --&gt; Y
+    Environment[&quot;Environment&lt;br/&gt;(UC)&quot;] -.-&gt; Y
+</code></pre>
+<ul>
+<li>Group every cause under one of the 7M + 1E branches</li>
+<li>All branches point at the effect (Y)</li>
+<li>The point of the diagram is to separate controllable causes from uncontrollable ones</li>
+</ul>
+<h3>Process stability</h3>
+<h4>Two types of cause</h4>
+<table>
+<thead>
+<tr>
+<th>Cause type</th>
+<th>Also called</th>
+<th>Controllable?</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Special cause</strong></td>
+<td>Assignable cause</td>
+<td>Yes</td>
+<td>Find it and fix it</td>
+</tr>
+<tr>
+<td><strong>Common cause</strong></td>
+<td>Chance cause</td>
+<td>No, tied to the environment</td>
+<td>Expensive and very hard to fix</td>
+</tr>
+</tbody>
+</table>
+<p>I list every X and mark it <strong>C</strong> (controllable, special) or <strong>UC</strong> (uncontrollable, common).</p>
+<p><strong>A process is stable when only common (chance) causes are acting on it, with no special causes present.</strong></p>
+<h4>Automation rule</h4>
+<ul>
+<li>Don't automate for the sake of automating</li>
+<li><strong>Automate only stable processes.</strong> Then the gain shows up as a better TAT</li>
+<li><strong>Never automate an unstable process.</strong> Automation hides the real problems and makes them run faster</li>
+</ul>
+<h4>Process control</h4>
+<pre><code class="language-mermaid">graph LR
+    A[Controllable X's] --&gt; B[Identify&lt;br/&gt;Critical X's]
+    B --&gt; C[Control]
+    C --&gt; D[Monitor]
+    D --&gt; E[Review /&lt;br/&gt;Improve]
+    E --&gt; F[Sustain]
+    F --&gt; D
+</code></pre>
+<p>Process control plus a protected stable process gives an efficient process. Once a process is stable: monitor it, track TGR, identify the critical X's and sustain them.</p>
+<h3>Problem-solving method</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Tool</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Brainstorming</td>
+<td>A long cause list, often around 100</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ishikawa diagram</td>
+<td>Causes organised by 7M + 1E</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cause validation</td>
+<td>Data-backed check that finds the critical X's</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Identify critical X's</td>
+<td>The red ones from the funnel</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Analytical tools</td>
+<td>Use data to confirm and solve</td>
+</tr>
+</tbody>
+</table>
+<h4>Cause validation table</h4>
+<p>For each cause, compare actual data against the specification (the SOP) and colour-code it.</p>
+<table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Category</th>
+<th>Cause</th>
+<th>Specification (SOP)</th>
+<th>Actual</th>
+<th>Remark</th>
+<th>Colour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Man</td>
+<td>Turnaround time</td>
+<td>20 days</td>
+<td>25 days</td>
+<td>Not good</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Man</td>
+<td>Turnaround time</td>
+<td>20 days</td>
+<td>20 days</td>
+<td>Borderline</td>
+<td>Yellow</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Man</td>
+<td>Turnaround time</td>
+<td>20 days</td>
+<td>10 days</td>
+<td>Good</td>
+<td>Green</td>
+</tr>
+<tr>
+<td>4–9</td>
+<td>Machine, Money, Management, Method, Measurement, Material</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Environment</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>The colour decides the order of action.</p>
+<h4>The cause funnel</h4>
+<pre><code class="language-mermaid">graph TD
+    A[&quot;100 causes&lt;br/&gt;(brainstorming)&quot;] --&gt; B[&quot;70 green&lt;br/&gt;within spec&quot;]
+    A --&gt; C[&quot;20 yellow&lt;br/&gt;borderline&quot;]
+    A --&gt; D[&quot;10 red&lt;br/&gt;critical X's&quot;]
+    D --&gt; E[&quot;Fix these first&quot;]
+</code></pre>
+<p>Most brainstormed causes turn out to be within spec. A few are borderline. The handful that fail are the critical X's, and those get fixed first.</p>
+<h3>Why-why analysis: three rules</h3>
+<ol>
+<li><strong>Specific problems only.</strong> Why-why doesn't work on a generic problem. Narrow the scope to one specific failure first.</li>
+<li><strong>Occurrences and deductions.</strong> Use it for things that happened ("why did this fail?") and for things that should have happened ("why wasn't this done earlier, why was no action taken?").</li>
+<li><strong>It must end at a manual issue or a system issue.</strong> Manual means human error, a skill gap or a compliance gap. System splits into system design, process design or product design. If my chain ends anywhere else, I haven't gone deep enough.</li>
+</ol>
+<h3>Prioritisation</h3>
+<h4>MoSCoW</h4>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Must</strong></td>
+<td>Non-negotiable, do first</td>
+</tr>
+<tr>
+<td><strong>Should</strong></td>
+<td>Important but not blocking</td>
+</tr>
+<tr>
+<td><strong>Could</strong></td>
+<td>Nice to have</td>
+</tr>
+<tr>
+<td><strong>Would / Won't</strong></td>
+<td>Defer to later</td>
+</tr>
+</tbody>
+</table>
+<p>The Johari window is also useful for self-awareness and team dynamics: what I know about myself versus what others see.</p>
+<h4>Pareto</h4>
+<p>Rank problems by impact and put effort on the vital few causes that drive most of the effect.</p>
+<h3>Rolled throughput yield (RTY)</h3>
+<p>RTY is the probability that a unit passes through the <strong>entire</strong> process without a defect at any stage. Multiply the first-pass yield of each stage.</p>
+<p>Generic loan process example:</p>
+<pre><code class="language-mermaid">graph LR
+    A[&quot;Enquiry&lt;br/&gt;0.9&quot;] --&gt;|×| B[&quot;Application&lt;br/&gt;0.8&quot;]
+    B --&gt;|×| C[&quot;Contract&lt;br/&gt;0.7&quot;]
+    C --&gt;|×| D[&quot;Payout&lt;br/&gt;0.8&quot;]
+    D --&gt; E[&quot;RTY = 0.40&quot;]
+</code></pre>
+<p><strong>RTY = 0.9 × 0.8 × 0.7 × 0.8 = 0.40</strong></p>
+<p>Each stage looks fine on its own, between 70% and 90%. End to end, only 40% of units go through clean. The system is weaker than any single step suggests, which is why I look at process efficiency and system efficiency separately.</p>
+<h3>Lean</h3>
+<blockquote>
+<p>A systematic approach to finding and removing waste (non-value-added activity) through continuous improvement, flowing product only when the customer needs it ("pull"), in pursuit of perfection.</p>
+</blockquote>
+<h4>Lean goals</h4>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>In lending terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero defects</td>
+<td>No sendbacks, no rework, the file moves forward clean</td>
+</tr>
+<tr>
+<td>100% value add</td>
+<td>Every step moves the loan closer to disbursement</td>
+</tr>
+<tr>
+<td>Lot size of one</td>
+<td>Process each application as it comes, don't batch</td>
+</tr>
+<tr>
+<td>Customer pull</td>
+<td>Work to real demand, not pushed targets</td>
+</tr>
+</tbody>
+</table>
+<h4>Why go Lean</h4>
+<ul>
+<li>Better customer satisfaction</li>
+<li>Higher sales and profit</li>
+<li>Long-term health and survival of the company</li>
+<li>A lasting competitive edge</li>
+<li>Global competition and a constant market focus on quality, cost and delivery (QCD)</li>
+<li>Customer expectations keep rising, along with pressure on price</li>
+</ul>
+<h4>Five principles of Lean thinking</h4>
+<blockquote>
+<p>Do only what creates value the customer is willing to pay for. Everything else is waste.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Principle</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Value</strong></td>
+<td>What the customer will pay for</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Value stream</strong></td>
+<td>The steps that deliver that value</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Flow</strong></td>
+<td>Arrange the value stream so work moves continuously</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Pull</strong></td>
+<td>Respond to downstream customer demand</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Perfection</strong></td>
+<td>Continuous improvement as a habit</td>
+</tr>
+</tbody>
+</table>
+<h4>Value-added vs non-value-added</h4>
+<ul>
+<li><strong>VA:</strong> anything that moves the loan forward. Credit assessment, agreement execution, disbursement.</li>
+<li><strong>NVA:</strong> anything that uses time or resources without moving the loan forward. Re-checking documents already verified, chasing approvals by email, entering the same data twice.</li>
+</ul>
+<p>Rule of thumb: <strong>about 95% of total lead time is non-value-added; only about 5% adds value.</strong> In financial services, NVA work consumes people, time and systems without raising the value the customer sees.</p>
+<p>Lean started in manufacturing (automotive, industrial goods, furniture, textiles, printing, consumer products) and has since spread to services, healthcare and the military.</p>
+<h3>The 8 wastes (TIMWOOD + U)</h3>
+<table>
+<thead>
+<tr>
+<th>Waste</th>
+<th>In lending</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T</strong>ransportation</td>
+<td>Handoffs: branch to ops to finance to bank and back</td>
+</tr>
+<tr>
+<td><strong>I</strong>nventory</td>
+<td>Files ageing in approval queues, pending cases</td>
+</tr>
+<tr>
+<td><strong>M</strong>otion</td>
+<td>Hunting for information across the LOS, CRM, email and spreadsheets</td>
+</tr>
+<tr>
+<td><strong>W</strong>aiting</td>
+<td>Approval queues, document chasing, waiting on a bank response</td>
+</tr>
+<tr>
+<td><strong>O</strong>verproduction</td>
+<td>Reports nobody reads, data pulled just in case</td>
+</tr>
+<tr>
+<td><strong>O</strong>ver-processing</td>
+<td>The same KYC check done twice, duplicate data entry</td>
+</tr>
+<tr>
+<td><strong>D</strong>efects</td>
+<td>Wrong account number, incomplete KYC, sendbacks</td>
+</tr>
+<tr>
+<td><strong>U</strong>nderutilised talent</td>
+<td>Officers answering status calls instead of fixing root causes</td>
+</tr>
+</tbody>
+</table>
+<h4>Muda, Muri, Mura</h4>
+<p>Say one credit officer can handle 8 cases a day, and a branch gets 24 cases a day.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Muda</strong></td>
+<td>Waste, underloading</td>
+<td>Give each officer only 2 cases a day</td>
+<td>Far more officers than needed, idle capacity</td>
+</tr>
+<tr>
+<td><strong>Muri</strong></td>
+<td>Overburden</td>
+<td>Push 12 cases a day onto one officer</td>
+<td>Errors, burnout, sendbacks</td>
+</tr>
+<tr>
+<td><strong>Mura</strong></td>
+<td>Unevenness</td>
+<td>12 cases on Monday, 2 on Tuesday</td>
+<td>Overloaded one day, idle the next</td>
+</tr>
+</tbody>
+</table>
+<p>Mura produces both muda and muri, because uneven load swings between idle time and overload.</p>
+<p>The balanced setup is 3 officers at 8 cases each: no idle time, no burnout, steady quality.</p>
+<h4>Keys to making Lean stick</h4>
+<ol>
+<li>Keep the goal in view: remove waste</li>
+<li>Gather baseline data and measure results</li>
+<li>Get everyone involved</li>
+<li>Keep it simple</li>
+</ol>
+<h3>Quick reference</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What I remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quality</td>
+<td>20% stated needs, 80% unstated. Deliver the unstated ones</td>
+</tr>
+<tr>
+<td>Process and system</td>
+<td>Input (controlled) → process → output (measured)</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Output / Input × 100. DIRFT = do it right first time</td>
+</tr>
+<tr>
+<td>Y = f(x)</td>
+<td>Control the X's, measure the Y. 7M + 1E categories</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Stable = only common causes. Automate only stable processes</td>
+</tr>
+<tr>
+<td>Problem solving</td>
+<td>Brainstorm → Ishikawa → validate → funnel to critical X's</td>
+</tr>
+<tr>
+<td>Why-why</td>
+<td>Specific problems only. Must end at a manual or system issue</td>
+</tr>
+<tr>
+<td>RTY</td>
+<td>Each step looks fine, end to end can be 40%</td>
+</tr>
+<tr>
+<td>Lean</td>
+<td>Most lead time is NVA. Remove the waste</td>
+</tr>
+<tr>
+<td>8 wastes</td>
+<td>TIMWOOD + U</td>
+</tr>
+<tr>
+<td>Muda / Muri / Mura</td>
+<td>Waste / overburden / unevenness</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+<section class="more">
+<h2>More on Six Sigma</h2><ul><li><a href="../choosing-a-green-belt-project/">Choosing a green belt project</a></li><li><a href="../dmaic-roadmap-15-steps/">DMAIC roadmap 15 steps</a></li><li><a href="../gemba-walk-insights-for-lending/">Gemba walk insights for lending</a></li><li><a href="../six-sigma-for-product-management-roles/">Six sigma for product management roles</a></li><li><a href="../statistics-core-concepts/">Statistics core concepts</a></li><li><a href="../the-eight-wastes/">The eight wastes</a></li><li><a href="../value-stream-mapping/">Value stream mapping</a></li></ul>
+<a class="back" href="../../#4a5dcf74">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

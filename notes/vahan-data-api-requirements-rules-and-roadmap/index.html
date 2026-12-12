@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vahan Data API requirements rules and roadmap | SamsMind notes</title>
+<meta name="description" content="Vahan Data API plan outlines requirements, rules, and roadmap for government and private use.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/vahan-data-api-requirements-rules-and-roadmap/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Vahan Data API requirements rules and roadmap">
+<meta property="og:description" content="Vahan Data API plan outlines requirements, rules, and roadmap for government and private use.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/vahan-data-api-requirements-rules-and-roadmap/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-requirements-rules-and-roadmap/#article","headline":"Vahan Data API requirements rules and roadmap","description":"Vahan Data API plan outlines requirements, rules, and roadmap for government and private use.","url":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-requirements-rules-and-roadmap/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-requirements-rules-and-roadmap/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Vahan","keywords":"vahan-data-api, requirements, roadmap, api-setup","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Vahan Data API requirements rules and roadmap","item":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-requirements-rules-and-roadmap/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Vahan</nav>
+<article>
+<h1>Vahan Data API requirements rules and roadmap</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Vahan · vahan-data-api, requirements, roadmap, api-setup</p>
+<p class="summary">Vahan Data API plan outlines requirements, rules, and roadmap for government and private use.</p>
+
+<div class="body">
+<blockquote>
+<p><strong>Scope:</strong> An end-to-end plan (requirements → design → build → deploy) plus a full financial plan for an <strong>aggregate</strong> Vahan vehicle-registration <strong>Data API</strong>, from two angles: <strong>(A) the Government operating it</strong> (MoRTH/NIC, aiming for self-sufficiency) and <strong>(B) a private company</strong> building a product on top.
+⚠️ <strong>Read this first.</strong> All forward-looking figures are <strong>illustrative estimates on stated assumptions</strong>, not official budgets, forecasts, or a MoRTH/NIC plan. The only hard facts are cited (e.g. the 2019 policy's ₹111.4 cr / 142 buyers).</p>
+</blockquote>
+<h3>Requirements</h3>
+<h4>Functional Requirements</h4>
+<ul>
+<li><strong>Endpoints:</strong> RESTful JSON endpoints delivering authenticated aggregate Vahan vehicle registration metrics.<ul>
+<li><code>GET /api/v1/vehicles/registrations/summary</code>: National, state, and district-level aggregations grouped by time periods (daily, monthly, yearly).</li>
+<li><code>GET /api/v1/vehicles/fuel-types</code>: Breakdown of registrations categorized by fuel type (EV, Petrol, Diesel, CNG, Hybrid).</li>
+<li><code>GET /api/v1/vehicles/vehicle-classes</code>: Aggregates by vehicle classification (Two-Wheeler, Passenger Four-Wheeler, Commercial, Transport, Agricultural).</li>
+<li><code>GET /api/v1/vahan/analytics/trends</code>: Historical time-series data for trend analysis and forecasting models.</li>
+</ul>
+</li>
+<li><strong>Filters:</strong> Query parameters to refine datasets dynamically:<ul>
+<li><code>state_code</code>: ISO-3166-2 compliant state identifier.</li>
+<li><code>district_code</code>: MoRTH standard district ID.</li>
+<li><code>from_date</code> / <code>to_date</code>: ISO 8601 date range filters (<code>YYYY-MM-DD</code>).</li>
+<li><code>fuel_category</code>: Multi-select fuel type filter.</li>
+<li><code>vehicle_category</code>: CMVR vehicle class filter.</li>
+</ul>
+</li>
+<li><strong>Formats:</strong> Primary output format is JSON (UTF-8). CSV and Parquet export capabilities for analytical queries exceeding 100,000 records, delivered via async S3-compatible signed URLs.</li>
+<li><strong>Dashboards:</strong> Built-in React-based visual analytics portal embedded within the Developer Console showing real-time API call volumes, error rates, popular queries, and dynamic geospatial heatmaps of EV adoption and commercial fleet movements.</li>
+</ul>
+<h4>Non-Functional Requirements</h4>
+<ul>
+<li><strong>Uptime / SLA:</strong> 99.95% availability for production tiers, measured on a monthly basis, excluding planned maintenance windows.</li>
+<li><strong>Latency:</strong> P95 response time &lt; 500 milliseconds for aggregated queries; P99 &lt; 1200 milliseconds for complex multi-parameter analytical requests.</li>
+<li><strong>Scale:</strong> System architecture designed to handle up to 5,000 requests per second (RPS) at peak loads with horizontal auto-scaling enabled on containerized worker nodes.</li>
+<li><strong>Security:</strong> Mandatory TLS 1.3 encryption in transit, AES-256 encryption at rest. OAuth 2.0 / OpenID Connect (OIDC) protocol implementation integrated with India's national API gateways.</li>
+</ul>
+<hr />
+<h3>Bill of Materials (BoM)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component Category</th>
+<th style="text-align: left;">Component Name / Technology</th>
+<th style="text-align: left;">Indicative Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Infra / Cloud</strong></td>
+<td style="text-align: left;">MeghRaj (GI Cloud) / NIC National Cloud</td>
+<td style="text-align: left;">Sovereign government cloud hosting for compute, storage, and database tiers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API Gateway</strong></td>
+<td style="text-align: left;">API Setu / NAPIX (NIC API eXchange)</td>
+<td style="text-align: left;">Rate limiting, authentication validation, routing, and developer traffic management.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Data Pipeline</strong></td>
+<td style="text-align: left;">Apache Kafka, Apache Spark, Airflow</td>
+<td style="text-align: left;">Real-time and batch ETL pipelines streaming anonymized aggregates from Vahan DB.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Security</strong></td>
+<td style="text-align: left;">WAF, HashiCorp Vault, HSM</td>
+<td style="text-align: left;">Web Application Firewall, secrets management, and cryptographic key storage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Docs &amp; Portal</strong></td>
+<td style="text-align: left;">Swagger/OpenAPI 3.0, Developer Portal</td>
+<td style="text-align: left;">Interactive API documentation, sandbox environment, and credential self-service.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>People / Roles</strong></td>
+<td style="text-align: left;">DPO, Cloud Architects, SecOps, DBA</td>
+<td style="text-align: left;">Governance, infrastructure maintenance, security monitoring, and database tuning.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IT Vendor</strong></td>
+<td style="text-align: left;">Empanelled Vendor (TCS/Infosys/Wipro/TechM)</td>
+<td style="text-align: left;">Custom software development, pipeline maintenance, and L2/L3 technical support.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>How the Government Runs It</h3>
+<ul>
+<li><strong>Delivery Model on API Setu/NAPIX + MeghRaj:</strong> The Vahan Data API infrastructure resides natively inside NIC's MeghRaj cloud environment, utilizing the core routing and consent engines of API Setu and NAPIX. This avoids building redundant gateways and ensures direct integration with national digital public infrastructure (DPI).</li>
+<li><strong>NIC Role vs IT-Vendor Role:</strong> <ul>
+<li><em>NIC (National Informatics Centre):</em> Acts as the sovereign data owner, system administrator, and security controller. NIC retains root access, oversees master data governance, and manages overarching compliance.</li>
+<li><em>Empanelled IT Vendors (TCS / Infosys / Wipro / Tech Mahindra):</em> Deployed via work orders to handle application development, microservices tuning, CI/CD pipeline management, bug fixes, and tier-2/3 technical support under NIC oversight.</li>
+</ul>
+</li>
+<li><strong>GFR-2017 Procurement:</strong> Procurements for vendor resources, specialized software licenses, and hardware expansions are executed strictly in compliance with the General Financial Rules (GFR) 2017, leveraging competitive bidding via Government e-Marketplace (GeM) portals or limited tender mechanisms for empanelled public-sector IT partners.</li>
+<li><strong>Operations &amp; Maintenance (O&amp;M):</strong> Run via a 24x7 Joint Operations Center (JOC) comprising NIC operations teams and vendor embedded engineers, governed by strict SLAs for incident response, patch management, and disaster recovery drills.</li>
+</ul>
+<hr />
+<h3>System Audits</h3>
+<ul>
+<li><strong>CERT-In Security Audit:</strong> Mandatory comprehensive vulnerability assessment and penetration testing (VAPT) conducted prior to initial production launch and repeated annually (or post major architectural changes) by a CERT-In-empanelled auditor.</li>
+<li><strong>DPDP Data Audit &amp; DPIA:</strong> Although the Vahan Data API exposes <strong>aggregate-only (non-personal)</strong> data, a Data Protection Impact Assessment (DPIA) and an independent data audit are conducted to verify zero leakage of personally identifiable information (PII) or re-identification risks, satisfying the spirit of the Digital Personal Data Protection (DPDP) Act 2023.</li>
+<li><strong>Data-Quality Audits:</strong> Automated daily reconciliation scripts comparing Vahan production database aggregate counts with API output logs to verify mathematical accuracy, missing records, and schema drift.</li>
+<li><strong>Audit Cadence:</strong> <ul>
+<li><em>Security Audits:</em> Annual (CERT-In empanelled).</li>
+<li><em>Privacy/Data Audits:</em> Bi-annual internal review; Annual third-party check.</li>
+<li><em>Data Quality Checks:</em> Continuous / Daily automated runs.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3>Laws, Regulations &amp; Acts Applicable</h3>
+<ul>
+<li><strong>Motor Vehicles Act &amp; CMVR:</strong> Governs national vehicle registration frameworks, vehicle classes, and statutory transport data parameters.</li>
+<li><strong>DPDP Act 2023 + Rules 2025:</strong> Establishes compliance boundaries; while aggregate data is exempt from core processing constraints, strict controls ensure no residual PII is exposed.</li>
+<li><strong>IT Act 2000:</strong> Governs electronic records, digital signatures, cyber security infractions, and intermediaries' liabilities.</li>
+<li><strong>RTI Act 2005:</strong> Determines parameters for public access to information, balancing open government mandates with commercial confidentiality and state security.</li>
+<li><strong>CERT-In Directions (2022):</strong> Mandates incident reporting within 6 hours of a cyber security event and enforces logs retention policies (180 days).</li>
+<li><strong>GFR-2017:</strong> Regulates financial management, procurement transparency, asset management, and vendor accountability for public outlays.</li>
+</ul>
+<hr />
+<h3>Enterprise Enforcement</h3>
+<ul>
+<li><strong>API Keys &amp; OAuth 2.0:</strong> All incoming consumer requests must authenticate via cryptographic API keys paired with OAuth 2.0 JWT tokens issued upon verified organizational onboarding.</li>
+<li><strong>Signed Agreements &amp; T&amp;Cs:</strong> Consumers must execute a binding electronic Service Level Agreement (e-SLA) and Acceptable Use Policy (AUP) forbidding illicit scraping, cross-referencing with other datasets to de-anonymize individuals, or selling raw data payloads.</li>
+<li><strong>Rate Limits &amp; Quotas:</strong> Enforced strictly at the API Gateway layer (e.g., Free Tier: 100 req/min; Enterprise Tier: 5,000 req/min), throttling abusive or anomalous traffic spikes instantly.</li>
+<li><strong>Audit Logs:</strong> Immutable, append-only access logs streaming to a centralized SIEM tool (integrated with NIC SOC) capturing caller IP, timestamp, endpoint, query parameters, and response status codes.</li>
+<li><strong>Penalties:</strong> Violation of terms triggers immediate API key revocation, blacklisting of the entity, forfeiture of security deposits, and potential legal prosecution under the IT Act 2000.</li>
+<li><strong>Licensing Tiers:</strong> Segmented into Public/Research (Free, rate-limited), Commercial Enterprise (Paid subscription via BharatKosh/Non-Tax Revenue portal), and Government-to-Government (G2G - Exempt/Unlimited).</li>
+</ul>
+<hr />
+<h3>Resale-Market Restrictions</h3>
+<ul>
+<li><strong>Anti-Redistribution / Scraping Clauses:</strong> Legal terms explicitly prohibit wholesale mirroring, secondary redistribution of raw API output dumps, or public scraping of derived endpoints.</li>
+<li><strong>Attribution Requirements:</strong> Private applications, research papers, or commercial dashboards utilizing the API must prominently display: <em>"Data sourced via official Vahan API, Ministry of Road Transport and Highways (MoRTH), Govt. of India."</em></li>
+<li><strong>Sub-Licensing Limits:</strong> Downstream commercial users are barred from embedding Vahan aggregate data into standalone white-label data products intended for re-sale as "raw vehicle data." Data must only be consumed as part of higher-order analytical value-adds (e.g., logistics route optimization, EV charging infrastructure planning).</li>
+<li><strong>Policing Mechanisms:</strong> Automated graph analysis on query patterns to spot abnormal extraction routines (e.g., systematic enumeration of all district/date permutations), coupled with manual spot-checks of downstream commercial products by the compliance team.</li>
+</ul>
+<hr />
+<h3>Long-Run Sustainability &amp; Survival</h3>
+<ul>
+<li><strong>Funding Model:</strong> A hybrid financial model where basic G2G and academic queries remain subsidized or free, while commercial tiers incur tiered usage fees pooled into a dedicated revolving fund managed by MoRTH/NIC for infrastructure upgrades and engineering talent retention.</li>
+<li><strong>Versioning:</strong> Strict semantic versioning (<code>/api/v1/</code>, <code>/api/v2/</code>) ensuring a mandatory minimum 12-month deprecation notice window for older API iterations, complete with backward-compatibility wrappers where feasible.</li>
+<li><strong>Data-Refresh Governance:</strong> Real-time stream processing synchronizing overnight batch dumps and event-driven updates from state-level Vahan registers to guarantee zero data staleness.</li>
+<li><strong>Avoiding Obsolescence:</strong> Continuous architectural reviews, transition to cloud-native serverless functions where applicable, and regular developer feedback loops via GitHub Discussions and annual stakeholder roundtables.</li>
+</ul>
+<hr />
+<h3>Risks &amp; Mitigations</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk Category</th>
+<th style="text-align: left;">Risk Description</th>
+<th style="text-align: left;">Impact</th>
+<th style="text-align: left;">Mitigation Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Privacy / DPDP</strong></td>
+<td style="text-align: left;">Accidental exposure of personal vehicle owner details via complex multi-parameter aggregations.</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Implement strict post-aggregation query checks (e.g., suppression threshold: query results with fewer than 10 records return null) and regular DPIA audits.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Infrastructure</strong></td>
+<td style="text-align: left;">Traffic surge or DDoS attack crashing the central API Gateway during peak vehicle registration periods.</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Deploy Web Application Firewall (WAF), rate-limiting tokens at NAPIX, and leverage MeghRaj auto-scaling worker pools.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Commercial Abuse</strong></td>
+<td style="text-align: left;">Third-party private products illegally scraping and redistributing bulk aggregate datasets.</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">Enforce strict OAuth authentication, behavioral anomaly detection on query frequency, and rapid API-key revocation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vendor Lock-in</strong></td>
+<td style="text-align: left;">Over-reliance on a single empanelled IT vendor for microservice maintenance.</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">Mandate open-source core frameworks, containerization (Docker/Kubernetes), complete documentation, and knowledge transfer clauses in GFR contracts.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Data Drift</strong></td>
+<td style="text-align: left;">Discrepancies between legacy state Vahan databases and centralized aggregate reporting nodes.</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">Implement automated daily schema validation, reconciliation data pipelines, and alerting alerts for data engineers.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Deployment Roadmap</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Milestone Name</th>
+<th style="text-align: left;">Key Activities</th>
+<th style="text-align: left;">Indicative Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Phase 1</strong></td>
+<td style="text-align: left;">Requirements &amp; Scoping</td>
+<td style="text-align: left;">Stakeholder consultations, finalization of aggregate schema, legal drafting of T&amp;Cs and DPIA framework.</td>
+<td style="text-align: left;">Weeks 1 – 4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 2</strong></td>
+<td style="text-align: left;">Architecture &amp; Design</td>
+<td style="text-align: left;">API design (OpenAPI 3.0), database view optimizations, security architecture mapping on MeghRaj.</td>
+<td style="text-align: left;">Weeks 5 – 8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 3</strong></td>
+<td style="text-align: left;">Build &amp; Integration</td>
+<td style="text-align: left;">Core pipeline development by NIC &amp; IT vendor, API Gateway setup on NAPIX, sandbox environment provisioning.</td>
+<td style="text-align: left;">Weeks 9 – 18</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 4</strong></td>
+<td style="text-align: left;">Security Audits</td>
+<td style="text-align: left;">CERT-In empanelled VAPT, internal privacy audit, remediation of vulnerabilities.</td>
+<td style="text-align: left;">Weeks 19 – 22</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 5</strong></td>
+<td style="text-align: left;">Pilot Launch</td>
+<td style="text-align: left;">Limited rollout to selected government departments and tier-1 enterprise partners for stress testing.</td>
+<td style="text-align: left;">Weeks 23 – 26</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 6</strong></td>
+<td style="text-align: left;">General Availability (GA)</td>
+<td style="text-align: left;">Public launch on API Setu, activation of monetization tiers, onboarding of commercial consumers via Developer Portal.</td>
+<td style="text-align: left;">Week 27</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 7</strong></td>
+<td style="text-align: left;">Scale &amp; Operations</td>
+<td style="text-align: left;">Continuous monitoring, feature expansions, automated schema updates, and bi-annual compliance checks.</td>
+<td style="text-align: left;">Ongoing (Continuous)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Sources (for the verified anchors)</h3>
+<ul>
+<li>MoRTH bulk-data precedent (₹111.4 cr, 142 buyers): <a href="https://www.deccanherald.com/india/govt-earned-over-rs-100-crore-by-selling-vehicle-owner-data-to-private-firms-950293.html" rel="noopener">Deccan Herald</a> · <a href="https://internetfreedom.in/morth-bulk-data-sharing-policy-scrapped/" rel="noopener">Internet Freedom Foundation</a></li>
+<li>NBFCs registered with RBI (~9,000): <a href="https://www.fidcindia.org.in/list-of-nbfcs/" rel="noopener">RBI NBFC list / FIDC</a></li>
+<li>General insurers (25): <a href="https://algatesinsurance.in/irdai-annual-report-2024-25-highlights/" rel="noopener">IRDAI Annual Report 2024-25 highlights</a></li>
+<li>Dealers (~15,000 / ~30,000 outlets): <a href="https://fada.in/" rel="noopener">FADA</a></li>
+<li>Per-request RC-API market (EKO ~₹3/verification; Surepass, Signzy): <a href="https://eps.eko.in/products/vehicle-rc-verification-api" rel="noopener">EKO</a> · <a href="https://surepass.io/vehicle-rc-verification-api/" rel="noopener">Surepass</a></li>
+<li>Government API infra (API Setu 8,036 APIs; NAPIX; MeghRaj): <a href="https://negd.gov.in/our_projects/api-setu/" rel="noopener">API Setu — NeGD</a> · <a href="https://www.nic.gov.in/service/napix/" rel="noopener">NIC NAPIX</a></li>
+<li>Registered vehicles (~354 M, 2022): <a href="https://www.ceicdata.com/en/india/number-of-registered-motor-vehicles/registered-motor-vehicles-total" rel="noopener">CEIC</a></li>
+<li>DPDP Act 2023 + Rules 2025: <a href="https://www.ey.com/en_in/insights/cybersecurity/decoding-the-digital-personal-data-protection-act-2023" rel="noopener">EY — Decoding the DPDP Act</a></li>
+</ul>
+<hr />
+<p><em>Companion material: the technical guide &amp; analysis repository (private) — <code>github.com/cercit/Vahan_2.0</code> — and the submission proposal <code>Vahan_Data_Proposal.docx</code> in this workspace.</em></p>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../vahan-data-api-plan-part-1/">Vahan Data API plan part 1</a></li><li><a href="../vahan-glossary-of-key-terms/">VAHAN glossary of key terms</a></li></ul><h2>More on Vahan</h2><ul><li><a href="../guide-to-the-new-vahan-public-report-portal/">Guide to the new Vahan public report portal</a></li><li><a href="../known-issues-and-caveats/">Known issues and caveats</a></li><li><a href="../technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">Technical changes moving from Vahan4Dashboard to Vahan Public Report</a></li><li><a href="../vahan-auto-intelligence-pipeline/">Vahan auto intelligence pipeline</a></li><li><a href="../vahan-portal-knowledge/">Vahan portal knowledge</a></li></ul>
+<a class="back" href="../../#69cb8f16">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vahan auto intelligence pipeline | SamsMind notes</title>
+<meta name="description" content="Vahan auto intelligence pipeline scrapes state registration data, cleans it, verifies against government totals, and outputs a PDF report and LinkedIn prompt.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/vahan-auto-intelligence-pipeline/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Vahan auto intelligence pipeline">
+<meta property="og:description" content="Vahan auto intelligence pipeline scrapes state registration data, cleans it, verifies against government totals, and outputs a PDF report and LinkedIn prompt.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/vahan-auto-intelligence-pipeline/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/vahan-auto-intelligence-pipeline/#article","headline":"Vahan auto intelligence pipeline","description":"Vahan auto intelligence pipeline scrapes state registration data, cleans it, verifies against government totals, and outputs a PDF report and LinkedIn prompt.","url":"https://samsm.vercel.app/samsmind/notes/vahan-auto-intelligence-pipeline/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/vahan-auto-intelligence-pipeline/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Vahan","keywords":"vahan, vehicle-registration, data-scraping, pdf-report, linkedin-prompt, maruti-bug","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Vahan auto intelligence pipeline","item":"https://samsm.vercel.app/samsmind/notes/vahan-auto-intelligence-pipeline/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Vahan</nav>
+<article>
+<h1>Vahan auto intelligence pipeline</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Vahan · vahan, vehicle-registration, data-scraping, pdf-report, linkedin-prompt, maruti-bug</p>
+<p class="summary">Vahan auto intelligence pipeline scrapes state registration data, cleans it, verifies against government totals, and outputs a PDF report and LinkedIn prompt.</p>
+
+<div class="body">
+<p>One command scrapes India's Vahan vehicle-registration dashboard, cleans the data,
+verifies it against the government's own totals, and produces a PDF report plus a
+ready-to-paste LinkedIn prompt.</p>
+<pre><code>python vahan_make.py
+</code></pre>
+<hr />
+<h3>The pipeline (what happens when you run it)</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it does</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Questions</td>
+<td>Asks ICE/EV and the target year (previous year added automatically)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Scraper</td>
+<td>Downloads 36 states × 2 years + 2 "All India" check files, 12 browser tabs at once</td>
+<td>74 <code>.xls</code> files in <code>Downloads\Vahan_State_OEMs\&lt;date&gt;\</code></td>
+</tr>
+<tr>
+<td>3. Cleaner</td>
+<td>Merges all state files, maps OEM/state names</td>
+<td><code>Cleaned_OEM_Master_&lt;date&gt;.xlsx</code></td>
+</tr>
+<tr>
+<td>4. Security check</td>
+<td>Sum of 36 states vs official All-India file, month by month</td>
+<td>✅/❌ per month; <code>Verification_FAILED_&lt;date&gt;.xlsx</code> if mismatch</td>
+</tr>
+<tr>
+<td>5. Reports</td>
+<td>Asks report month once, builds both outputs</td>
+<td><code>Auto_Intelligence_&lt;month&gt;.pdf</code> + <code>LinkedIn_Prompt_&lt;month&gt;.txt</code></td>
+</tr>
+</tbody>
+</table>
+<h3>The files</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Can run alone?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vahan_make.py</code></td>
+<td>The whole pipeline (imports the other two)</td>
+<td>Yes — this is the main one</td>
+</tr>
+<tr>
+<td><code>Linkdn_4.py</code></td>
+<td>PDF report generator</td>
+<td>Yes (asks for Excel path + month)</td>
+</tr>
+<tr>
+<td><code>generate_prompt_1.py</code></td>
+<td>LinkedIn prompt generator</td>
+<td>Yes (asks for Excel path + month)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Wait times — the rhythm that works (learned the hard way)</h3>
+<p>The Vahan site is a slow government site where <strong>every click triggers a hidden
+background reload</strong>. The script must pause after each action or clicks land on a
+page that isn't ready. Removing these waits made the run faster but <strong>broke the
+data silently</strong> — jobs failed or downloaded half-loaded tables.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Wait</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the page</td>
+<td>3 s</td>
+<td>Let the page settle</td>
+</tr>
+<tr>
+<td>Pick the state</td>
+<td>3 s</td>
+<td>Site reloads the office list in background</td>
+</tr>
+<tr>
+<td>Other 4 filter picks</td>
+<td>1 s each</td>
+<td>Small settle time</td>
+</tr>
+<tr>
+<td>Refresh button 1</td>
+<td><strong>5 s</strong></td>
+<td>Loads the vehicle-type checkboxes</td>
+</tr>
+<tr>
+<td>Each vehicle tick</td>
+<td>0.5 s</td>
+<td>Small settle time</td>
+</tr>
+<tr>
+<td>Refresh button 2</td>
+<td><strong>5 s</strong></td>
+<td>Loads the data table — the critical one</td>
+</tr>
+<tr>
+<td>Before download</td>
+<td>2 s</td>
+<td>Table finishes rendering</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lesson: faster ≠ better.</strong> The download is a <em>photo of whatever the table shows
+at that moment</em>. Nothing errors if the photo is taken too early — the numbers are
+just quietly wrong. ~24 s of waiting per state is the price of correct data.</p>
+<h3>The MARUTI bug — why totals were wrong (biggest lesson)</h3>
+<p>The cleaner finds month columns by asking <em>"does this cell start with JAN, FEB,
+MAR…?"</em> — and <strong>MARUTI starts with MAR</strong>. In small states, where Maruti appears
+within the first 15 rows, the scanner mistook the maker list for headers and
+silently dropped every maker above it.</p>
+<ul>
+<li><strong>16 of 72 files</strong> were damaged (Andaman, Ladakh, Lakshadweep, Mizoram, Sikkim,
+  Tripura, Manipur, Nagaland, Bihar-2026, DNH&amp;DD…) — Bihar 2026 alone lost 43,215 units</li>
+<li><strong>77,751 units recovered</strong> after the fix (grand total 7,415,412 → 7,493,163)</li>
+<li>Big states escaped by luck: their maker lists are long, so Maruti sits below row 15</li>
+</ul>
+<p><strong>Fix:</strong> a month header must be a <em>bare</em> month name ("JAN", or "JAN(2026)") — never
+a word that merely begins with one.</p>
+<p><strong>Lesson:</strong> when totals look wrong, suspect the <em>data cleaning</em> as much as the
+scraping. And an independent cross-check (below) catches what eyeballing can't.</p>
+<h3>The All-India security check</h3>
+<p>Every run downloads two extra files with the state dropdown set to
+<strong>"All Vahan4 Running States (36/36)"</strong> — the government's own all-India total,
+fetched with identical filters. After cleaning, the script compares:</p>
+<pre><code>sum of 36 individual state files  vs  official All-India file, per month
+</code></pre>
+<ul>
+<li>All months match → <code>✅ CHECK PASSED</code></li>
+<li>Any mismatch → <code>❌ CHECK FAILED</code> + <code>Verification_FAILED_&lt;date&gt;.xlsx</code> naming the
+  exact months and differences</li>
+</ul>
+<p>This check was tested by planting a deliberate 5-unit error — it caught it and
+named the month. Notably, <strong>before</strong> the MARUTI fix the check couldn't catch
+anything, because the same bug corrupted both sides of the comparison equally.</p>
+<p><strong>Lesson:</strong> verify against an <em>independent</em> source, not against your own math.</p>
+<h3>Smaller fixes worth remembering</h3>
+<table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Symptom it prevented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Force UTF-8 output at startup (all 3 scripts)</td>
+<td>Crash on ✓/✅ symbols in Windows consoles — killed the pipeline <em>after</em> the PDF but <em>before</em> the prompt</td>
+</tr>
+<tr>
+<td>Read files as Excel first, web-page second</td>
+<td>Vahan's <code>.xls</code> files are really <code>.xlsx</code> — the old order failed 72 times per run before falling back</td>
+</tr>
+<tr>
+<td>PDF "India Total" rows (heatmap + state table)</td>
+<td>Top-15 states cover only ~90% of India; the total row makes missing data visible</td>
+</tr>
+<tr>
+<td>LinkedIn prompt reuses last year's real number</td>
+<td>Old formula divided by zero if a market fell exactly 100%</td>
+</tr>
+<tr>
+<td>Checkbox failures print a warning</td>
+<td>Used to fail silently → wrong vehicle types included with no trace</td>
+</tr>
+</tbody>
+</table>
+<h3>Reading the run — messages and what they mean</h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[n/74] ✅ Downloaded: &lt;state&gt;</code></td>
+<td>Job done — final count should be 74</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>⚠️ Warning: couldn't select checkbox</code></td>
+<td>Vehicle filter didn't apply → that state too high</td>
+<td>Re-run that day</td>
+</tr>
+<tr>
+<td><code>❌ Permanent Failure for: &lt;state&gt;</code></td>
+<td>3 tries failed → state missing → total too low</td>
+<td>Re-run that day</td>
+</tr>
+<tr>
+<td><code>[!] REJECTED &lt;file&gt;</code></td>
+<td>Downloaded file was junk</td>
+<td>Re-run that day</td>
+</tr>
+<tr>
+<td><code>⚠️ N OEMs … NOT in your hardcoded list</code></td>
+<td>New maker names appeared</td>
+<td>Open <code>Action_Required_New_OEMs_&lt;date&gt;.xlsx</code>, add them to <code>OEM_MAPPING</code></td>
+</tr>
+<tr>
+<td><code>❌ CHECK FAILED</code></td>
+<td>State sums ≠ official All-India total</td>
+<td>Open <code>Verification_FAILED_&lt;date&gt;.xlsx</code>, re-run the listed months' states</td>
+</tr>
+</tbody>
+</table>
+<h3>Timing expectations</h3>
+<ul>
+<li>One state job ≈ 45–55 s (waits + site loading) · 74 jobs ÷ 12 tabs ≈ <strong>5–6 min</strong> per full run</li>
+<li>Every retry adds its full job time again — a slow site day can double the run</li>
+<li>Bank analogy: 74 customers, 12 counter windows, one (government) clerk serving
+  all windows — more windows ≠ proportionally faster</li>
+</ul>
+<hr />
+<p><em>Compiled from the debugging sessions of July 2026 — every lesson here was paid
+for with a real bug.</em></p>
+</div>
+</article>
+<section class="more">
+<h2>More on Vahan</h2><ul><li><a href="../guide-to-the-new-vahan-public-report-portal/">Guide to the new Vahan public report portal</a></li><li><a href="../known-issues-and-caveats/">Known issues and caveats</a></li><li><a href="../technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">Technical changes moving from Vahan4Dashboard to Vahan Public Report</a></li><li><a href="../vahan-data-api-plan-part-1/">Vahan Data API plan part 1</a></li><li><a href="../vahan-data-api-requirements-rules-and-roadmap/">Vahan Data API requirements rules and roadmap</a></li><li><a href="../vahan-glossary-of-key-terms/">VAHAN glossary of key terms</a></li><li><a href="../vahan-portal-knowledge/">Vahan portal knowledge</a></li></ul>
+<a class="back" href="../../#d0357b9b">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

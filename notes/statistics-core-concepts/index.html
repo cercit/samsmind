@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics core concepts | SamsMind notes</title>
+<meta name="description" content="Statistics core concepts cover six key ideas, hypothesis testing, Excel tools, and test selection for continuous and discrete data.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/statistics-core-concepts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Statistics core concepts">
+<meta property="og:description" content="Statistics core concepts cover six key ideas, hypothesis testing, Excel tools, and test selection for continuous and discrete data.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/statistics-core-concepts/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/statistics-core-concepts/#article","headline":"Statistics core concepts","description":"Statistics core concepts cover six key ideas, hypothesis testing, Excel tools, and test selection for continuous and discrete data.","url":"https://samsm.vercel.app/samsmind/notes/statistics-core-concepts/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/statistics-core-concepts/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Six Sigma","keywords":"statistics, hypothesis-testing, excel, central-limit-theorem, chi-square","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Statistics core concepts","item":"https://samsm.vercel.app/samsmind/notes/statistics-core-concepts/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Six Sigma</nav>
+<article>
+<h1>Statistics core concepts</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Six Sigma · statistics, hypothesis-testing, excel, central-limit-theorem, chi-square</p>
+<p class="summary">Statistics core concepts cover six key ideas, hypothesis testing, Excel tools, and test selection for continuous and discrete data.</p>
+
+<div class="body">
+<p>The whole statistical half of the programme reduces to about six ideas. It looks like more because
+it arrives fast and in unfamiliar words.</p>
+<h3>The six</h3>
+<p><strong>Y = f(X)</strong> — the outcome you care about is a function of its inputs. The entire method is finding
+which X's actually move Y. Everything in Analyse is this.</p>
+<p><strong>Centre vs spread</strong> — mean and median describe the centre; standard deviation describes the spread.
+<strong>Six Sigma attacks the spread.</strong> The goal is consistency, not a better average.</p>
+<p><strong>H₀, the null hypothesis</strong> — always the statement of <em>no</em> difference. You set it up in order to try
+to disprove it. It is written about a population parameter and always carries <code>=</code>, <code>≤</code> or <code>≥</code>.</p>
+<p><strong>p &lt; 0.05</strong> — the difference is unlikely to be chance alone, so reject the null: the effect is real.
+A large p means <em>no evidence of a difference</em>, which is not the same as proof there is none.</p>
+<p><strong>Empirical Rule</strong> — for normal data, 68% falls within 1σ of the mean, 95% within 2σ, 99.7% within
+3σ. Chebyshev's Theorem is the weaker version used when normality is not safe to assume.</p>
+<p><strong>Central Limit Theorem</strong> — sample averages behave normally even when the underlying data does not.
+This is why a sample can speak for a population you never fully measure.</p>
+<h3>Population vs sample</h3>
+<table>
+<thead>
+<tr>
+<th>Population parameter</th>
+<th>Sample statistic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mean (µ)</td>
+<td>sample mean (x̄)</td>
+</tr>
+<tr>
+<td>standard deviation (σ)</td>
+<td>sample std deviation (s)</td>
+</tr>
+<tr>
+<td>proportion (p)</td>
+<td>sample proportion (p̂)</td>
+</tr>
+</tbody>
+</table>
+<p>Testing a population parameter using sample statistics, on normal data, is <strong>parametric testing</strong>.</p>
+<h3>Choosing the right test</h3>
+<table>
+<thead>
+<tr>
+<th>Outcome (Y)</th>
+<th>X is discrete (groups, categories)</th>
+<th>X is continuous (a measured number)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Continuous</strong> — time, amount, rate</td>
+<td>t-test (1-sample, 2-sample, paired) · <strong>ANOVA</strong> for 3+ groups</td>
+<td><strong>Regression</strong> and correlation</td>
+</tr>
+<tr>
+<td><strong>Discrete</strong> — pass/fail, category</td>
+<td><strong>Chi-square</strong> · proportion tests (p, 2p)</td>
+<td>Logistic regression</td>
+</tr>
+</tbody>
+</table>
+<p>Find your Y down the left, your X across the top; the cell names the test.</p>
+<p><strong>Note for lending work:</strong> most lending data is counts and categories, so expect to live in the
+chi-square and proportion-test box far more than a manufacturing textbook does.</p>
+<h3>Correlation vs regression</h3>
+<ul>
+<li><strong>Correlation</strong> describes the <em>strength</em> of a linear relationship (coefficient r)</li>
+<li><strong>Regression</strong> tells you how to draw the line that <em>predicts</em> — it minimises residuals</li>
+<li>Neither establishes causation</li>
+</ul>
+<h3>Doing it in Excel 2010</h3>
+<p>The <strong>Analysis ToolPak</strong> ships with Excel and needs no admin rights, but is off by default:</p>
+<blockquote>
+<p>File → Options → Add-Ins → <em>Manage: Excel Add-ins</em> → <strong>Go</strong> → tick <strong>Analysis ToolPak</strong> → OK
+Then: <strong>Data → Data Analysis</strong></p>
+</blockquote>
+<p>That gives Descriptive Statistics, Histogram, Correlation, Regression, ANOVA and the t-tests —
+essentially the whole syllabus.</p>
+<p><strong>What Excel 2010 lacks:</strong> native Pareto and histogram <em>chart</em> types (added in Excel 2016). Pareto
+matters in Six Sigma, so build it manually: sort descending, add a cumulative-% column, plot that on
+a secondary axis as a line.</p>
+<p><strong>Google Sheets</strong> has no equivalent panel but the functions are native: <code>CORREL</code>, <code>LINEST</code>,
+<code>T.TEST</code>, <code>CHISQ.TEST</code>, <code>STDEV</code>.</p>
+<h3>Design of Experiments — the honest limitation</h3>
+<p>DOE assumes you can <em>set factor levels deliberately</em>. You cannot randomise a live loan file or run a
+customer at two interest rates. Applying DOE to an observational process is the real limit of
+factory Six Sigma in lending — worth asking the trainer about directly, see [[Questions-To-Ask]].</p>
+<p>Related: [[DMAIC-Roadmap]] (steps 7–9) · [[Six-Sigma-INDEX]]</p>
+</div>
+</article>
+<section class="more">
+<h2>More on Six Sigma</h2><ul><li><a href="../choosing-a-green-belt-project/">Choosing a green belt project</a></li><li><a href="../dmaic-roadmap-15-steps/">DMAIC roadmap 15 steps</a></li><li><a href="../gemba-walk-insights-for-lending/">Gemba walk insights for lending</a></li><li><a href="../six-sigma-core-concepts/">Six sigma core concepts</a></li><li><a href="../six-sigma-for-product-management-roles/">Six sigma for product management roles</a></li><li><a href="../the-eight-wastes/">The eight wastes</a></li><li><a href="../value-stream-mapping/">Value stream mapping</a></li></ul>
+<a class="back" href="../../#e2adf3db">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

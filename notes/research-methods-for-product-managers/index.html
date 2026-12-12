@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research methods for product managers | SamsMind notes</title>
+<meta name="description" content="Research methods for product managers covers primary vs secondary research, sequencing, bias, question design, and frameworks for PMs.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/research-methods-for-product-managers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Research methods for product managers">
+<meta property="og:description" content="Research methods for product managers covers primary vs secondary research, sequencing, bias, question design, and frameworks for PMs.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/research-methods-for-product-managers/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/research-methods-for-product-managers/#article","headline":"Research methods for product managers","description":"Research methods for product managers covers primary vs secondary research, sequencing, bias, question design, and frameworks for PMs.","url":"https://samsm.vercel.app/samsmind/notes/research-methods-for-product-managers/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/research-methods-for-product-managers/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Product management course","keywords":"product-management, user-research, primary-research, secondary-research, survey-design","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Research methods for product managers","item":"https://samsm.vercel.app/samsmind/notes/research-methods-for-product-managers/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Product management course</nav>
+<article>
+<h1>Research methods for product managers</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Product management course · product-management, user-research, primary-research, secondary-research, survey-design</p>
+<p class="summary">Research methods for product managers covers primary vs secondary research, sequencing, bias, question design, and frameworks for PMs.</p>
+
+<div class="body">
+<h2>Research Methods for Product Managers</h2>
+<h3>Core purpose</h3>
+<p>Research exists to kill assumptions before spending engineering time. Every method is a tool to discover you were wrong.</p>
+<h3>Seven research types a PM performs</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Question it answers</th>
+<th>Typical output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User research</td>
+<td>What are the user's needs, pain points and behaviours?</td>
+<td>Personas, pain-point list, journey map</td>
+</tr>
+<tr>
+<td>Market research</td>
+<td>Is this market viable? What are the trends and size?</td>
+<td>TAM/SAM/SOM, trend brief, opportunity sizing</td>
+</tr>
+<tr>
+<td>Competitor research</td>
+<td>What are competitors shipping, at what price, with what features?</td>
+<td>Feature matrix, pricing comparison, gap analysis</td>
+</tr>
+<tr>
+<td>Customer research</td>
+<td>Who are the segments and personas, what do they expect?</td>
+<td>Segmentation, persona set, expectation map</td>
+</tr>
+<tr>
+<td>Technical research</td>
+<td>Can we actually build this with what exists today?</td>
+<td>Feasibility note, tech constraint list</td>
+</tr>
+<tr>
+<td>Product‑market fit research</td>
+<td>Is this product a genuine fit for the target market?</td>
+<td>PMF survey scores, retention curves</td>
+</tr>
+<tr>
+<td>Financial viability research</td>
+<td>Will this make money for us?</td>
+<td>Unit economics, pricing model, business case</td>
+</tr>
+</tbody>
+</table>
+<p>Technical research stops you writing PRDs for impossible tech. Financial viability stops you shipping a feature that bankrupts the company.</p>
+<h3>Primary vs secondary research</h3>
+<ul>
+<li><strong>Primary</strong>: data you generate first‑hand (interviews, surveys, usability tests, your own analytics, A/B tests on your product).  </li>
+<li><strong>Secondary</strong>: data that already exists (market reports, competitor analysis, app‑store reviews, academic papers, internal data, government data).  </li>
+</ul>
+<p>Same method can be either: your own A/B results are primary; reading a competitor’s published A/B is secondary.</p>
+<h3>Sequencing rule: secondary first</h3>
+<ol>
+<li>Look at your own data (analytics, reviews, support tickets).  </li>
+<li>Form a testable hypothesis from that data.  </li>
+<li>Use the data to decide which cohort to talk to.  </li>
+<li>Then run primary research to confirm or kill the hypothesis.  </li>
+</ol>
+<p>Example: Myntra data showed women in Tier 1 cities browse 6‑7 PM but rarely buy. Asking that cohort “what would make you buy instantly?” would be wrong; the conversion‑focused cohort is the opposite group.</p>
+<h3>Know your output before you ask</h3>
+<p>Microsoft’s Excel PM team gets 30 minutes with the top 20 power users twice a year and may ask only two questions. If you do not know what decision the answer will inform, you waste the scarce access.<br />
+Principle: decide the decision first, then craft questions that will inform it without revealing your goal to the participant.</p>
+<h3>Bias is the enemy</h3>
+<p>During a Swiggy diabetes exercise a participant suggested diabetics already know what to order; that was labeled 100 % bias. A relative with diabetes orders pizza weekly, proving the opposite assumption is also bias. Bias feels like common sense; the only defence is data plus real‑user talk, which is why secondary research comes first.</p>
+<h3>Needs versus behaviour</h3>
+<ul>
+<li><strong>Need</strong>: what the user says they want.  </li>
+<li><strong>Behaviour</strong>: what the user actually does (logged actions).  </li>
+</ul>
+<p>When they diverge, trust the behaviour. PhonePe UPI Lite example: friends asked to raise the no‑PIN limit from ₹2 000 to ₹5 000, but analytics showed they never used UPI Lite. The stated need was useless because the behaviour was zero.</p>
+<h3>Question wording decides the answer</h3>
+<p>A single word changes the framing:<br />
+- “exploring a life with them” → Shaadi.com (matrimony)<br />
+- “exploring something fun with them” → Tinder/Bumble (casual)  </p>
+<p>Leading, intrusive, or solution‑asking questions produce useless data. In the Swiggy diabetes survey exercise, almost every question failed on at least one of six checks (see below).</p>
+<h3>Six‑check survey question test</h3>
+<p>Run every survey question through these filters; rewrite if any fail.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Fails if…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Asks for a solution (“which feature would you want”)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Is leading (pre‑loads an opinion)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Is intrusive (asks sensitive data without trust)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>You already have the answer in your own analytics</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Labels the respondent (names condition, income, identity)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cannot invalidate your hypothesis (no possible answer would make you abandon the idea)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Good example</strong> (Swiggy diabetes):<br />
+“When you ordered food last time on Swiggy, what was your biggest concern?”<br />
+Options: no concerns; health impact; body‑sugar impact; delivery/packaging/food quality; other reason not listed.<br />
+It mentions no feature, no label, anchors to a real event, includes an escape hatch, and can kill the hypothesis if most pick “no concerns”.</p>
+<h3>Interview techniques</h3>
+<ul>
+<li>Start with “Tell me about…” not “Do you…”.  </li>
+<li>Keep silence; users reveal more when you pause.  </li>
+<li>Probe “why?” three times.  </li>
+<li>Record and transcribe with consent.  </li>
+<li>Group insights into jobs‑to‑be‑done, frustrations, motivations.  </li>
+</ul>
+<p><strong>Bad questions</strong> to avoid:<br />
+- “Which feature do you like the most?”<br />
+- “Which feature do you hate the most?”<br />
+- “If you were a PM, what feature would you build?”<br />
+- “How good is my product?”  </p>
+<p>These validate your own thesis; if the user could do your job, why pay you a PM salary?</p>
+<p><strong>Substitution test</strong> (powerful opening):<br />
+“What happens if you wake up tomorrow and you cannot find [my product] on any of your devices?”<br />
+Responses reveal criticality, switching cost, and emotional load without naming those concepts.</p>
+<h3>Frameworks &amp; models</h3>
+<h4>Classification grid (qual/quant vs primary/secondary)</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Qual/Quant</th>
+<th>Primary/Secondary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Survey</td>
+<td>Quant (counts, ratings)</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>Interviews</td>
+<td>Both (text + any scales)</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>A/B test</td>
+<td>Quant</td>
+<td>Primary if your own data; secondary if competitor’s published result</td>
+</tr>
+<tr>
+<td>FGD</td>
+<td>Both</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>Usability study</td>
+<td>Mostly qual (observation, text)</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>Data analytics</td>
+<td>Quant</td>
+<td>Primary (your own product)</td>
+</tr>
+<tr>
+<td>Customer feedback</td>
+<td>Both (stars quant, free text qual)</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>Ethnographic study</td>
+<td>Qual</td>
+<td>Primary</td>
+</tr>
+</tbody>
+</table>
+<p>Use this grid to name a method and instantly state the evidence type and whether you must generate the data.</p>
+<h4>1:1 interview flow (≈40 min)</h4>
+<ol>
+<li>Warm‑up (5 min): rapport, lower defences.  </li>
+<li>Context (10 min): background, situation.  </li>
+<li>Core (20 min): pain points, workflows, decisions.  </li>
+<li>Wrap‑up (5 min): feedback, follow‑up permission.  </li>
+</ol>
+<p>Tips: ask “Tell me about…”, keep silence, probe why three times, record with consent, theme insights.</p>
+<h4>Survey flow</h4>
+<ol>
+<li>Define the decision the survey will inform.  </li>
+<li>Target the right audience (segment first).  </li>
+<li>Keep it short (7–10 questions max).  </li>
+<li>Mix Likert, multiple choice, open‑ended.  </li>
+<li>Pilot with five people, watch confusion.  </li>
+</ol>
+<p>Pitfalls: leading questions, too long, sampling only active users.<br />
+Best practice: neutral language (“How satisfied are you?”), 5‑ or 7‑point scale, incentivise, close the loop.</p>
+<h4>A/B testing steps</h4>
+<ol>
+<li>Define single metric (conversion, click‑through, retention, etc.).  </li>
+<li>Build variant A (control) and B (change).  </li>
+<li>Split large, random, comparable users (e.g., 25 k vs 25 k).  </li>
+<li>Run defined period; do not peek early.  </li>
+<li>Flip groups (show A to former B, B to former A).  </li>
+<li>Compare across both runs; if winner holds, it is real.  </li>
+<li>Make winner default.  </li>
+</ol>
+<p>Political value: A/B results are your Brahmastra — evidence that ends stakeholder debates.</p>
+<h4>Data analytics (always first step)</h4>
+<p>Look at: acquisition sources, funnel drop‑offs, action points, session counts/frequency/recency, clickstream, heatmaps.<br />
+External sources that count: Play Store/App Store reviews, Twitter threads, Amazon reviews.<br />
+Example: Ola/Uber‑style ride data shows cancellations spike at a time/zone → you know which drivers/riders to interview and what to ask.</p>
+<h4>Customer feedback</h4>
+<p>Structured post‑transaction signals: ratings (quant) and free text (qual).<br />
+Swiggy/Zomato ask delivery experience, agent behaviour, food quality, store preference, etc.<br />
+Zomato’s karma score built from feedback patterns to detect fraudulent refund claims — feedback becomes a revenue‑protecting mechanism.</p>
+<h4>Which method for which question (decision table)</h4>
+<table>
+<thead>
+<tr>
+<th>Your question</th>
+<th>Method</th>
+<th>Qual/Quant</th>
+<th>Why</th>
+<th>Concrete example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which steps in our onboarding confuse users most?</td>
+<td>Usability interview</td>
+<td>Qual</td>
+<td>Direct observation finds nuanced pain points</td>
+<td>8 users think aloud through onboarding</td>
+</tr>
+<tr>
+<td>Did our release move engagement?</td>
+<td>Data analytics</td>
+<td>Quant</td>
+<td>Large‑scale behavioural data quantifies change</td>
+<td>Compare churn pre/post feature</td>
+</tr>
+<tr>
+<td>Which of 10 features matter most to a broad base?</td>
+<td>Survey</td>
+<td>Quant</td>
+<td>Statistically meaningful input from many users</td>
+<td>Ranking survey to 500 customers</td>
+</tr>
+<tr>
+<td>How do segments feel about new pricing?</td>
+<td>FGD</td>
+<td>Qual</td>
+<td>Captures live debate and reasoning</td>
+<td>3 virtual groups of 6‑8 on pricing tiers</td>
+</tr>
+<tr>
+<td>Why do users do this strange thing our data shows?</td>
+<td>1:1 interview</td>
+<td>Qual</td>
+<td>Conversation surfaces motivation</td>
+<td>“Walk me through the last time you did X”</td>
+</tr>
+<tr>
+<td>What really happens in the user’s environment?</td>
+<td>Ethnographic study</td>
+<td>Qual</td>
+<td>Behaviour is situational, cannot be recalled in a chair</td>
+<td>Sitting in a clinic; flying in aircraft; two weeks on support calls</td>
+</tr>
+<tr>
+<td>Which of these two designs converts better?</td>
+<td>A/B test</td>
+<td>Quant</td>
+<td>Isolates one variable at scale with control</td>
+<td>Red vs blue CTA on 25 k each, then flipped</td>
+</tr>
+<tr>
+<td>Can users complete the core task at all?</td>
+<td>Usability study</td>
+<td>Both</td>
+<td>Task completion rates + observed confusion</td>
+<td>5‑8 users, 4 tasks, measured and observed</td>
+</tr>
+<tr>
+<td>Is this problem even worth solving?</td>
+<td>Survey with invalidating option</td>
+<td>Quant</td>
+<td>One well‑posed question can kill hypothesis cheaply</td>
+<td>“When you last ordered, what was your biggest concern? — I had no concerns”</td>
+</tr>
+<tr>
+<td>What is the market and who else is in it?</td>
+<td>Secondary research</td>
+<td>Both</td>
+<td>Data already exists; generating yourself is waste</td>
+<td>Industry reports, competitor teardowns, app‑store reviews</td>
+</tr>
+</tbody>
+</table>
+<h4>Commitment test</h4>
+<p>Check whether enthusiasm for an unbuilt product is real.<br />
+1. Build hypothesis from data, not enthusiasm.<br />
+2. Create a prototype (pen‑and‑paper, Figma, AI‑generated).<br />
+3. Give it to the user who claims to love the idea.<br />
+4. Ask them to commit something real (time, attention, deposit, pilot slot).<br />
+5. Observe if enthusiasm drops.<br />
+If they make excuses, that is your retention forecast; they will not adopt the product later.</p>
+<h3>Common mistakes to avoid</h3>
+<ol>
+<li>Asking users to design the product.  </li>
+<li>Writing leading questions without noticing (use the Amitabh Bachchan test).  </li>
+<li>Skipping secondary research because primary feels more exciting.  </li>
+<li>Trusting what a friendly user tells you; cross‑check stated needs against usage data.  </li>
+<li>Confusing adoption with retention (novelty spikes fade).  </li>
+<li>Running a focus group without managing the room (dominant voices skew results).  </li>
+<li>Using FGDs for sensitive topics (health, money, embarrassment).  </li>
+<li>Asking for sensitive data you have not earned trust for.  </li>
+<li>Writing surveys longer than 7–10 questions (completion rate drops).  </li>
+<li>Sampling only happy, active users (excludes churned users you need to hear from).  </li>
+<li>Stopping an A/B test when it shows the result you wanted; run full duration then flip cohorts.  </li>
+<li>Confusing “can’t do it” with “doesn’t want it” (Copilot story: feature worked but users couldn’t find it).  </li>
+<li>Treating a question as neutral because it feels neutral to you; read it aloud as the respondent.  </li>
+<li>Doing research that cannot change your mind (rubber stamp).  </li>
+</ol>
+<h3>Interview &amp; portfolio angle</h3>
+<p><strong>In a PM interview</strong><br />
+- Name the decision first: “I’d want to know whether this problem is worth solving, so I’d start with…”.<br />
+- Sequence secondary before primary: “First I’d look at our analytics and support tickets, then design interviews around the gap.”<br />
+- State how you’d know you were wrong: “If fewer than 30 % pick the sugar‑related option, I’d conclude the hypothesis is dead.”  </p>
+<p><strong>Portfolio artefacts</strong><br />
+1. Filled classification grid with a sentence per method on when you’d use it.<br />
+2. Survey design with annotations: take the Swiggy diabetes brief, write five questions, note which of the six checks each passes and why.<br />
+3. One‑page research plan for a real product: business question, secondary findings, hypothesis, cohort, two primary methods with justification, and the result that would kill the idea.  </p>
+<p>Posting these on LinkedIn tags the school and builds a visible track record.</p>
+<h3>Glossary (selected)</h3>
+<ul>
+<li><strong>A/B testing</strong> – Showing two variants to comparable groups and measuring which performs better on one defined metric.  </li>
+<li><strong>Attitudes (user)</strong> – Perceptions and opinions about a product or brand.  </li>
+<li><strong>Behaviour (user)</strong> – What a user actually does inside a product; the truth when it contradicts what they say.  </li>
+<li><strong>Cohort</strong> – Defined group sharing a characteristic or behaviour, used as unit of comparison.  </li>
+<li><strong>Cohort flip</strong> – Swapping which group sees which variant partway through an A/B test to confirm the variant caused the result.  </li>
+<li><strong>Escape‑hatch option</strong> – Survey answer such as “my reason is not listed here” that reveals when your option set was wrong.  </li>
+<li><strong>FGD (Focus Group Discussion)</strong> – Moderated discussion with 5‑8 users exploring shared perceptions; not for sensitive topics.  </li>
+<li><strong>Hypothesis</strong> – Single testable belief about user behaviour, stated so a specific result would prove it false.  </li>
+<li><strong>Invalidation</strong> – Designing research so some possible outcome would kill your idea; research without it is a rubber stamp.  </li>
+<li><strong>Leading question</strong> – Question that pre‑loads an opinion, making agreement the easy path.  </li>
+<li><strong>Likert scale</strong> – Rating scale, usually 1‑5 or 1‑7, capturing degree of agreement or satisfaction.  </li>
+<li><strong>Mom Test</strong> – People who like you will lie to protect feelings; ask questions that make lying impossible.  </li>
+<li><strong>Needs (user)</strong> – Problems users say they are trying to solve.  </li>
+<li><strong>Primary research</strong> – Data you generate yourself, first‑hand, that nobody else has.  </li>
+<li><strong>Qualitative research</strong> – Text‑ and observation‑based with small samples answering why and how.  </li>
+<li><strong>Quantitative research</strong> – Number‑based with large samples answering how many and how much.  </li>
+<li><strong>Sampling</strong> – Choosing who is included; poor sampling (e.g., only active users) invalidates work.  </li>
+<li><strong>Secondary research</strong> – Data that already exists and you read to extract information; always the first step.  </li>
+<li><strong>Substitution test</strong> – Interview question “what happens if this product disappears tomorrow?” to reveal criticality and switching cost.  </li>
+<li><strong>Task completion rate</strong> – Percentage of usability study participants who finish a defined task.  </li>
+<li><strong>Technical research</strong> – Whether the thing you want to build can be built with existing technology.  </li>
+<li><strong>Time on task</strong> – How long a usability participant takes to complete a defined task.  </li>
+<li><strong>UAT (User Acceptance Testing)</strong> – Small group runs real end‑to‑end flow before GA to confirm build is acceptable.  </li>
+<li><strong>Usability study</strong> – Watching real users attempt defined tasks with a product or prototype to find where they struggle; typically 5‑8 participants.  </li>
+<li><strong>User research</strong> – Systematic study of target users and their requirements to add realistic context and insight to the design process.</li>
+</ul>
+</div>
+</article>
+<section class="more">
+<h2>More on Product management course</h2><ul><li><a href="../bias-teardown-ten-interview-questions-for-zepto/">Bias teardown: ten interview questions for Zepto</a></li><li><a href="../minimum-viable-product/">Minimum viable product</a></li><li><a href="../personas-empathy-maps-and-user-journeys/">Personas empathy maps and user journeys</a></li><li><a href="../usability-testing-and-concept-validation/">Usability testing and concept validation</a></li><li><a href="../user-interview-knowledge-note/">User interview knowledge note</a></li><li><a href="../what-and-how-test-for-user-interview-questions/">What-and-how test for user-interview questions</a></li></ul>
+<a class="back" href="../../#2579cb7b">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

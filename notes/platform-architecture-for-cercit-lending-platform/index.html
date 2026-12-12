@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform architecture for cercit lending platform | SamsMind notes</title>
+<meta name="description" content="Platform architecture describes moving business logic from the browser to backend services for cercit&#x27;s lending platform.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/platform-architecture-for-cercit-lending-platform/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Platform architecture for cercit lending platform">
+<meta property="og:description" content="Platform architecture describes moving business logic from the browser to backend services for cercit&#x27;s lending platform.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/platform-architecture-for-cercit-lending-platform/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/platform-architecture-for-cercit-lending-platform/#article","headline":"Platform architecture for cercit lending platform","description":"Platform architecture describes moving business logic from the browser to backend services for cercit's lending platform.","url":"https://samsm.vercel.app/samsmind/notes/platform-architecture-for-cercit-lending-platform/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/platform-architecture-for-cercit-lending-platform/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"cercit","keywords":"platform-architecture, cercit, lending-platform, decision-engine, backend-services","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Platform architecture for cercit lending platform","item":"https://samsm.vercel.app/samsmind/notes/platform-architecture-for-cercit-lending-platform/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › cercit</nav>
+<article>
+<h1>Platform architecture for cercit lending platform</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · cercit · platform-architecture, cercit, lending-platform, decision-engine, backend-services</p>
+<p class="summary">Platform architecture describes moving business logic from the browser to backend services for cercit&#x27;s lending platform.</p>
+
+<div class="body">
+<h2>Platform architecture — from cercit to an end-to-end lending platform</h2>
+<p>Status: draft for decision
+Created: 17 Sep 2026
+Related: [[09-Admin-Console-and-IAM-Policy]] · [[11-Impact-Analysis]] · [[12-Future-Proofing-Decision-Pack]]</p>
+<hr />
+<h3>Your question: is the webpage just the front end?</h3>
+<p>Your mental model is the right target. It is not how cercit works today.</p>
+<p>A webpage should be a window: it shows data and sends the user's actions somewhere else. Decisions, data and models should live behind it, where the user cannot see or change them. In cercit right now, three pieces of real business logic run inside the browser:</p>
+<table>
+<thead>
+<tr>
+<th>Logic</th>
+<th>File</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The 18 credit rules</td>
+<td><code>src/lib/policy-rule-engine.ts</code></td>
+<td>Anyone can open the browser's developer tools and read or alter them before a result is shown</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td><code>src/lib/engine.ts</code></td>
+<td>Uses a 5-band mock matrix that disagrees with the database</td>
+</tr>
+<tr>
+<td>The ML risk model</td>
+<td><code>src/lib/risk-score-model.ts</code> + <code>public/models/cercit-risk-v1.onnx</code></td>
+<td>The trained model is downloadable, and the score is computed on the user's machine</td>
+</tr>
+</tbody>
+</table>
+<p>And there is a second copy of the policy engine on the server — <code>fn_run_policy_engine</code> in <code>sql/004_functions.sql</code>. Two engines for one policy means they will drift apart, and nobody will know which one decided a given loan.</p>
+<p>The backend pieces that do sit where they should: Supabase Postgres (tables, decision and assessment functions, RLS policies not yet applied) and six AWS Lambda document extractors (built, not deployed).</p>
+<p>One more finding: <code>bank-statement-parser</code>, <code>cashflow-analyzer</code>, <code>salary-slip-parser</code>, <code>document-classifier</code>, <code>cam-data-assembler</code>, <code>scheme-eligibility</code>, <code>employer-verifier</code> and <code>ccr-parser</code> sit in <code>src/lib</code> with nothing importing them. They duplicate what the Lambdas do. Dead code that looks like a feature is a problem during due diligence — a buyer will ask what it does.</p>
+<p>So, corrected: <strong>in the target design, the webpage has no business logic. In cercit today, it has the most important business logic.</strong> Moving it out is the first architecture job.</p>
+<h3>The lending lifecycle a commercial platform has to cover</h3>
+<p>cercit today covers roughly steps 3 to 8, and only for the officer's view.</p>
+<pre><code class="language-mermaid">flowchart LR
+  L[1 Lead] --&gt; K[2 Onboarding &amp; KYC]
+  K --&gt; A[3 Application]
+  A --&gt; D[4 Documents]
+  D --&gt; G[5 Data gathering&lt;br/&gt;bureau, AA, employer, Vahan]
+  G --&gt; S[6 Assessment&lt;br/&gt;rules, model, pricing]
+  S --&gt; X[7 Decision&lt;br/&gt;officer or STP]
+  X --&gt; KF[8 Sanction &amp; KFS]
+  KF --&gt; E[9 Agreement&lt;br/&gt;e-sign, e-stamp]
+  E --&gt; P[10 Pre-disbursal checks&lt;br/&gt;insurance, NACH, RC]
+  P --&gt; DB[11 Disbursal to dealer]
+  DB --&gt; SV[12 Servicing&lt;br/&gt;EMI, charges, prepayment]
+  SV --&gt; C[13 Collections]
+  SV --&gt; CL[14 Closure&lt;br/&gt;NOC, hypothecation removal]
+  CL --&gt; R[15 Retention &amp; purge]
+</code></pre>
+<p>Running across all fifteen: identity and access, configuration and policy, audit, consent, notifications, fraud and AML monitoring, grievance, regulatory reporting (CIC, FIU-IND, RBI returns), and a data platform.</p>
+<h3>Should these be built separately? Yes.</h3>
+<p>cercit is currently one React app doing five jobs: public website, customer application, officer console, admin screens, and decision engine. That is fine for a prototype and wrong for a product. Recommended split:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Build or buy</th>
+<th>Why separate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Decisioning engine</strong> — rules, model scoring, pricing, CAM</td>
+<td>Build. This is the IP</td>
+<td>Different change cadence, heavy audit, must be server-side</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Configuration &amp; policy service</strong> — parameter register, versions, maker-checker, flags</td>
+<td>Build</td>
+<td>Every other module reads from it; "change as a feature" lives here</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Identity &amp; access</strong></td>
+<td>Buy/adopt (Supabase Auth now; Keycloak or a managed IdP later)</td>
+<td>Security-critical; lenders will demand SSO</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Origination workflow (LOS)</strong> — application, case queue, tasks</td>
+<td>Build, thin</td>
+<td>The glue between customer and decision</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>KYC &amp; onboarding hub</strong></td>
+<td>Build the hub, buy the providers</td>
+<td>Providers change; the hub's interface should not</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Document AI</strong></td>
+<td>Build (Lambdas exist)</td>
+<td>Scales separately, GPU/OCR costs</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Data connectors</strong> — bureau, AA, Vahan, PAN</td>
+<td>Build adapters, buy data</td>
+<td>Each provider fails differently</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Documentation</strong> — KFS, sanction, agreement, e-sign, e-stamp</td>
+<td>Build templates, buy e-sign/e-stamp</td>
+<td>Legal templates versioned like policy</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Loan management (LMS)</strong> — schedules, EMI, charges, prepayment, closure</td>
+<td>Buy or partner first</td>
+<td>Large, accounting-heavy, well served by existing Indian vendors</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Collections</strong></td>
+<td>Later; buy or partner</td>
+<td>Out of Phase 1</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Fraud &amp; AML monitoring</strong></td>
+<td>Build rules, buy screening lists</td>
+<td>Different users (compliance), different data</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Grievance &amp; customer service</strong></td>
+<td>Build thin or use a CRM</td>
+<td>Regulatory SLAs</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Co-lending &amp; partnerships</strong></td>
+<td>Later</td>
+<td>Only if a bank partner is signed</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Data &amp; reporting platform</strong></td>
+<td>Build</td>
+<td>MIS, model monitoring, regulator returns</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Front ends</strong> — customer app, staff console, admin console, dealer portal</td>
+<td>Build, shared design system</td>
+<td>Different users, different security</td>
+</tr>
+</tbody>
+</table>
+<p>Modules 1, 2, 3 and 15 are the minimum split to do next. The rest can stay as folders inside one backend (a "modular monolith") until volume justifies breaking them out — see [[12-Future-Proofing-Decision-Pack]].</p>
+<h3>How "change as a feature" actually works</h3>
+<p>Five mechanisms. Together they mean a regulation change or a new provider is a configuration change with an approval, not a software release.</p>
+<p><strong>1. Parameters are data with a schema.</strong> Every row in [[08-Admin-Parameter-Register]] becomes a record that knows its type, unit, allowed range, owner role, approver role, whether it is locked, and which regulation it traces to. The admin screen is generated from that schema, so adding a parameter does not need a new screen.</p>
+<p><strong>2. Everything is effective-dated.</strong> A value has a from-date and a to-date. Changes are scheduled, not applied on click. Every decision records which version it used.</p>
+<p><strong>3. Rules are decision tables, not code.</strong> The 18 rules become rows: parameter, operator, threshold, severity, reason code, version. A server-side engine evaluates them. Thresholds never appear in source code.</p>
+<p><strong>4. Providers sit behind adapters.</strong> A KYC provider, bureau or AA connector implements one interface. Switching vendor is a dropdown on the activation tab.</p>
+<p><strong>5. Features ship dark.</strong> New capability is released switched off and turned on per tenant, product, branch or percentage, through Off → Sandbox → Pilot → Live.</p>
+<p>A sixth, worth building later: a regulatory watch. New RBI and UIDAI circulars are pulled and summarised, and each one that touches a parameter opens a change request for the Policy Manager. That is a good use of AI — see [[12-Future-Proofing-Decision-Pack]].</p>
+<h3>What selling this requires</h3>
+<p>A company buying cercit will check these before it looks at the features.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Requirement</th>
+<th>cercit today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenancy</td>
+<td>Each lender's data and policy isolated — <code>tenant_id</code> everywhere plus RLS, or a dedicated deployment</td>
+<td>Single tenant</td>
+</tr>
+<tr>
+<td>Data residency</td>
+<td>All data in India</td>
+<td>Not pinned</td>
+</tr>
+<tr>
+<td>SSO</td>
+<td>Lender staff log in with their own identity provider (SAML/OIDC)</td>
+<td>Email + password</td>
+</tr>
+<tr>
+<td>Security assurance</td>
+<td>ISO 27001, SOC 2 Type II, annual VAPT by a CERT-In empanelled auditor</td>
+<td>None</td>
+</tr>
+<tr>
+<td>RBI outsourcing fit</td>
+<td>Right to audit, business continuity, exit plan, data handback on termination</td>
+<td>None</td>
+</tr>
+<tr>
+<td>DPDP</td>
+<td>Data processing agreement; the lender is the fiduciary, you are the processor</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Stated uptime, RTO and RPO, tested DR</td>
+<td>Not defined</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Documented APIs, webhooks, sandbox environment</td>
+<td>Internal only</td>
+</tr>
+<tr>
+<td>Configurability</td>
+<td>Lender sets its own policy, pricing, roles, workflow, branding</td>
+<td>Hardcoded</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Immutable trail, exportable for the lender's auditors</td>
+<td>Table exists, writable</td>
+</tr>
+<tr>
+<td>Commercials</td>
+<td>Usage metering (per application / per decision), billing</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Release notes, change notice to lenders, support SLAs</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>One regulatory point to settle with a lawyer: if cercit ever talks to borrowers on a lender's behalf, it may be a Lending Service Provider under the digital lending directions, which brings its own obligations. Sold purely as software run by the lender's staff, it is a technology vendor under outsourcing rules instead. The product boundary decides which.</p>
+<h3>Target shape</h3>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph Front[Front ends — no business logic]
+    CW[Customer web/app]
+    SC[Staff console]
+    AC[Admin console]
+    DP[Dealer portal]
+  end
+  GW[API gateway&lt;br/&gt;auth, rate limits, tenant]
+  Front --&gt; GW
+  subgraph Core[Core services]
+    IAM[Identity &amp; access]
+    CFG[Config &amp; policy service]
+    LOS[Origination workflow]
+    DEC[Decisioning&lt;br/&gt;rules + model + pricing]
+    KYC[KYC hub]
+    DOC[Document AI]
+    CON[Data connectors]
+    DOCS[Documentation &amp; e-sign]
+  end
+  GW --&gt; Core
+  DEC --&gt; CFG
+  LOS --&gt; DEC
+  LOS --&gt; KYC
+  LOS --&gt; DOC
+  LOS --&gt; CON
+  subgraph Later[Later / partner]
+    LMS[LMS]
+    COL[Collections]
+    AML[Fraud &amp; AML]
+    CLA[Co-lending]
+  end
+  Core --&gt; EV[(Event log &amp; audit)]
+  EV --&gt; DATA[Data platform&lt;br/&gt;MIS, monitoring, returns]
+  KYC -.adapters.-&gt; EXT[UIDAI KUA, CKYCR, V-CIP,&lt;br/&gt;DigiLocker, NSDL]
+  CON -.adapters.-&gt; EXT2[CIBIL, Experian, CRIF,&lt;br/&gt;AA, Vahan]
+</code></pre>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../cercit-lending-platform-blueprint/">Cercit lending platform blueprint</a></li></ul><h2>More on cercit</h2><ul><li><a href="../access-control-and-segregation-of-duties/">Access control and segregation of duties</a></li><li><a href="../ai-powered-credit-appraisal-system-for-new-vehicle-finance/">AI-powered credit appraisal system for new vehicle finance</a></li><li><a href="../cercit-core-rule-ai-assists-appraisal-policy-decides-humans-handle/">Cercit core rule: AI assists appraisal, policy decides, humans handle exceptions</a></li><li><a href="../cercit-phase-1-kyc-policy/">Cercit phase 1 KYC policy</a></li><li><a href="../cercit-policy-framework-overview/">Cercit policy framework overview</a></li><li><a href="../credit-policy-for-cercit-phase-1/">Credit policy for cercit Phase 1</a></li><li><a href="../kyc-norms-in-india/">KYC norms in India</a></li><li><a href="../lending-and-compliance-glossary/">Lending and compliance glossary</a></li></ul>
+<a class="back" href="../../#dcd7c4ed">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

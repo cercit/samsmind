@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known issues and caveats | SamsMind notes</title>
+<meta name="description" content="Known issues include dead placeholder links, AJAX‑populated values, spelling inconsistencies, duplicate entries, and data‑coverage caveats in the Vahan…">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/known-issues-and-caveats/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Known issues and caveats">
+<meta property="og:description" content="Known issues include dead placeholder links, AJAX‑populated values, spelling inconsistencies, duplicate entries, and data‑coverage caveats in the Vahan…">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/known-issues-and-caveats/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/known-issues-and-caveats/#article","headline":"Known issues and caveats","description":"Known issues include dead placeholder links, AJAX‑populated values, spelling inconsistencies, duplicate entries, and data‑coverage caveats in the Vahan…","url":"https://samsm.vercel.app/samsmind/notes/known-issues-and-caveats/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/known-issues-and-caveats/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Vahan","keywords":"vahan, vehicle-registration, documentation, known-issues, ajax-values","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Known issues and caveats","item":"https://samsm.vercel.app/samsmind/notes/known-issues-and-caveats/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Vahan</nav>
+<article>
+<h1>Known issues and caveats</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Vahan · vahan, vehicle-registration, documentation, known-issues, ajax-values</p>
+<p class="summary">Known issues include dead placeholder links, AJAX‑populated values, spelling inconsistencies, duplicate entries, and data‑coverage caveats in the Vahan portal.</p>
+
+<div class="body">
+<p>These are quirks captured on <strong>6 August 2026</strong>. They help you avoid misreading the portal — and they're the things most likely to change, so treat this page as living.</p>
+<h3>Dead / placeholder links</h3>
+<ul>
+<li>Footer <strong>TERMS OF USE</strong>, <strong>SITEMAP</strong> and <strong>FAQS</strong> all point to <code>#</code> — no destination.</li>
+<li>Header parents <strong>Reports, Public Dashboard, Public Report, Login</strong> are <code>#</code> toggles; only their child items lead anywhere.</li>
+</ul>
+<h3>Values that need JavaScript (can't be read from static HTML)</h3>
+<ul>
+<li><strong>RTO, Maker,</strong> and <strong>part of Class</strong> populate by AJAX after a selection — their full option lists load only in a browser.</li>
+<li><strong>Y-Axis / X-Axis</strong> options are AJAX-populated. The lists in <a>section 3</a> come from third-party scrapers and a methodology note, <strong>not</strong> the live rendered dropdown — treat as <strong>medium confidence</strong> and confirm in a browser.</li>
+<li>The live "All Vahan4 Running States (n/36)" numerator could not be verified.</li>
+</ul>
+<h3>Spelling &amp; formatting inconsistencies</h3>
+<ul>
+<li><strong>"Snorked Ladders"</strong> (Class) is almost certainly a typo for "Snorkel Ladders".</li>
+<li><strong>EV Type</strong> renders with punctuation on the report page (<code>ELECTRIC(BOV)</code>) but without it on the dashboard (<code>ELECTRIC BOV</code>).</li>
+<li><strong>Emission</strong> entries mix capitalisation styles (<code>BHARAT STAGE VI</code> vs <code>Bharat Trem Stage III</code>).</li>
+<li><strong>"Andaman &amp; Nicobar Island"</strong> is singular on the portal.</li>
+<li><strong>Maker</strong> names are known to carry spelling inconsistencies in the underlying data.</li>
+</ul>
+<h3>Duplicate / overlapping values</h3>
+<ul>
+<li><strong>EV Type</strong> duplicates four values that also appear in <strong>Fuel</strong>.</li>
+<li><strong>Category Group</strong> overlaps conceptually with <strong>Sub-Category</strong> (both split goods/passenger/weight).</li>
+<li><strong>"Excavator (Commercial)"</strong> and <strong>"Excavator (NT)"</strong> cover the same machine under different use types.</li>
+</ul>
+<h3>Values with unclear meaning</h3>
+<ul>
+<li><strong>"Snorked Ladders"</strong> — not clearly defined on the site; best read as a misspelling of a snorkel/aerial fire ladder.</li>
+<li>The precise distinction between <strong>Vehicle Class</strong>, <strong>Category Group</strong> and <strong>Sub-Category</strong> isn't defined on the page; the meanings in this guide are inferred from the Motor Vehicles Act category scheme.</li>
+</ul>
+<h3>Data-coverage caveats</h3>
+<ul>
+<li>The portal covers only RTOs running on <strong>Vahan 4.0 and Sarathi 4.0</strong>, with data from <strong>1970</strong>.</li>
+<li><strong>Telangana</strong> historically sat outside the VAHAN database and began integrating only in <strong>2025</strong>; its series may be missing or partial.</li>
+<li>All-India totals may <strong>not exactly match</strong> the sum of individual state figures, owing to refresh timing and archival reclassification.</li>
+<li>Report generation is <strong>CAPTCHA-gated and session-bound</strong>; long idle sessions may time out.</li>
+<li>Figures are <strong>registrations, not sales</strong> — see the <a>glossary</a>.</li>
+</ul>
+<h3>Confidence summary</h3>
+<p>Everything captured as a value in sections 2–3 was read from the served HTML on the review date and is <strong>high confidence</strong>, except the AJAX-populated lists flagged above. Meanings in the <a>glossary</a> are sourced from the portal and from MoRTH / NIC / Motor Vehicles Act material; where no official source defines a term, the guide says so rather than guessing.</p>
+<hr />
+<h3>Help keep this current</h3>
+<p>Option lists change whenever MoRTH updates the portal — a new fuel, a new emission norm, a new state joining Vahan 4. If you notice a change:
+1. Note the <strong>exact wording</strong> as it appears on the portal and the <strong>date</strong> you saw it.
+2. Open an issue or a pull request with the filter name and the old → new value.
+3. For AJAX-only values (RTO, Maker, Y/X-Axis), please mention that you confirmed it <strong>live in a browser</strong>.</p>
+</div>
+</article>
+<section class="more">
+<h2>More on Vahan</h2><ul><li><a href="../guide-to-the-new-vahan-public-report-portal/">Guide to the new Vahan public report portal</a></li><li><a href="../technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">Technical changes moving from Vahan4Dashboard to Vahan Public Report</a></li><li><a href="../vahan-auto-intelligence-pipeline/">Vahan auto intelligence pipeline</a></li><li><a href="../vahan-data-api-plan-part-1/">Vahan Data API plan part 1</a></li><li><a href="../vahan-data-api-requirements-rules-and-roadmap/">Vahan Data API requirements rules and roadmap</a></li><li><a href="../vahan-glossary-of-key-terms/">VAHAN glossary of key terms</a></li><li><a href="../vahan-portal-knowledge/">Vahan portal knowledge</a></li></ul>
+<a class="back" href="../../#23e49a78">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

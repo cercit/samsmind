@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vahan portal knowledge | SamsMind notes</title>
+<meta name="description" content="Vahan portal knowledge covers how to pull, clean, and verify public vehicle-registration data from India&#x27;s Vahan dashboard.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/vahan-portal-knowledge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Vahan portal knowledge">
+<meta property="og:description" content="Vahan portal knowledge covers how to pull, clean, and verify public vehicle-registration data from India&#x27;s Vahan dashboard.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/vahan-portal-knowledge/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/vahan-portal-knowledge/#article","headline":"Vahan portal knowledge","description":"Vahan portal knowledge covers how to pull, clean, and verify public vehicle-registration data from India's Vahan dashboard.","url":"https://samsm.vercel.app/samsmind/notes/vahan-portal-knowledge/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/vahan-portal-knowledge/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Vahan","keywords":"vahan, vehicle-registration, public-data","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Vahan portal knowledge","item":"https://samsm.vercel.app/samsmind/notes/vahan-portal-knowledge/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Vahan</nav>
+<article>
+<h1>Vahan portal knowledge</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Vahan · vahan, vehicle-registration, public-data</p>
+<p class="summary">Vahan portal knowledge covers how to pull, clean, and verify public vehicle-registration data from India&#x27;s Vahan dashboard.</p>
+
+<div class="body">
+<p>My notes on India's Vahan vehicle-registration dashboard, run by MoRTH and NIC under the Parivahan umbrella. Everything here is about public data and the site itself: how it is laid out, how I download from it, where it trips me up, and how I check the numbers.</p>
+<h3>What the portal gives you</h3>
+<p>Vahan records every vehicle registration at every RTO (Regional Transport Office) in the country. The public dashboard lets anyone see aggregate counts: no owner details, only totals.</p>
+<p>The views I use:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it shows</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maker-wise report</td>
+<td>Maker (OEM) in rows, RTOs or states in columns</td>
+<td>Who sold how many, where</td>
+</tr>
+<tr>
+<td>State-wise view</td>
+<td>One state at a time, all its RTOs</td>
+<td>RTO-level detail</td>
+</tr>
+<tr>
+<td>All-India view</td>
+<td>National totals for the same filters</td>
+<td>The check figure for everything else</td>
+</tr>
+</tbody>
+</table>
+<p>Filters I rely on:</p>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State / RTO</td>
+<td>Pick one state, then all or one RTO</td>
+</tr>
+<tr>
+<td>Year and year type</td>
+<td>Calendar or financial year</td>
+</tr>
+<tr>
+<td>Month</td>
+<td>Single month within the year</td>
+</tr>
+<tr>
+<td>Vehicle class / category</td>
+<td>See the class table below</td>
+</tr>
+<tr>
+<td>Fuel</td>
+<td>Petrol, diesel, CNG, electric and so on</td>
+</tr>
+</tbody>
+</table>
+<h3>Vehicle classes (MV Act)</h3>
+<p>Vahan follows the Motor Vehicles Act classes, which split commercial vehicles by gross vehicle weight:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Goods</th>
+<th>Passenger</th>
+<th>Weight band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light</td>
+<td>LGV</td>
+<td>LPV</td>
+<td>under 7.5 T</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>MGV</td>
+<td>MPV</td>
+<td>7.5 to 12 T</td>
+</tr>
+<tr>
+<td>Heavy</td>
+<td>HGV</td>
+<td>HPV</td>
+<td>over 12 T</td>
+</tr>
+</tbody>
+</table>
+<p>Industry reporting (SIAM) uses different bands: SCV under 3.5 T, LCV 3.5 to 7.5 T, ICV 7.5 to 16 T, MCV 16 to 25 T, HCV over 25 T. The two systems do not line up. SIAM's ICV runs to 16 T while Vahan's medium class stops at 12 T, so any comparison between a SIAM figure and a Vahan figure is approximate unless you regroup by actual GVW.</p>
+<p>Groupings I use when summarising:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Made of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light CV</td>
+<td>LGV + LPV</td>
+</tr>
+<tr>
+<td>Medium CV</td>
+<td>MGV + MPV</td>
+</tr>
+<tr>
+<td>Heavy CV</td>
+<td>HGV + HPV</td>
+</tr>
+<tr>
+<td>Cars, 3W</td>
+<td>as listed</td>
+</tr>
+</tbody>
+</table>
+<h4>Vehicle types inside the classes</h4>
+<p>Under the commercial classes, the portal lists specific vehicle types. The ones that count as regular goods or passenger vehicles:</p>
+<ul>
+<li>Light: goods carrier; maxi cab, bus, educational institution bus, omni bus, private service vehicle</li>
+<li>Medium: goods carrier; bus, educational institution bus, school bus, omni bus, private service vehicle</li>
+<li>Heavy: goods carrier, articulated vehicle, dumper; bus, educational institution bus, school bus, omni bus, private service vehicle</li>
+</ul>
+<p>Special-purpose types I leave out of any market view: tractors, trailers, construction equipment, ambulances, hearses, fire vehicles, mobile clinics, cash vans, campers, fork lifts.</p>
+<h4>Electric vehicles</h4>
+<p>For EV counts I filter fuel to PURE EV and ELECTRIC(BOV) only. Hybrids are a separate fuel type and do not belong in an EV number. An early download of mine used the wrong filter and mixed them in.</p>
+<h3>How I download</h3>
+<ul>
+<li>The maker report downloads as an Excel file with a sheet called "Maker Report". The header sits on the row that starts with <code>Maker</code>, not row 1.</li>
+<li>An RTO-level download for a big state is wide: roughly 1,000 to 1,400 RTO columns, plus a Total column at the end that I drop before summing.</li>
+<li>The older Parivahan state-level report puts the header on row 3: Maker, then one column per state or RTO, then Total.</li>
+<li>The month covered is printed in the file's title row. I read the month from there, never from the filename, because a file saved under the wrong name is easy to miss.</li>
+<li>Parts of the site sit behind a CAPTCHA. I solve it by hand and automate only what comes after.</li>
+</ul>
+<h3>Quirks and wait times</h3>
+<ul>
+<li><strong>The table loads slowly.</strong> When I automated state-by-state downloads, about 24 seconds per state was the rhythm that worked. Go faster and the download captures a half-loaded table. The file looks fine and the numbers are quietly wrong.</li>
+<li><strong>RTO names change.</strong> The site renames RTOs and adds new ones often, sometimes splitting a city into zones. Any lookup keyed on RTO name needs checking every month.</li>
+<li><strong>RTO names are messy.</strong> The same office can appear as <code>Chennai (South) RTO</code> or <code>CHENNAI SOUTH</code>. To match names I uppercase, keep the words inside brackets but drop the brackets, strip office words (RTO, RTA, ARTO, DTO, SRTO, MVI, OFFICE, RLA, STA, SDM, DTC), drop symbols and collapse spaces. Whatever still does not match gets listed, never dropped.</li>
+<li><strong>Maker names repeat with small differences.</strong> Trailing dots, "LTD" versus "LIMITED", old and new company names. Keyword matching handles this better than exact matching.</li>
+<li><strong>Keywords catch lookalikes.</strong> A plain "MARUTI" or "HONDA" keyword pulls in makers that are not the car company, so I keep an exclusion list. Examples from the public maker list: MARUTI INDUSTRIES, MARUTI UDYOG, MARUTI BHIWANI, HD HYUNDAI, HONDA MOTORCYCLE, HERO HONDA, TOYOTA HIACE, TATA ADVANCED SYSTEMS, VOLVO BUSES DIVISION, MAHINDRA DEFENCE, anything tagged (TRACTOR), ROYAL ENFIELD.</li>
+<li><strong>The same maker lands in different places by class.</strong> A Tata entity can be a major CV maker and a minor name in cars. Group makers per class, not once for the whole file.</li>
+<li><strong>Registration lags sale.</strong> A vehicle sold late in a month can be registered the next month, so monthly Vahan counts will not match monthly sales figures exactly.</li>
+</ul>
+<h3>Checking state totals against All-India</h3>
+<p>This is the one check I never skip.</p>
+<ol>
+<li>Download every state for the same class, month and fuel filter.</li>
+<li>Drop each file's Total column and sum the maker rows.</li>
+<li>Add up all the states.</li>
+<li>Pull the All-India view with the same filters and compare.</li>
+</ol>
+<p>If the two differ, the usual causes are a state that did not finish loading (wait time too short), a state file from the wrong month (check the title row), or a missing state. Excluding or regrouping makers never changes the grand total; it only moves units between names. So if the grand total moves after a regroup, something was dropped.</p>
+<h3>Lessons on scraping and cleaning public registration data</h3>
+<ul>
+<li><strong>Profile before you trust.</strong> List the distinct values in every key column and check matches both ways before reading any output.</li>
+<li><strong>Count what you consumed.</strong> Files in, rows in, rows matched, rows dropped. A whole category showing zero usually means a file was skipped on a naming test (<code>Car_</code> against <code>Cars_</code>), not that nothing was sold.</li>
+<li><strong>Build totals from the rows you print.</strong> A total computed in a separate pass will drift from the visible rows sooner or later.</li>
+<li><strong>Never add percentages.</strong> Only unit counts add up. A change in share is in percentage points: 8.0% to 9.5% is +1.5 points, not +19%.</li>
+<li><strong>Leave a share blank when the base is zero</strong>, rather than showing 0%.</li>
+<li><strong>Check the checker.</strong> Before quoting what a verification step says, confirm it looked at the right files.</li>
+<li><strong>One mismatch means look for more.</strong> Data defects come in clusters.</li>
+<li><strong>Fiscal year runs April to March.</strong> April 2026 starts FY27. "Jul'26" in conversation can mean the month or the year-to-date, so confirm which.</li>
+</ul>
+<h3>Practical gotchas on my machine</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permission error when writing a file</td>
+<td>It is open in Excel; close it</td>
+</tr>
+<tr>
+<td>Folder will not delete</td>
+<td>OneDrive or Explorer is holding it</td>
+</tr>
+<tr>
+<td>Excel file will not open from a pasted path</td>
+<td>The path was pasted with quotes</td>
+</tr>
+<tr>
+<td>File reads as corrupt</td>
+<td>Download was cut short; check its size</td>
+</tr>
+<tr>
+<td>A big file shrank mid-write</td>
+<td>Pause OneDrive during large rebuilds and recheck row counts</td>
+</tr>
+<tr>
+<td>Old output mistaken for new</td>
+<td>Delete previous output before each run</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../vahan-data-api-plan-part-1/">Vahan Data API plan part 1</a></li><li><a href="../vahan-glossary-of-key-terms/">VAHAN glossary of key terms</a></li></ul><h2>More on Vahan</h2><ul><li><a href="../guide-to-the-new-vahan-public-report-portal/">Guide to the new Vahan public report portal</a></li><li><a href="../known-issues-and-caveats/">Known issues and caveats</a></li><li><a href="../technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">Technical changes moving from Vahan4Dashboard to Vahan Public Report</a></li><li><a href="../vahan-auto-intelligence-pipeline/">Vahan auto intelligence pipeline</a></li><li><a href="../vahan-data-api-requirements-rules-and-roadmap/">Vahan Data API requirements rules and roadmap</a></li></ul>
+<a class="back" href="../../#ea981b0c">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

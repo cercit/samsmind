@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical changes moving from Vahan4Dashboard to Vahan Public Report | SamsMind notes</title>
+<meta name="description" content="The move from Vahan4Dashboard to the new Vahan Public Report/Dashboard introduces CAPTCHA‑gated AJAX filters, richer granular options, and a…">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Technical changes moving from Vahan4Dashboard to Vahan Public Report">
+<meta property="og:description" content="The move from Vahan4Dashboard to the new Vahan Public Report/Dashboard introduces CAPTCHA‑gated AJAX filters, richer granular options, and a…">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/#article","headline":"Technical changes moving from Vahan4Dashboard to Vahan Public Report","description":"The move from Vahan4Dashboard to the new Vahan Public Report/Dashboard introduces CAPTCHA‑gated AJAX filters, richer granular options, and a…","url":"https://samsm.vercel.app/samsmind/notes/technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Vahan","keywords":"technical-changes, vahan-public-report, dashboard, data-interaction","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Technical changes moving from Vahan4Dashboard to Vahan Public Report","item":"https://samsm.vercel.app/samsmind/notes/technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Vahan</nav>
+<article>
+<h1>Technical changes moving from Vahan4Dashboard to Vahan Public Report</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Vahan · technical-changes, vahan-public-report, dashboard, data-interaction</p>
+<p class="summary">The move from Vahan4Dashboard to the new Vahan Public Report/Dashboard introduces CAPTCHA‑gated AJAX filters, richer granular options, and a one‑year‑per‑query limit, making some analyses easier and automation harder.</p>
+
+<div class="body">
+<p>The move from the old <strong>Vahan4Dashboard</strong> to the new <strong>Vahan Public Report / Dashboard</strong> is not just a new address — the way you interact with the data changed. This page summarises the technical shape of the new portal (documented from the live site on 6 Aug 2026) and reasons through what that makes easier and harder.</p>
+<blockquote>
+<p><strong>Note on confidence:</strong> the <em>new</em> portal's behaviour below is observed and documented. Some <em>old</em>-portal comparisons are general recollection and are marked <em>(inferred)</em> — verify against the old page while it is still up (before 15 Aug 2026) if the distinction matters to you.</p>
+</blockquote>
+<h3>The new portal's technical shape (observed)</h3>
+<ul>
+<li><strong>Two separate public pages</strong> inside one <code>analytics.parivahan.gov.in/analytics</code> app:</li>
+<li>a <strong>visual Dashboard</strong> — headline cards (Total Registration / Revenue / Permit), chart panels, view toggles (<strong>Registration / Revenue / Comparison</strong>), and a value-scale toggle (<strong>Actual / Crore / Lakh / Thousand</strong>);</li>
+<li>a <strong>Report builder</strong> — the filter-driven cross-tab documented in this guide.</li>
+<li><strong>CAPTCHA-gated and session-bound</strong> report generation — you solve an image CAPTCHA, and long idle sessions can time out.</li>
+<li><strong>Cascading AJAX dropdowns</strong> — <strong>State drives RTO</strong>; Maker and the Y/X-Axis lists load only <em>after</em> the page/selection, via JavaScript.</li>
+<li><strong>Cross-tab control</strong> — you choose the <strong>Y-Axis (rows)</strong> and <strong>X-Axis (columns)</strong> to shape the output table.</li>
+<li><strong>Expanded, granular filter set</strong> — Archived Flag, EV Type, Fitness-valid toggle, Delhi-NCR toggle, detailed Fuel blends (E20, hybrids, dual-fuel), full Emission-norm ladder (incl. tractor/CEV), and a long Owner-Type list. See <a>Report filters</a>.</li>
+<li><strong>Scope</strong> — registration data from <strong>1970</strong>, covering RTOs on Vahan 4.0 / Sarathi 4.0; <strong>one-year span per query</strong>.</li>
+</ul>
+<h3>✅ What becomes easier</h3>
+<ul>
+<li><strong>Quick visual reads without building a query</strong> — the public Dashboard gives charts and headline totals with a couple of toggles; no login needed.</li>
+<li><strong>Finer slicing</strong> — the richer filter set lets you isolate, say, <em>E20 petrol two-wheelers</em>, <em>pure-EV three-wheelers</em>, or <em>BS VI heavy goods vehicles</em> directly, rather than post-processing a coarse export.</li>
+<li><strong>EV and emissions analysis</strong> — dedicated EV Type plus the detailed fuel/emission lists make clean-mobility cuts much more direct.</li>
+<li><strong>Clear table shaping</strong> — explicit Y-/X-axis choice makes the output cross-tab predictable.</li>
+<li><strong>One long history in one place</strong> — data back to 1970 under a single portal.</li>
+</ul>
+<h3>⚠️ What becomes harder</h3>
+<ul>
+<li><strong>Automation / bulk extraction</strong> — CAPTCHA + session binding, and dropdowns that only populate via JavaScript, make programmatic or scripted access harder than the old page <em>(inferred: the old Vahan4Dashboard was widely scraped)</em>. Prefer the on-screen UI; if you need bulk data, check with NIC for an official data route rather than working around the CAPTCHA.</li>
+<li><strong>Multi-year time series</strong> — the <strong>one-year-per-query</strong> limit means you run one query per year and stitch the results yourself.</li>
+<li><strong>Findability</strong> — several footer links (<strong>Terms of Use, Sitemap, FAQs</strong>) are dead <code>#</code> [[Placeholders|placeholders]], there's no on-page search/sort, and <strong>RTO / Maker</strong> lists appear only after you make a selection.</li>
+<li><strong>Consistency across pages</strong> — the same value can be spelled differently on the Dashboard vs the Report page (e.g. <code>ELECTRIC(BOV)</code> vs <code>ELECTRIC BOV</code>), and a few labels are inconsistent or typo'd (e.g. <code>Snorked Ladders</code>). See <a>Known issues</a>.</li>
+<li><strong>Breakage of old setups</strong> — any bookmarks, saved queries, or scripts pointing at <code>vahan4dashboard</code> stop working after <strong>15 August 2026</strong>.</li>
+</ul>
+<h3>Impact on scraping and enterprise use</h3>
+<p>The old Vahan4Dashboard was widely scraped — many open-source scrapers and paid "registration intelligence" services were built on it. The new portal changes that:</p>
+<ul>
+<li><strong>Casual scraping gets materially harder.</strong> CAPTCHA-gating, session binding, and dropdowns that only populate via JavaScript mean a simple HTTP scraper no longer works — you'd need a full headless browser plus CAPTCHA handling. This appears deliberate.</li>
+<li><strong>Existing enterprise pipelines break.</strong> Auto OEMs tracking competitor registrations, NBFCs and insurers scoring markets, and used-car platforms sizing supply — anyone who automated the old page has to re-engineer after 15 Aug 2026, at higher cost and fragility (any label or layout change breaks a scraper).</li>
+<li><strong>But only aggregates are exposed.</strong> The public portal serves <strong>anonymised, aggregate</strong> statistics — no owner personal data. Scraping it yields market/registration aggregates, not the personal RC/DL details the old <em>bulk-data</em> policy once sold (and that privacy law now restricts).</li>
+<li><strong>The sustainable enterprise path is official access, not scraping</strong> — especially under the Digital Personal Data Protection (DPDP) Act 2023. That points toward a paid/official data service; see the illustrative <strong><a>Paid API scenario</a></strong>.</li>
+</ul>
+<h3>Migration tips</h3>
+<ol>
+<li><strong>Swap the URLs</strong> — replace old <code>vahan4dashboard</code> links with the new <a href="https://analytics.parivahan.gov.in/analytics/vahanpublicreport?lang=en" rel="noopener">Public Report</a> and <a href="https://analytics.parivahan.gov.in/analytics/publicdashboard/vahan?lang=en" rel="noopener">Public Dashboard</a>. See <a>What's changing</a>.</li>
+<li><strong>Re-plan any automation</strong> — expect to redo old scripts against the new AJAX/CAPTCHA flow, or seek an official bulk-data option from NIC (<code>parivahan[dot]analytics[at]nic[dot]in</code>).</li>
+<li><strong>For trends over years</strong>, budget one query per year (the 1-year limit) and combine the outputs.</li>
+<li><strong>Re-verify your filters</strong> — the option lists are richer and some names differ; confirm the exact values you rely on against <a>Report filters</a>.</li>
+</ol>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../guide-to-the-new-vahan-public-report-portal/">Guide to the new Vahan public report portal</a></li></ul><h2>More on Vahan</h2><ul><li><a href="../known-issues-and-caveats/">Known issues and caveats</a></li><li><a href="../vahan-auto-intelligence-pipeline/">Vahan auto intelligence pipeline</a></li><li><a href="../vahan-data-api-plan-part-1/">Vahan Data API plan part 1</a></li><li><a href="../vahan-data-api-requirements-rules-and-roadmap/">Vahan Data API requirements rules and roadmap</a></li><li><a href="../vahan-glossary-of-key-terms/">VAHAN glossary of key terms</a></li><li><a href="../vahan-portal-knowledge/">Vahan portal knowledge</a></li></ul>
+<a class="back" href="../../#3be1d1ec">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

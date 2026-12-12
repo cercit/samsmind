@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit policy for cercit Phase 1 | SamsMind notes</title>
+<meta name="description" content="Credit policy for cercit Phase 1 defines hard and soft rules for new car loans to salaried applicants.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/credit-policy-for-cercit-phase-1/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Credit policy for cercit Phase 1">
+<meta property="og:description" content="Credit policy for cercit Phase 1 defines hard and soft rules for new car loans to salaried applicants.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/credit-policy-for-cercit-phase-1/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/credit-policy-for-cercit-phase-1/#article","headline":"Credit policy for cercit Phase 1","description":"Credit policy for cercit Phase 1 defines hard and soft rules for new car loans to salaried applicants.","url":"https://samsm.vercel.app/samsmind/notes/credit-policy-for-cercit-phase-1/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/credit-policy-for-cercit-phase-1/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"cercit","keywords":"credit-policy, cercit, phase-1, hard-rules, soft-rules, foir-limit","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Credit policy for cercit Phase 1","item":"https://samsm.vercel.app/samsmind/notes/credit-policy-for-cercit-phase-1/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › cercit</nav>
+<article>
+<h1>Credit policy for cercit Phase 1</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · cercit · credit-policy, cercit, phase-1, hard-rules, soft-rules, foir-limit</p>
+<p class="summary">Credit policy for cercit Phase 1 defines hard and soft rules for new car loans to salaried applicants.</p>
+
+<div class="body">
+<h2>Credit policy — cercit Phase 1</h2>
+<p>Status: draft for review
+Created: 16 Sep 2026
+Policy version in code: 2026.08
+Related: [[03-Policy-Change-Management]] · [[04-Model-Risk-Management]] · [[07-Policy-Gap-Register]]</p>
+<hr />
+<h3>Why write this down</h3>
+<p>The 18 rules in <code>policy-rule-engine.ts</code> <em>are</em> the credit policy. No document describes them, which means the code is the only statement of what cercit will and will not lend against. That is backwards: the document should be the policy and the code its implementation, so the two can be reconciled and a reviewer can challenge a threshold without reading TypeScript.</p>
+<p>This document states the policy as currently implemented, and flags where the implementation disagrees with itself.</p>
+<h3>Product scope</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Phase 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product</td>
+<td>New car loans only</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>Salaried, single applicant</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Direct leads</td>
+</tr>
+<tr>
+<td>Excluded</td>
+<td>Used vehicles, CV, 3W, top-ups, renewals, restructured, title loans, self-employed, co-applicants</td>
+</tr>
+<tr>
+<td>Bureau</td>
+<td>Mandatory — no file proceeds without one</td>
+</tr>
+</tbody>
+</table>
+<p>Anything outside this needs a policy amendment, not an exception.</p>
+<h3>Decision bands</h3>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>CIBIL</th>
+<th>Outcome</th>
+<th>Indicative rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approve</td>
+<td>750–900</td>
+<td>Auto-approve subject to all hard rules passing</td>
+<td>8.99%</td>
+</tr>
+<tr>
+<td>Maybe</td>
+<td>650–749</td>
+<td>Route to officer review</td>
+<td>9.90%</td>
+</tr>
+<tr>
+<td>Reject</td>
+<td>300–649</td>
+<td>Auto-decline</td>
+<td>Not offered</td>
+</tr>
+</tbody>
+</table>
+<p>Rate is then loaded by employer category — A +0.00%, B +0.40%, C +1.25%. Band caps on LTV, FOIR and tenure interact with category caps; the tighter of the two applies.</p>
+<h3>The rule set</h3>
+<p>Nine hard rules and nine soft. A hard failure declines the file regardless of model grade. A soft failure flags for review and can affect pricing but does not by itself decline.</p>
+<h4>Hard rules</h4>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Threshold</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGE_MIN</code></td>
+<td>Applicant ≥ 21</td>
+<td>Contractual capacity and income stability</td>
+</tr>
+<tr>
+<td><code>BUREAU_FLOOR</code></td>
+<td>Score ≥ 650</td>
+<td>Below this, observed default rates do not support the product. Also the backstop for a known model weakness — see below.</td>
+</tr>
+<tr>
+<td><code>FOIR_LIMIT</code></td>
+<td>Fixed obligations ≤ 50% of income</td>
+<td>Repayment capacity ceiling</td>
+</tr>
+<tr>
+<td><code>LTV_LIMIT</code></td>
+<td>Loan ≤ 120% of ex-showroom</td>
+<td>On-road funding ceiling, covering registration and insurance</td>
+</tr>
+<tr>
+<td><code>NO_SEVERE_DPD</code></td>
+<td>No 90+ DPD or write-off in 12 months</td>
+<td>Recent severe delinquency is the strongest single predictor</td>
+</tr>
+<tr>
+<td><code>GOVT_EMPLOYEE_CHECK</code></td>
+<td>Govt applicants need 3+ years permanent service</td>
+<td>Excludes contract and probationary staff whose tenure looks stable but is not</td>
+</tr>
+<tr>
+<td><code>FREE_INCOME_FLOOR</code></td>
+<td>≥ 15% of net salary remains after all EMIs including the proposed one</td>
+<td>FOIR alone passes thin files at low incomes; this is the absolute floor</td>
+</tr>
+<tr>
+<td><code>TENURE_CAP</code></td>
+<td>Max 84 months; up to 120 only for a govt employee on a car under Rs 12L</td>
+<td>Long tenures on depreciating assets go underwater</td>
+</tr>
+<tr>
+<td><code>LTV_100_SALARIED</code></td>
+<td>Above 100% of on-road needs verified salary and FOIR within limit; above 90% without verified income fails</td>
+<td>Caps unverified-income exposure</td>
+</tr>
+</tbody>
+</table>
+<h4>Soft rules</h4>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Threshold</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGE_MAX</code></td>
+<td>≤ 65 at maturity</td>
+<td>Review; may shorten tenure</td>
+</tr>
+<tr>
+<td><code>BUREAU_GOOD</code></td>
+<td>≥ 700 for preferential terms</td>
+<td>Pricing</td>
+</tr>
+<tr>
+<td><code>FOIR_OPTIMAL</code></td>
+<td>≤ 40% for best rates</td>
+<td>Pricing</td>
+</tr>
+<tr>
+<td><code>NO_RECENT_DPD</code></td>
+<td>No 30/60 DPD in 6 months</td>
+<td>Review flag</td>
+</tr>
+<tr>
+<td><code>LOW_BOUNCES</code></td>
+<td>No bounces in statement period</td>
+<td>Review flag</td>
+</tr>
+<tr>
+<td><code>SALARY_REGULAR</code></td>
+<td>Salary credits in 5+ of last 6 months</td>
+<td>Review flag</td>
+</tr>
+<tr>
+<td><code>EMPLOYER_VERIFIED</code></td>
+<td>Employer on the verified master</td>
+<td>Review flag; drives category</td>
+</tr>
+<tr>
+<td><code>CC_SERVICING</code></td>
+<td>Card not serviced at minimum-due only</td>
+<td>Review flag — revolving behaviour predicts stress</td>
+</tr>
+<tr>
+<td><code>BUREAU_RECALIBRATED</code></td>
+<td>≥ 700 for bank-grade terms; 650–699 priced as NBFC</td>
+<td>Pricing, post Feb-2026 recalibration (~50 point industry drop)</td>
+</tr>
+</tbody>
+</table>
+<h3>Known inconsistencies</h3>
+<p>Three, surfaced by writing this down. Each needs a decision, not a code change made quietly.</p>
+<p><strong>FOIR base is ambiguous.</strong> <code>FOIR_LIMIT</code> is described in code as "Fixed obligations ≤ 50% of <em>gross</em> income". The project specification says FOIR max 50% on <em>net</em> salary. These are materially different — a 50% gross FOIR is far more permissive than 50% net. Whichever is intended, both the code comment and the spec must say the same thing, and the <code>FREE_INCOME_FLOOR</code> rule (defined on net) should use a consistent base.</p>
+<p><strong>LTV is measured on two different denominators.</strong> <code>LTV_LIMIT</code> caps at 120% of <em>ex-showroom</em>. <code>LTV_100_SALARIED</code> caps at 100% of <em>on-road</em>. Both are legitimate measures and they are not comparable. A file can pass one and fail the other in ways that are hard to reason about. The policy should state which is the primary control and what the other is doing.</p>
+<p><strong>Tenure cap interacts with the band cap.</strong> <code>TENURE_CAP</code> allows 84 months, while <code>rate_grid</code> carries <code>max_tenure_months</code> of 96 for the Approve band and 84 for Maybe, and employer categories cap at 84 or 60. Three sources for one number. The rule should state the precedence explicitly: the tightest of rule, band, and category.</p>
+<h3>Model interaction</h3>
+<p>The model advises; policy decides. In practice that means:</p>
+<ul>
+<li>The model produces P(30+DPD), mapped to grades A (&lt;1%), B (&lt;2.5%), C (&lt;6%), D (&lt;15%), E (≥15%)</li>
+<li>A hard rule failure declines the file whatever the grade</li>
+<li>A grade E file passing all hard rules still goes to officer review, not auto-approve</li>
+</ul>
+<p>One coupling must be recorded rather than left implicit: the model scores a clean file with a single blemish — bureau 640, nothing else adverse — as grade A, because in the training data such files mostly perform. <code>BUREAU_FLOOR</code> is what catches this. That rule is therefore load-bearing on a model weakness, and cannot be relaxed without first retraining or revalidating the model. See [[04-Model-Risk-Management]].</p>
+<h3>Deviations and exceptions</h3>
+<p>A deviation is a documented departure from policy for one case. It is not a policy change.</p>
+<ul>
+<li>Only <code>credit_manager</code> and above may approve a deviation, and never on their own case</li>
+<li>Every deviation records the rule deviated from, the reason, the approver, and compensating factors</li>
+<li>Hard rules on <code>BUREAU_FLOOR</code>, <code>NO_SEVERE_DPD</code> and <code>FREE_INCOME_FLOOR</code> should be non-deviable — if they need deviating regularly, the threshold is wrong and belongs in a policy change</li>
+<li>Deviations are reviewed monthly. A rule with a persistently high deviation rate is a standing agenda item for the Policy Manager.</li>
+</ul>
+<p><code>override_logs</code> exists in the schema for this. It is not yet wired to a rule-level reason.</p>
+<h3>Delegation of authority</h3>
+<p>To be set. The schema already carries <code>users.max_sanction_amount</code> and <code>daily_case_limit</code>, and nothing enforces either. Proposed shape:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Sanction limit</th>
+<th>Deviation authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underwriter</td>
+<td>Up to their configured limit</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>Higher limit</td>
+<td>Soft rules only</td>
+</tr>
+<tr>
+<td>Credit Head</td>
+<td>All</td>
+<td>Soft and non-listed hard rules</td>
+</tr>
+<tr>
+<td>Risk Committee</td>
+<td>—</td>
+<td>Policy change only</td>
+</tr>
+</tbody>
+</table>
+<p>Enforcement must be server-side — see [[02-Access-Control-and-SoD]].</p>
+<h3>Review</h3>
+<p>Annual, and on any of: an RBI change affecting credit norms, a bureau recalibration, a model version promotion, a material shift in portfolio performance, or three consecutive months of elevated deviation on any rule.</p>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../cercit-policy-framework-overview/">Cercit policy framework overview</a></li></ul><h2>More on cercit</h2><ul><li><a href="../access-control-and-segregation-of-duties/">Access control and segregation of duties</a></li><li><a href="../ai-powered-credit-appraisal-system-for-new-vehicle-finance/">AI-powered credit appraisal system for new vehicle finance</a></li><li><a href="../cercit-core-rule-ai-assists-appraisal-policy-decides-humans-handle/">Cercit core rule: AI assists appraisal, policy decides, humans handle exceptions</a></li><li><a href="../cercit-lending-platform-blueprint/">Cercit lending platform blueprint</a></li><li><a href="../cercit-phase-1-kyc-policy/">Cercit phase 1 KYC policy</a></li><li><a href="../kyc-norms-in-india/">KYC norms in India</a></li><li><a href="../lending-and-compliance-glossary/">Lending and compliance glossary</a></li><li><a href="../model-risk-management-for-cercit-risk-v1/">Model risk management for cercit-risk-v1</a></li></ul>
+<a class="back" href="../../#681d8fe8">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

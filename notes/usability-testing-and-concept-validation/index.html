@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usability testing and concept validation | SamsMind notes</title>
+<meta name="description" content="Usability testing and concept validation cover hypothesis creation, five‑screen workflow, moderation best practices, metrics, and iterative testing across…">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/usability-testing-and-concept-validation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Usability testing and concept validation">
+<meta property="og:description" content="Usability testing and concept validation cover hypothesis creation, five‑screen workflow, moderation best practices, metrics, and iterative testing across…">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/usability-testing-and-concept-validation/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/usability-testing-and-concept-validation/#article","headline":"Usability testing and concept validation","description":"Usability testing and concept validation cover hypothesis creation, five‑screen workflow, moderation best practices, metrics, and iterative testing across…","url":"https://samsm.vercel.app/samsmind/notes/usability-testing-and-concept-validation/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/usability-testing-and-concept-validation/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Product management course","keywords":"product-management, usability-testing, concept-validation","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Usability testing and concept validation","item":"https://samsm.vercel.app/samsmind/notes/usability-testing-and-concept-validation/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Product management course</nav>
+<article>
+<h1>Usability testing and concept validation</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Product management course · product-management, usability-testing, concept-validation</p>
+<p class="summary">Usability testing and concept validation cover hypothesis creation, five‑screen workflow, moderation best practices, metrics, and iterative testing across product lifecycle.</p>
+
+<div class="body">
+<h2>Usability Testing &amp; Concept Validation</h2>
+<h3>Hypothesis</h3>
+<p>A hypothesis is the PM’s one‑line statement of what a user should be able to do with the product before it exists. It describes the general transaction a typical user completes, start to finish.<br />
+Example: <em>“The users should be able to understand why they should invest, rather than keeping coins in their pockets which would get expired, get wet or stolen or lose their value over time. They should understand the different money concepts.”</em>  </p>
+<h3>Good hypothesis altitude</h3>
+<ul>
+<li>Too narrow: “User should be able to buy the product.” (no workflow)  </li>
+<li>Too elaborate: “Search, compare price, apply discount, buy, track, receive, review.” (not all users do all steps)  </li>
+<li>Right altitude: “User should be able to search, validate and buy the product.” (covers most users, leaves <em>how</em> open)  </li>
+</ul>
+<p>Tests for a good hypothesis:<br />
+1. Generality – holds for most users.<br />
+2. Persona fit without lock – personalized to a persona but generic enough for all.<br />
+3. Room for innovation – does not pre‑specify buttons or exact flows.</p>
+<h3>From hypothesis to five screens</h3>
+<p>Break the hypothesis into five screens; each screen states what the <strong>user does</strong>, not what the screen shows.<br />
+Example (Uber):<br />
+1. Search source and destination to define ride.<br />
+2. See prices and transport options.<br />
+3. Track driver and communicate.<br />
+4. Give OTP and track ETA.<br />
+5. Complete payment and rate driver.  </p>
+<p>If you cannot picture the app from these five lines, rewrite.</p>
+<h3>Primary workflow</h3>
+<p>The five screens must be the sequence where the user gets the value promised in the hypothesis. Login, sign‑up, parental approval, settings are scaffolding; they belong outside the test flow.</p>
+<h3>What usability testing is</h3>
+<p>A research method where representative users attempt realistic tasks using a product or prototype while the researcher observes behavior.<br />
+Formula: <strong>User + Task + Prototype + Observation → Usability Evidence</strong><br />
+It answers <strong>“Can they use it?”</strong> not <strong>“Do they want it?”</strong><br />
+Observed behavior ≠ stated preference.</p>
+<h3>Eight‑step framework</h3>
+<p>Use in every PM interview or real project.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Question answered</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Objective</td>
+<td>What are we trying to learn?</td>
+<td>One sentence: user + behavior + context + outcome</td>
+</tr>
+<tr>
+<td>2 Hypothesis</td>
+<td>What do we believe will happen?</td>
+<td>Falsifiable belief, ideally time‑bound</td>
+</tr>
+<tr>
+<td>3 Participant</td>
+<td>Who needs to test it?</td>
+<td>Screener (must‑have / nice‑to‑have / exclude)</td>
+</tr>
+<tr>
+<td>4 Task</td>
+<td>What realistic activity should they perform?</td>
+<td>Goal‑phrased task, never instructions</td>
+</tr>
+<tr>
+<td>5 Prototype</td>
+<td>What version will they interact with?</td>
+<td>Low / mid / high fidelity</td>
+</tr>
+<tr>
+<td>6 Observe</td>
+<td>What do they actually do?</td>
+<td>Behavior, language, emotion, time notes</td>
+</tr>
+<tr>
+<td>7 Analyze</td>
+<td>What patterns emerge?</td>
+<td>Metrics + clustered, severity‑rated findings</td>
+</tr>
+<tr>
+<td>8 Iterate</td>
+<td>What should change?</td>
+<td>Prioritized fix list + re‑test</td>
+</tr>
+</tbody>
+</table>
+<h3>Six metrics (must be reported)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>How calculated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task completion rate</td>
+<td>≥ 80%</td>
+<td>Completed tasks ÷ total tasks × 100</td>
+</tr>
+<tr>
+<td>Time on task</td>
+<td>≤ 3 min</td>
+<td>Avg elapsed time start → finish</td>
+</tr>
+<tr>
+<td>Error rate</td>
+<td>≤ 1 per task</td>
+<td>Mistakes per task</td>
+</tr>
+<tr>
+<td>Drop‑off rate</td>
+<td>≤ 20%</td>
+<td>Share abandoning at each step</td>
+</tr>
+<tr>
+<td>Assistance rate</td>
+<td>0</td>
+<td>Count of moderator helps</td>
+</tr>
+<tr>
+<td>Satisfaction (1‑5)</td>
+<td>≥ 4</td>
+<td>Post‑task rating</td>
+</tr>
+</tbody>
+</table>
+<p>Task completion is measured <strong>across users</strong>, not across tasks per user.</p>
+<h3>Don’t lead / don’t rescue</h3>
+<p>When a participant asks “What should I do?” reply: <strong>“What would you do if I wasn’t here?”</strong><br />
+Never give hints, never point to buttons, never rescue quickly. Your job is to discover whether they can succeed, not to make them succeed.</p>
+<h3>Moderator bias (five sources)</h3>
+<ol>
+<li>Confirmation bias – seeking evidence that supports your idea.  </li>
+<li>Leading questions – steering behavior.  </li>
+<li>Facial expressions – participant reads approval/disapproval.  </li>
+<li>Helping – rescuing too fast hides whether they would recover alone.  </li>
+<li>Defending the design – explaining intent turns test into pitch.</li>
+</ol>
+<h3>What to observe</h3>
+<ul>
+<li><strong>Behavior</strong>: clicks, navigation, scrolling, backtracking, hesitation, errors.  </li>
+<li><strong>Language</strong>: verbatim quotes like “What does this mean?”, “I’m not sure.”, “Where do I go?”, “I expected …”.  </li>
+<li><strong>Emotion</strong>: frustration, confidence, surprise, relief (relief at task end is a bad sign).  </li>
+<li><strong>Mental model</strong>: what they believe the product does.  </li>
+<li><strong>Time</strong>: time to first action, time to completion, time spent stuck.</li>
+</ul>
+<p>Red‑flag interpretations: clicking where no button exists signals missing affordance; ping‑ponging between screens means lost; scrolling too fast suggests copy too long or poorly placed; backing out before commit shows confidence gap.</p>
+<h3>Severity scale (P0‑P3)</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>When to fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Blocker – task cannot be completed</td>
+<td>Before anything else ships</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Critical – major confusion or high drop‑off</td>
+<td>This cycle</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Moderate – users succeed but struggle</td>
+<td>Schedule</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Minor – small inconvenience</td>
+<td>Backlog</td>
+</tr>
+</tbody>
+</table>
+<p>Cluster findings into Navigation, Comprehension, Interaction to address root causes.</p>
+<h3>Participant recruiting</h3>
+<p>Use a screener with <strong>must‑have</strong>, <strong>nice‑to‑have</strong>, <strong>exclude</strong>.<br />
+Example for a food‑delivery app:<br />
+- Must‑have: ordered online in last 30 days, uses delivery apps, lives in target geography.<br />
+- Nice‑to‑have: uses subscriptions, orders 3×/week.<br />
+- Exclude: employees, UX professionals, existing beta users (when testing first‑time experience).  </p>
+<p><strong>Sample size</strong>: 5‑8 users per flow or per important segment; stop when new sessions stop revealing substantially new problems (saturation). Numbers scale with complexity, risk, segments.</p>
+<h3>Google Stitch workflow (AI‑native prototyping)</h3>
+<ol>
+<li>Refine hypothesis and five‑screen notes into a design brief using a text model (Claude, GPT, Gemini).  </li>
+<li>Paste brief into <strong>stitch.withgoogle.com</strong>, choose mobile view, generate screens.  </li>
+<li>Critique and re‑prompt broken parts (≈ 8‑edit limit).  </li>
+<li>Name screens (Screen 1, Screen 2 …) so the tool knows order.  </li>
+<li>Preview on mobile/tablet/desktop.  </li>
+<li>Select screens → right‑click → <strong>Instant prototype</strong>.  </li>
+<li>Share via QR code (enable sharing first).  </li>
+<li>Export a screen to Figma, Lovable, Bolt, AI Studio.  </li>
+<li>Create variants (e.g., dark retro theme) for A/B concept testing.</li>
+</ol>
+<p>Stitch does <strong>not</strong> replace Figma; use both.</p>
+<h3>Concept testing vs usability testing</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Concept testing</th>
+<th>Usability testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Do they want it? Do they understand what it is?</td>
+<td>Can they use it?</td>
+</tr>
+<tr>
+<td>Artefact</td>
+<td>Description, storyboard, single screen, landing page</td>
+<td>Connected multi‑screen prototype or live product</td>
+</tr>
+<tr>
+<td>Typical prompt</td>
+<td>“What do you think this does? Would you use it?”</td>
+<td>“Here is a goal. Show me what you would do.”</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Go/no‑go/reposition, language users use</td>
+<td>Defect list with severity + metrics</td>
+</tr>
+<tr>
+<td>Failure sounds like</td>
+<td>“I don’t get why I’d use this”</td>
+<td>“Where’s the button?” / silent hunting</td>
+</tr>
+<tr>
+<td>Fix</td>
+<td>Reposition, rename, re‑scope, kill</td>
+<td>Redesign flow, relabel, move control</td>
+</tr>
+</tbody>
+</table>
+<p>Run concept test first; it is cheaper to discover nobody wants it than to find they cannot use a unwanted product.</p>
+<h3>Usability testing vs user interview</h3>
+<ul>
+<li><strong>Interview</strong>: asks “What do you think/feel/done?” → needs, motivations, past behavior → feeds hypothesis.  </li>
+<li><strong>Usability test</strong>: observes “What do you actually do?” → navigation, comprehension, task completion, errors → validates design.<br />
+Example: Asking “Would you use one‑click checkout?” yields “Yes.” Watching them at checkout shows they hunt for a coupon, cannot find payment, and abandon. Stated preference ≠ observed behavior.</li>
+</ul>
+<h3>Pain point vs problem statement</h3>
+<ul>
+<li><strong>Pain point</strong>: user’s verbatim complaint (e.g., “I can’t tell when my milk expires”).  </li>
+<li><strong>Problem statement</strong>: PM‑written solvable frame that compresses many pain points (e.g., “Predictable and scheduleable deliveries”).<br />
+Job is to compress 2,000 pain points into one problem statement.</li>
+</ul>
+<h3>When to test across lifecycle</h3>
+<ul>
+<li><strong>Before development</strong>: Can users understand this concept?  </li>
+<li><strong>During design</strong>: Which flow works better?  </li>
+<li><strong>Before launch</strong>: Can users complete critical tasks?  </li>
+<li><strong>After launch</strong>: Why are users dropping off?  </li>
+</ul>
+<p>Golden rule: test before the cost of change becomes expensive.<br />
+Post‑launch, companies often run a staged rollout to 0.5‑1 % of users, learn, then widen.</p>
+<h3>Types of usability testing</h3>
+<ul>
+<li><strong>Moderated</strong>: researcher present (Zoom/Meet or in‑person).  </li>
+<li><strong>Unmoderated</strong>: user completes tasks alone, screen‑recorded.  </li>
+<li><strong>Remote</strong>: participant and researcher in different locations.  </li>
+<li><strong>In‑person</strong>: researcher physically with user.  </li>
+<li><strong>Guerrilla</strong>: quick test with whoever is available (low participant fit).</li>
+</ul>
+<p>Consent is required for any recording; participants are usually paid.</p>
+<h3>Example: Kids coin app</h3>
+<ul>
+<li><strong>Hypothesis</strong>: users should understand why they should invest rather than keep coins that could expire, get wet, be stolen, or lose value.  </li>
+<li><strong>Five screens</strong> (user actions):<br />
+  1. See toys/chocolates, realize cannot afford all with 5,000 coins.<br />
+  2. Pick what they want, see prices, stay within budget.<br />
+  3. Choose to resell items to get more coins.<br />
+  4. Use earned coins to buy other things.<br />
+  5. Goal: try to buy everything with limited coins.  </li>
+<li><strong>Prototype</strong>: generated in Google Stitch (Coinly – the Coin Quest), iterated after spotting broken icons, over‑long labels, missing screen.  </li>
+<li><strong>Test</strong>: moderated remote with children 8‑14, task “You have 5,000 coins. Show me what you would do with them.”  </li>
+<li><strong>Findings</strong> (sample):  </li>
+<li>P0: 4/5 could not complete invest step because “Invest” had no destination (number + behavior + cause).  </li>
+<li>P1: 3/5 read “Grow” as a game due to plant icon.  </li>
+<li>P2: 2/5 needed several attempts to open tracker because entry point was below fold.  </li>
+<li><strong>Fixes</strong>: wire Invest to allocation screen, relabel “Grow” to “Make coins grow” with coin icon, move tracker above fold.  </li>
+<li><strong>Re‑test</strong> with fresh participants to confirm.</li>
+</ul>
+<h3>Example: Amazon hypotheses</h3>
+<ul>
+<li>H1 “user should be able to buy the product” – too narrow.  </li>
+<li>H2 “user should be able to search, validate and buy the product” – right altitude.  </li>
+<li>H3 “search, compare price, apply discount, buy, track, receive, review” – too elaborate (feature spec).</li>
+</ul>
+<h3>Example: Uber five screens</h3>
+<p>(see Primary workflow). Gives a clear flow from hypothesis to prototype.</p>
+<h3>Example: Zomato hypothesis</h3>
+<p>“User should be able to search for restaurants, discover dishes, compare options, and place an order.”</p>
+<h3>Example: Groww usability task</h3>
+<p>“You have ₹50,000 available. Invest ₹10,000 in a mutual fund suitable for a 5‑year goal.”<br />
+Goal‑phrased, no button names.</p>
+<h3>Example: Smart Invest concept test</h3>
+<p>Assumption: users understand “Smart Invest” means automated investing.<br />
+Hypothesis: first‑time investors will understand Smart Invest without explanation.<br />
+Test: show concept without explaining it.<br />
+Task: “You want to invest ₹5,000 automatically every month. Show me what you would choose.”<br />
+Evidence: did they identify the feature, understand value, hesitate, choose another option?<br />
+Rule: <strong>do not explain the feature before testing it</strong> – otherwise you test your explanation.</p>
+<h3>Example: Swiggy‑style screener</h3>
+<ul>
+<li>Must‑have: ordered food online in last 30 days, uses delivery apps, lives in target geography.  </li>
+<li>Nice‑to‑have: uses subscriptions, orders 3×/week.  </li>
+<li>Exclude: employees, UX professionals, existing beta users (for first‑time test).</li>
+</ul>
+<h3>Example: Microsoft unmoderated testing</h3>
+<p>Hand prototype to user, capture screen recording, analyze where they go and where they get lost. Removes moderator influence, scales well.</p>
+<h3>Example: 0.5 % staged rollout</h3>
+<p>Release to a small fraction of users, gather early feedback, improve, then expand to larger audiences. Post‑launch usability testing at scale.</p>
+<h3>Example: Milk curd pain point → problem statement</h3>
+<p>Pain point: “I can’t keep check on when my milk and curd expire and I end up using the old product.”<br />
+Problem statement: “Predictable and scheduleable deliveries.”<br />
+Compresses many similar complaints into a solvable frame.</p>
+<h3>Key takeaways</h3>
+<ol>
+<li>Hypothesis = “Before creating a product, what is the PM’s understanding of what users should be able to do with that product?”  </li>
+<li>Keep hypothesis simple; simple product needs simple hypothesis.  </li>
+<li>Do not over‑specify – it kills innovation.  </li>
+<li>Login/sign‑up are not primary workflow.  </li>
+<li>Someone should understand your product from your five‑screen write‑up alone.  </li>
+<li>Prototype is cheap; engineering is expensive – test first.  </li>
+<li>Do not lead; do not rescue; reply “What would you do if I wasn’t here?”  </li>
+<li>Your face leaks bias – keep neutral.  </li>
+<li>Test until you stop hearing new things (≈ 5‑8 per flow).  </li>
+<li>Every study must end in metrics (the six above).  </li>
+<li>Relief ≠ satisfaction; relief means “that was hard and it’s over.”  </li>
+<li>First prototype will be broken – iteration is normal.  </li>
+<li>Save work in a per-topic folder now – it becomes portfolio material.</li>
+</ol>
+<h3>Common mistakes to avoid</h3>
+<ul>
+<li>Writing features when asked for a hypothesis.  </li>
+<li>Writing hypothesis at spec altitude (like Amazon H3).  </li>
+<li>Starting flow with login/sign‑up.  </li>
+<li>Describing screens instead of user actions.  </li>
+<li>Explaining product before/during test (kills concept and usability tests).  </li>
+<li>Rescuing participants – converts data point to blank.  </li>
+<li>Testing with wrong people (friends, colleagues, wrong age/device).  </li>
+<li>Stopping after feeling good instead of stopping at saturation.  </li>
+<li>Reporting vibes instead of numbers.  </li>
+<li>Reporting numbers without causes.  </li>
+<li>Treating defect list as to‑do list without severity &amp; clustering.  </li>
+<li>Shipping first AI‑gen output without checking every control.  </li>
+<li>Confusing pain point with problem statement.  </li>
+<li>Using copyrighted characters/IP without permission.</li>
+</ul>
+<h3>Ready‑to‑run test kit</h3>
+<h4>1. Participant screener (copy‑paste)</h4>
+<pre><code>SCREENER — [product] usability study
+1. How old are you / how old is your child?      ______
+2. In the last 30 days, have you used [category] apps?   [Yes/No]
+3. How often?   [Daily/Weekly/Monthly/Rarely]
+4. Do you work in product, design, UX or at a [category] company?   [Yes/No]
+5. Have you used [our product] before?   [Never/Once or twice/Regularly]
+
+QUALIFY IF: Q2=Yes, Q3=Weekly or more, Q4=No, Q5=Never
+(adjust Q5 to “Regularly” when testing a new feature rather than first‑time)
+
+DISQUALIFY IF: Q4=Yes  (they narrate interfaces)  
+               Q5=Regularly when testing first‑time experience
+
+LOG: Participant ID ____   Segment ____   Date ____   Consent to record [Y/N]
+</code></pre>
+<h4>2. Task scripts (goal‑phrased, never name buttons)</h4>
+<pre><code>TASK 1 – first impression (20 s, no tap)
+“Take a look at this screen. Don’t tap anything yet.
+ What do you think this app is for, and who do you think it’s for?”
+
+TASK 2 – core loop
+“You have 5,000 coins. Show me what you would do with them.”
+Success = places coins into at least one growth option
+Target time = 2 min
+
+TASK 3 – comprehension, mid‑flow
+“You’ve put your coins somewhere. In your own words, what happens to them now?”
+Success = describes growth or change, without app wording
+
+TASK 4 – recovery
+“Now change your mind. Put your coins somewhere else instead.”
+Success = returns and reallocates without help
+Target time = 1 min
+
+TASK 5 – outcome
+“Show me how you’d check whether your coins grew.”
+Success = reaches tracking screen unaided
+Target time = 45 s
+</code></pre>
+<p>(Adjust numbers/product for your domain.)</p>
+<h4>3. Moderator script (read verbatim)</h4>
+<pre><code>--- OPENING (60 s) ---
+“Thanks for helping me out. Quick things before we start.
+ I’m testing the app, not you. There are no wrong answers here.
+ If something is confusing, that’s the app’s fault and it’s exactly
+ what I need to find out.
+ Please think out loud as you go. Say whatever’s in your head,
+ even if it feels obvious or silly.
+ I’m going to stay quiet and watch, so don’t worry if I don’t answer
+ straight away. If you get stuck, or lost, or annoyed, just say so —
+ that’s useful to me, not a problem.
+ May I record the screen and audio for my notes? It won’t be shared
+ outside my study.”   [WAIT FOR EXPLICIT YES]
+
+--- DURING: WHEN THEY ASK FOR HELP ---
+They say: “What should I do?”   → You say: “What would you do if I wasn’t here?”
+They say: “Should I click here?” → You say: “Try whatever feels right to you.”
+They say: “Is this correct?”   → You say: “What makes you think it might not be?”
+They say: “What does this mean?” → You say: “What do you think it means?”  [note exact word]
+They go quiet 10+ s:           → You say: “What are you thinking right now?”
+Visibly stuck 2 min:           → You say: “What were you expecting to see here?”
+                                 [record answer, mark task failed, move on – do NOT show answer]
+They ask “did I do it right?” at end: → You say: “There’s no right or wrong — I’m learning how it reads to you.”
+
+--- NEVER SAY ---
+ “Do you see the [colour/position] button?”
+ “Try clicking the menu.”
+ “Actually, that button is meant for…”
+ “Would you expect this to mean…?”
+ “Most people just…”
+ “Almost!” / “Not quite.” / any sound of approval or disappointment
+
+--- CLOSING (2 min) ---
+“Three quick ones to finish.
+ 1. On a scale of 1‑5, how easy was that overall?
+ 2. What was the most confusing part?
+ 3. If you could change one thing, what would it be?
+ And now that we’re done — is there anything you wanted to ask me
+ while you were using it?”   [gold lives here]
+“Thank you. This was genuinely useful.”
+</code></pre>
+<h4>4. Observation &amp; note‑taking template (one sheet per participant)</h4>
+<pre><code>PARTICIPANT ____    SEGMENT ____    DATE ____    MODERATOR ____
+
+TASK 1: ______________________________
+  Started at: ____    Finished at: ____    Time on task: ____
+  Outcome:  [Completed unaided / Completed with assist / Failed / Abandoned]
+  Assists given: ____     Errors: ____
+
+  BEHAVIOUR (what they did)               | INTERPRETATION (fill later)
+  ----------------------------------------|--------------------------------
+  First tap was on ________               | Landing screen reads as ______
+  Backtracked ___ times between ______ and ______ | Lost between these screens
+  Tapped a non‑interactive element: ______ | Expects affordance here
+  Scrolled past ______ without reading    | Copy too long or badly placed
+  Hesitated ___ sec before ______         | Confidence gap at this step
+  Went back just before completing ______ | Unsure what commit will do
+
+  VERBATIM QUOTES (word for word)
+  “__________________________________________”
+  “__________________________________________”
+  “I expected ______________________________”
+
+  EMOTION OBSERVED: [frustration / confidence / surprise / relief / neutral]
+  Note: relief at completion = flag it. Satisfaction = pass.
+
+  MENTAL MODEL – what did they believe the product was doing?
+  ______________________________________________________________
+
+SESSION TOTALS
+  Tasks completed unaided: ___ / ___
+  Total assists: ___     Total errors: ___
+  Satisfaction (1‑5): ___
+  Biggest single moment of confusion: ______________________________
+</code></pre>
+<h4>5. Findings write‑up (one page per study)</h4>
+<pre><code>USABILITY STUDY — [product / feature]
+Date: ____   Moderator: ____   Participants: ____   Method: ____
+Prototype: [link]      Fidelity: ____
+
+OBJECTIVE
+  Determine whether [user] can [behaviour] in [context] within [time].
+
+HYPOTHESIS
+  We believed ____________________________________________.
+  Result: [supported / partially supported / not supported]
+
+METRICS
+  | Metric                 | Target | Actual | Verdict |
+  |------------------------|--------|--------|---------|
+  | Task completion rate   |  80%   |        |         |
+  | Time on task (avg)     |  3:00  |        |         |
+  | Error rate             |  ≤1    |        |         |
+  | Drop‑off point         |   —    |        |         |
+  | Assistance rate        |   0    |        |         |
+  | Satisfaction (1‑5)     |  ≥4    |        |         |
+
+FINDINGS  (each: number + behaviour + cause)
+
+  F1 · P0 · Navigation
+      4 of 5 participants could not complete the invest step because the
+      “Invest” control was not linked to any destination.
+      Evidence: “I clicked it three times, nothing happened.”
+      Fix: wire Invest to allocation screen. Owner: ____  ETA: ____
+
+  F2 · P1 · Comprehension
+      3 of 5 read “Grow” as a game rather than an investment action,
+      because the icon is a plant with no monetary cue.
+      Evidence: “Is this like a farming game?”
+      Fix: relabel to “Make coins grow” and add a coin to the icon.
+
+  F3 · P2 · Interaction
+      2 of 5 needed several attempts to open the tracker because the
+      entry point sits below the fold on smaller screens.
+      Fix: move tracker entry above the fold.
+
+  F4 · P3 · Comprehension
+      1 of 5 found “Milestones” unclear but proceeded anyway.
+      Fix: backlog.
+
+CLUSTERS
+  Navigation: F1, F3      Comprehension: F2, F4      Interaction: —
+
+WHAT WE ARE CHANGING BEFORE THE NEXT ROUND
+  1. ______________  (fixes F1)
+  2. ______________  (fixes F2)
+  Re‑test with 5 fresh participants from the same segment.
+
+WHAT WE ARE NOT CHANGING, AND WHY
+  ______________________________________________________________
+</code></pre>
+<h3>Interview &amp; portfolio angle</h3>
+<h4>How to talk about this in an interview</h4>
+<ol>
+<li>Lead with the eight‑step framework (Objective → Hypothesis → Participant → Task → Prototype → Observe → Analyze → Iterate).  </li>
+<li>Always name the six metrics (completion rate, time on task, error rate, drop‑off, assistance rate, satisfaction).  </li>
+<li>Show you know what you did not learn (e.g., “Five participants tell me about major usability problems; they don’t tell me whether the market wants this, which is why we also ran a concept test”).  </li>
+</ol>
+<h4>Sample Q&amp;A shapes</h4>
+<p><strong>Q1. “What is the difference between a user interview and a usability test?”</strong><br />
+Define by what they <em>do</em>: interview asks what people think/feel/done → feeds hypothesis; test observes what they actually do → validates design. Give the one‑click checkout example: stated preference ≠ observed behavior. Close that you need both, in that order.</p>
+<p><strong>Q2. “You have a prototype and one week. How would you test it?”</strong><br />
+Walk the framework with specifics: objective with time bound, hypothesis, screener (justify one exclusion), six‑to‑eight moderated remote sessions, one flow, goal‑phrased task (no button names), what you’ll observe and measure, change threshold (any P0 or any P1 hit by ≥2 participants), iterate and re‑test. ~90 s.</p>
+<p><strong>Q3. “You ran the test, 60 % completed the task. What do you do?”</strong><br />
+Do not jump to solution. Say the number alone is not actionable; go to qualitative record to find cause. Give a strong finding example: <em>“60 % failed to find the reorder option because they interpreted ‘Orders’ as order history rather than a place to repeat an order.”</em> Rate it (P1, major confusion, comprehension cluster), state the fix (relabel or split entry point), re‑test with five fresh participants targeting 80 % completion. Show the full arc: number + behavior + cause + severity + fix + re‑test.</p>
+<p><strong>Q4. “How many users do you need?”</strong><br />
+Never answer just “five”. Say five will surface major issues; plan five‑to‑eight per flow or per important segment; real stopping rule is saturation (new sessions stop revealing substantially new problems). Note that sample size scales with product complexity, number of segments, number of flows, and risk level.</p>
+<h4>What goes in the portfolio</h4>
+<p>I can build one strong case study:
+1. Problem &amp; concept (teach 8‑year‑olds why coins should be invested).<br />
+2. Your hypothesis (one line, verbatim).<br />
+3. Five screens (written as user actions).<br />
+4. Prototype (screenshots + live link/QR; show first generation and corrected version side‑by‑side, caption fixes).<br />
+5. Test plan (screener, tasks, method, metrics targets).<br />
+6. Results (metrics + 3‑5 findings as number + behavior + cause, each severity‑rated).<br />
+7. What you changed and why (before/after screens).<br />
+8. What you would do next (including one thing you deliberately did not fix).  </p>
+<p>Keep a folder per topic with deck, working files, exported Figma/Stitch files, and notes. When portfolio/GitHub are due, you assemble it quickly.</p>
+<h3>Practice tasks</h3>
+<p><strong>T08.1</strong> – Write and stress‑test a hypothesis. Pick a nonexistent product, write one‑line hypothesis, then deliberately write too‑narrow and too‑elaborate versions, add a time bound to the chosen version.<br />
+<strong>T08.2</strong> – Convert hypothesis into five screens (user‑action sentences). Give the lines to someone who has never seen the product; they should be able to describe it accurately.<br />
+<strong>T08.3</strong> – Build and repair the prototype. Use the two‑step prompt method (AI model → design brief → Stitch), generate screens, find and fix ≥4 specific defects (broken icon, over‑long label, missing screen, dead link, excess white space, too much text). Name screens, generate instant prototype, enable sharing, produce QR code.<br />
+<strong>T08.4</strong> – Write the test plan before testing (fill the one‑page template; none of the three tasks names a button, tab, or screen).<br />
+<strong>T08.5</strong> – Run three moderated sessions. Recruit three people who pass your screener (for kids’ app: actual children 8‑14). Read opening script verbatim, get consent, stay quiet, use only approved help replies. Fill an observation sheet per participant (≥3 verbatim quotes each).<br />
+<strong>T08.6</strong> – Write findings and act on them. Produce findings doc (six metrics vs targets, then findings as number + behavior + cause, each P0‑P3, clustered). Fix every P0 and any P1 hit by ≥2 participants. Re‑test fixes with two fresh participants. State whether original hypothesis was supported, partially, or not supported.<br />
+<strong>T08.7 (stretch)</strong> – Run a concept test vs a usability test. Generate a second visual direction (dark retro theme). Show both to five people, ask only which they prefer and why (concept test). Take the winner and run a usability test on it. Report preference count with reasons, and separate task‑based metrics table. Note what each method told you that the other could not.</p>
+<h3>Glossary (selected)</h3>
+<ul>
+<li><strong>Assistance rate</strong> – share of participants needing moderator help; target zero.  </li>
+<li><strong>Assumption</strong> – unverified belief a PM holds about users.  </li>
+<li><strong>Backtracking</strong> – moving repeatedly between two screens; signals lost.  </li>
+<li><strong>Blocker (P0)</strong> – defect that makes task impossible; fix before anything else ships.  </li>
+<li><strong>Clustering</strong> – grouping findings into Navigation, Comprehension, Interaction to fix root causes.  </li>
+<li><strong>Concept testing</strong> – testing desirability/comprehension on description or single screen; answers “Do they want it?”  </li>
+<li><strong>Confirmation bias</strong> – seeking evidence that supports your preferred design.  </li>
+<li><strong>Design template</strong> – Stitch‑generated colour palette, typography applied across screens.  </li>
+<li><strong>Drop‑off rate</strong> – where and how often participants abandon a flow.  </li>
+<li><strong>Error rate</strong> – mistakes per task (e.g., repeatedly picking “Transfer” when they mean “Pay”).  </li>
+<li><strong>Google Stitch</strong> – AI‑native design tool at stitch.withgoogle.com; generates screens, themes, prototypes, QR shares; exports to Figma, Lovable, Bolt, AI Studio.  </li>
+<li><strong>Hypothesis</strong> – PM’s one‑line statement, written before product exists, of what users should be able to do with it; general enough for most users, specific enough to design from, ideally time‑bound.  </li>
+<li><strong>In‑person testing</strong> – researcher physically observes participant using the product.  </li>
+<li><strong>Instant prototype</strong> – Stitch’s one‑click generation of a clickable prototype from selected, named screens.  </li>
+<li><strong>Leading</strong> – any moderator behavior that steers participant (questions, hints, facial expressions).  </li>
+<li><strong>Mental model</strong> – what the user believes the product does; gap vs actual behavior is where defects live.  </li>
+<li><strong>Moderated testing</strong> – researcher present during session and can probe in the moment.  </li>
+<li><strong>Moderator bias</strong> – five ways a facilitator corrupts data: confirmation bias, leading questions, facial expressions, helping, defending the design.  </li>
+<li><strong>Pain point</strong> – specific difficulty a user reports in their own words.  </li>
+<li><strong>Primary workflow</strong> – sequence of screens where user gets the value promised in the hypothesis; login, sign‑up, settings sit outside it.  </li>
+<li><strong>Problem statement</strong> – single solvable frame a PM writes by compressing many pain points (e.g., “Predictable and scheduleable deliveries”).  </li>
+<li><strong>Remote testing</strong> – participant and researcher in different locations.  </li>
+<li><strong>Satisfaction</strong> – self‑rated 1‑5 collected after the task; collect it last.  </li>
+<li><strong>Saturation</strong> – point at which new sessions stop revealing substantially new problems; correct stopping rule for sample size.  </li>
+<li><strong>Screener</strong> – qualifying questionnaire (must‑have / nice‑to‑have / exclude).  </li>
+<li><strong>Severity (P0‑P3)</strong> – four‑level scale: Blocker, Critical, Moderate, Minor.  </li>
+<li><strong>Staged rollout</strong> – releasing to 0.5‑1 % of users, learning, then widening; post‑launch usability testing at scale.  </li>
+<li><strong>Stated preference</strong> – what a user says they would do; reliably different from observed behavior.  </li>
+<li><strong>Task</strong> – realistic, goal‑phrased activity given to participant; never names a button, tab, or screen.  </li>
+<li><strong>Task completion rate</strong> – completed tasks ÷ total tasks × 100, measured across participants.  </li>
+<li><strong>Time on task</strong> – elapsed time from start to completion, compared against target.  </li>
+<li><strong>Time to first action</strong> – time before first interaction; long pause means landing screen not communicating purpose.  </li>
+<li><strong>Unmoderated testing</strong> – participant completes tasks alone, usually screen‑recorded; scalable, free of moderator influence, but cannot probe confusion.  </li>
+<li><strong>Usability evidence</strong> – output of <code>User + Task + Prototype + Observation</code>.  </li>
+<li><strong>Usability testing</strong> – research method where representative users attempt realistic tasks on a product or prototype while researcher observes behavior; answers “Can they use it?”</li>
+</ul>
+</div>
+</article>
+<section class="more">
+<h2>More on Product management course</h2><ul><li><a href="../bias-teardown-ten-interview-questions-for-zepto/">Bias teardown: ten interview questions for Zepto</a></li><li><a href="../minimum-viable-product/">Minimum viable product</a></li><li><a href="../personas-empathy-maps-and-user-journeys/">Personas empathy maps and user journeys</a></li><li><a href="../research-methods-for-product-managers/">Research methods for product managers</a></li><li><a href="../user-interview-knowledge-note/">User interview knowledge note</a></li><li><a href="../what-and-how-test-for-user-interview-questions/">What-and-how test for user-interview questions</a></li></ul>
+<a class="back" href="../../#4c24603e">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

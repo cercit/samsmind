@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum viable product | SamsMind notes</title>
+<meta name="description" content="Minimum viable product is the smallest version that lets a real user complete a real job and yields learning unavailable otherwise.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/minimum-viable-product/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Minimum viable product">
+<meta property="og:description" content="Minimum viable product is the smallest version that lets a real user complete a real job and yields learning unavailable otherwise.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/minimum-viable-product/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/minimum-viable-product/#article","headline":"Minimum viable product","description":"Minimum viable product is the smallest version that lets a real user complete a real job and yields learning unavailable otherwise.","url":"https://samsm.vercel.app/samsmind/notes/minimum-viable-product/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/minimum-viable-product/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Product management course","keywords":"minimum-viable-product, product-management, prototype-vs-mvp, alpha-beta, mvp-types","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Minimum viable product","item":"https://samsm.vercel.app/samsmind/notes/minimum-viable-product/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Product management course</nav>
+<article>
+<h1>Minimum viable product</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Product management course · minimum-viable-product, product-management, prototype-vs-mvp, alpha-beta, mvp-types</p>
+<p class="summary">Minimum viable product is the smallest version that lets a real user complete a real job and yields learning unavailable otherwise.</p>
+
+<div class="body">
+<h2>MVP: Minimum Viable Product</h2>
+<h3>At a Glance</h3>
+<ul>
+<li><strong>Core question:</strong> As the first PM at a company with a 0-to-1 product, how do you test viability before spending a year and budget building it? Answer: a ladder — discovery → prototype → MVP → alpha → beta → public launch.</li>
+<li><strong>MVP definition:</strong> The smallest thing that lets a real user complete a real job and lets you learn something you could not learn any other way. Examples: Zomato’s first MVP was a PDF of restaurant menus; Ola’s was a man at an airport counter phoning drivers; Dropbox’s was a video with no product behind it.</li>
+<li><strong>Prototype vs MVP:</strong> Prototype is the broader term. Not all prototypes are MVPs, but every MVP is a working, high‑fidelity prototype. Prototype asks “should we build this?” MVP asks “what is the least we can ship to learn?”</li>
+<li><strong>Alpha vs beta:</strong> Alpha = people you know (family, friends, colleagues) in a controlled setting. Beta = strangers who opted in, still not the general public. The key difference is relationship, not size.</li>
+<li><strong>Convenience vs comfort:</strong> A comfort product’s disappearance leaves life basically unchanged (Zepto, Blinkit, Instamart). A convenience product’s disappearance drags you back into a genuinely worse process (Ola/Uber puts you back into negotiating with auto drivers). Comfort products must manufacture habit; convenience products inherit pain.</li>
+<li><strong>Ten MVP types with real examples:</strong><br />
+  1. Landing Page – Robinhood (waitlist)<br />
+  2. Explainer Video – Dropbox (demo video)<br />
+  3. Concierge – Airbnb (founders hosted guests)<br />
+  4. Wizard of Oz – Zappos (founder bought shoes from stores)<br />
+  5. Piecemeal – Groupon (WordPress + PDFs + email) / Zomato (menu PDF)<br />
+  6. Single‑Feature – Instagram (photo + filter + share)<br />
+  7. Email – Product Hunt (daily list emailed to friends)<br />
+  8. Marketing‑Led – Superhuman (exclusivity queue) / One8 by Virat Kohli (founder as brand)<br />
+  9. Physical – Paper Boat (small‑batch traditional drinks)<br />
+  10. Community‑Led – Notion (indie hackers) / Cult.fit (fitness community)  </li>
+<li><strong>Failure patterns:</strong> Juicero (over‑engineered), Yik Yak (untested abuse), Stayzilla (wrong market), Hike (ignored user signal), Foodpanda (operations could not scale). Each maps to an avoidable mistake.</li>
+<li><strong>Four conflict types for product storytelling:</strong> user vs process (Khatabook), user vs competition (Zerodha), user vs deadline (Dunzo/Amazon Prime), user vs technical limits (Razorpay).</li>
+</ul>
+<h3>Why this matters</h3>
+<p>All prior weeks were input work — understanding users, competitors, market sizing. This is the hinge: I put a version of my idea in front of a human and watch what they do. Research tells me what people say; an MVP tells me what people do. In interviews, “how would I validate this?” is the most common follow‑up. A weak answer says “I would build an MVP and get feedback”. A strong answer says “I would run a concierge MVP with twenty users in one office building for two weeks, and my success bar is that at least eight of them complete three or more tasks a week without a remainder”. This gives me the vocabulary, examples, and judgement to give that strong answer. Everything downstream depends on my picking the right MVP now.</p>
+<p>The skill of getting something into a user’s hands with almost no resources and reading the result honestly is what founders do on day one and what PMs do every time they receive an unvalidated idea. Ex‑founders often make good PMs; PMs often become founders because of this shared ability.</p>
+<h3>Core Concepts</h3>
+<h4>The 0‑to‑1 problem</h4>
+<p>I am the first PM at a company with a new, unlaunched product. Founder has an idea, team of ~10. How do I establish whether it will work? The requirement was five executable steps, not a single line. These approaches were produced (summarized):</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What it is</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal dogfooding / alpha</td>
+<td>Team uses product</td>
+<td>Fast, free, no risk</td>
+<td>Team is not real user</td>
+</tr>
+<tr>
+<td>Sampling</td>
+<td>Give free samples, collect feedback</td>
+<td>Real users</td>
+<td>Feedback is politeness, not demand</td>
+</tr>
+<tr>
+<td>Controlled beta</td>
+<td>Launch to small group, collect feedback</td>
+<td>Realistic behaviour, contained blast radius</td>
+<td>Only works if group matches persona</td>
+</tr>
+<tr>
+<td>Competitor research</td>
+<td>Study similar products first</td>
+<td>Cheap, avoids re‑solving solved problems</td>
+<td>Tells you past, not whether your wedge works</td>
+</tr>
+<tr>
+<td>MVP proper</td>
+<td>Build minimum version, launch, polish later</td>
+<td>Produces behavioural evidence</td>
+<td>Easy to under‑define “minimum” and ship something useless</td>
+</tr>
+<tr>
+<td>Time‑boxed alpha + beta</td>
+<td>Ten‑day trial inside team + outside users</td>
+<td>Forces decision date</td>
+<td>Ten days may be shorter than natural usage cycle</td>
+</tr>
+<tr>
+<td>Concept testing with prototypes</td>
+<td>Survey using prototypes</td>
+<td>Scales to many opinions</td>
+<td>Stated intent, not revealed behaviour</td>
+</tr>
+<tr>
+<td>Pre‑order / waitlist validation</td>
+<td>Let customers pre‑book and pay before launch</td>
+<td>Money is strongest signal</td>
+<td>Requires credible story and real launch date</td>
+</tr>
+<tr>
+<td>Live usability observation</td>
+<td>Watch users interact in real time</td>
+<td>Catches what users will never tell you</td>
+<td>Small sample, needs working artefact</td>
+</tr>
+</tbody>
+</table>
+<p>I note that the pre‑order and live‑observation answers show the most product judgement because they replace opinion with behaviour. The consolidated lifecycle I follow is: identify problem → validate need → build MVP → test with real customers → collect feedback → measure metric. Note that “build” is step three, not step one.</p>
+<h4>Solo‑founder version</h4>
+<p>Same question but you are a solo entrepreneur with no team, no money, no time. Product: AI‑based daily task tracker via Instagram/WhatsApp/LinkedIn; metric = tasks successfully completed using the app. Class responses:</p>
+<ul>
+<li>Borrow an existing community (e.g., local gym/yoga centre) offering free access in exchange for use.  </li>
+<li>Friends/family with a prototype.</li>
+<li>Paid ads + personalized reels for niche, then beta version.  </li>
+<li>Landing page + short demo videos on LinkedIn/Instagram, manual testing, tight circle of close friends/founder peers for beta, watch key metrics.  </li>
+<li>Social‑media influencers in productivity niche.  </li>
+<li>Sabziwalas and milkwalas who already send bills over WhatsApp (upgrading an existing habit).  </li>
+<li>Free college access, feedback via MS Forms.  </li>
+<li>Seven‑day productivity challenge (event with natural end date).  </li>
+<li>Partner with a few startups to get teams, not individuals.</li>
+</ul>
+<p>Teaching point: with no resources, the question shifts from “what should I build?” to “where does a group of people with this exact pain already gather, and what can I hand them tomorrow?”</p>
+<h4>Acquisition‑trigger exercise</h4>
+<p>For each product you use, recall the first time you tried it and the honest reason why. Table:</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>First try reason</th>
+<th>Underlying driver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Maps</td>
+<td>Word of mouth, pre‑installed, opened when lost</td>
+<td>Utility, on‑need basis</td>
+</tr>
+<tr>
+<td>PhonePe / Google Pay</td>
+<td>Cashback, scratch cards, referrals, friend asking for money/loan</td>
+<td>Incentive to try, utility to stay</td>
+</tr>
+<tr>
+<td>Uber / Ola</td>
+<td>Emergency, auto driver refused ride, could not negotiate, fixed price</td>
+<td>Utility</td>
+</tr>
+<tr>
+<td>Zomato / Swiggy</td>
+<td>Laziness, not wanting to find restaurant, ease of use</td>
+<td>Convenience</td>
+</tr>
+<tr>
+<td>Microsoft Excel</td>
+<td>Office work, data management, company demanded it</td>
+<td>Utility, near‑compulsory</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td>Came with Gmail, phone storage full</td>
+<td>Utility</td>
+</tr>
+<tr>
+<td>Zepto / Blinkit / Instamart</td>
+<td>Speed, saving time, not wanting to step out</td>
+<td><strong>Comfort</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two lessons:
+1. The trigger that gets someone in the door is often not the reason they stay. Cashback/scratch cards got a country onto UPI apps; utility kept them. You need both acquisition hook and utility, and you must know which is which.
+2. Almost nothing on that list was acquired through advertising. It was word of mouth, pre‑installation, a friend’s request, employer demand, or genuine need. When planning MVP distribution, plan for those mechanisms, not for a media budget you lack.</p>
+<h4>Convenience vs comfort</h4>
+<p>One‑line test: <strong>Comfort is when the product goes away but your life still remains the same.</strong></p>
+<ul>
+<li>If Ola/Uber disappeared, you go back to standing on a road, being refused by auto drivers, negotiating fare, having no idea what ride should cost → old process was genuinely bad → <strong>convenience</strong>.</li>
+<li>If Zepto/Blinkit/Instamart disappeared, you walk to the corner kirana store, mildly annoying, life not materially worse → <strong>comfort</strong>.</li>
+</ul>
+<p>Implications for a PM:
+1. <strong>Product vision:</strong> For comfort products you cannot rely on underlying pain; you must build the habit yourself and defend it constantly.
+2. <strong>Unit economics:</strong> Comfort products usually compete on speed and price, which is expensive. Quick‑commerce pattern: new users get 5‑7‑minute deliveries + free goodies; after 3‑4 months of 2‑3 orders/week, promise drifts to 10‑12‑15 min. Early speed is a customer acquisition cost, not a service standard.
+3. <strong>Fragility:</strong> Comfort product loses to whoever is slightly faster or cheaper because switching costs the user nothing. Convenience product is protected by the memory of how bad the alternative was.</p>
+<p>Note: comfort is not a lesser category; quick commerce is enormous. Comfort products are harder — they must manufacture demand rather than absorb it; price that difficulty into your plan.</p>
+<h4>Launch ladder: discovery → alpha → beta → public</h4>
+<p>Steps written on the board:
+1. <strong>Discovery</strong> – Ask users, discover needs (surveys, interviews, focus groups). Output: persona, pain points.
+2. <strong>Alpha</strong> – Take to friends and family (people you know personally or who work with you). Output: bugs, usability fixes. They are patient but not honest about desire.
+3. <strong>Beta</strong> – Take to unknown people in a controlled environment (opted‑in strangers). Commercial example: Play Store beta programme. Output: edge cases, scale data.
+4. <strong>Public launch</strong> – Everyone. Output: growth, retention, revenue.</p>
+<p>Critical distinction: <strong>relationship</strong>. Alpha users know you; beta users do not. That single change makes beta feedback trustworthy in a way alpha feedback never is.</p>
+<h4>Beta programmes: live industry standard</h4>
+<p>I opened Play Store, searched Uber, scrolled to bottom, and saw “Join the beta program”. What I get:
+- App will crash, have bugs (that’s the deal).
+- New features not in normal app, sometimes months early.
+- Direct access to development and product team (usually an email address to write to).
+- Some programmes run a bug bounty (payment for finding defects), usually reserved for security risks that could cost real revenue.
+- Occasionally becomes a hiring path (you’re already working with the team).</p>
+<p>Privacy: data‑sharing implications are disclosed up front; read documentation before accepting. Not “like donating your blood” — it’s a standardised industry mechanism.</p>
+<p>Prompt I used (worth saving):
+“I want to try some of the latest B2C beta products. Can you tell me in India which companies offer access to join the beta products, and also give me the link to join those programs. Focus on consumer tech products only.”<br />
+Follow‑up: “Are there consumer products like Meesho, Swiggy, Zomato, Urban Company and others also offering the same?”<br />
+I change “consumer tech” to B2B, edtech, healthtech, or fintech to target my own industry. Programmes surfaced: Google Search Labs, Google Gemini, Amazon Alexa India Hindi beta, WhatsApp beta, Samsung, OpenAI, Revolut India. Blinkit’s beta can already be full, which shows competitors join each other’s beta programmes; it’s normal and sensible for a PM to know where the industry is heading.</p>
+<p>Reasons for joining a beta: earn bounty money, try unreleased features, learn what companies think before applying, get in touch with core/PM teams, find loopholes to propose new ones, as a competitor know what’s coming next. Joining one (Truecaller beta, Gemini Spark beta) and writing a short outline a month later is a ready‑made portfolio piece.</p>
+<h4>Prototype vs MVP</h4>
+<p>The natural question: which do we build first, and which is broader?
+- <strong>Prototype</strong> is the broader term. Not all prototypes are MVPs, but all MVPs are prototypes — specifically, high‑fidelity working prototypes of your product.
+- MVP is a subset of prototype. By definition, an MVP is nothing more exotic than a working prototype.</p>
+<p>Full comparison:</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Prototype</th>
+<th>MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Validate idea or design direction</td>
+<td>Test core value with minimal features</td>
+</tr>
+<tr>
+<td>Who uses it</td>
+<td>Internal teams, limited stakeholders</td>
+<td>Early adopters, real test users</td>
+</tr>
+<tr>
+<td>Development level</td>
+<td>Low or medium fidelity — click‑through, mock UI</td>
+<td>Fully functional, but limited in scope</td>
+</tr>
+<tr>
+<td>Features included</td>
+<td>Only visuals or basic flow, no real functionality</td>
+<td>Only must‑have core features</td>
+</tr>
+<tr>
+<td>Working?</td>
+<td>May or may not actually work</td>
+<td>Must work</td>
+</tr>
+<tr>
+<td>Action completion</td>
+<td>User can complete <em>partial</em> actions</td>
+<td>User must be able to complete the <em>full</em> action</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td>May or may not show how money is made</td>
+<td>Must clearly establish how business earns revenue</td>
+</tr>
+<tr>
+<td>Testing focus</td>
+<td>UX flow, concept feedback</td>
+<td>Product‑market fit, real usage, willingness to pay</td>
+</tr>
+<tr>
+<td>Output / goal</td>
+<td>Decide whether to build it at all</td>
+<td>Learn what users want most, iterate fast</td>
+</tr>
+<tr>
+<td>Time in lifecycle</td>
+<td>Earliest design stage</td>
+<td>After prototype, before alpha</td>
+</tr>
+</tbody>
+</table>
+<p>Practical lines:
+- “Prototype you can use with internal testers or limited stakeholders. MVP is what is taken to the users. Otherwise the user will not be able to get the value out of your product, and they will not be willing to pay for it.”
+- “MVP is just the bare bones, the most basic part that is needed to run your application.”
+- I note that a prototype can also show how a new feature would be added to an existing product — not only for new products.
+- I confirm that prototype and proof of concept can be used interchangeably in normal PM conversation; Figma and similar wireframing tools are standard for making one (next week).</p>
+<h4>Fidelity: low, medium, high</h4>
+<p>Fidelity = how much detail is captured.
+- <strong>Low fidelity</strong> – pen‑and‑paper sketch; no colours, no working clicks, just boxes and arrows showing where a user goes. Example: nine grey wireframe phone screens (scan screen, results list, detail view, comments, search, keyboard entry, events and exhibitions, saved items, profile with settings) joined by blue arrows showing every navigation link. No colour, no branding, no real content — just structure and flow.
+- <strong>Medium fidelity</strong> – clickable, greyscale or lightly styled, real structure, placeholder content.
+- <strong>High fidelity</strong> – all colours, buttons, and some animations captured; close enough to the real thing that a user reacts to it as a product rather than a drawing.</p>
+<p>Rule of thumb: <strong>your fidelity should match the question you are asking</strong>. If the question is “does this flow make sense?”, a paper sketch answers it for free. If the question is “will people pay for this?”, you need something high fidelity and working — i.e., an MVP.</p>
+<h4>What an MVP must contain (and what it must not)</h4>
+<p>Working definition of “minimum”:</p>
+<blockquote>
+<p><strong>The most basic functionality that can completely deliver the user value</strong>, such that the user can finish the job they came to do.</p>
+</blockquote>
+<p>My dos and don’ts: build functionality to complete the user story, rather than leaving the user incomplete. A half‑finished journey teaches me nothing because the user’s drop‑off tells me about my gap, not about their desire.</p>
+<p>Three tests for any proposed MVP:
+1. <strong>Can one real user complete one real job end‑to‑end?</strong> If not, it’s a prototype, not an MVP.
+2. <strong>Do you know what number will move if it works?</strong> In the task‑tracker example, the number was explicitly stated: tasks successfully completed using the app. Launching without knowing your measure is one of the five “don’ts”.
+3. <strong>Is it clear how the business would eventually make money?</strong> Firm rule: an MVP should establish the revenue logic even if it does not collect revenue yet. Zomato’s ₹20 delivery charge is the model.</p>
+<h4>Keeping operations light</h4>
+<p>Repeated pattern across success stories:
+- Ola did not buy cars; partnered with existing drivers, took commission.
+- Amazon did not build warehouses first; packed books itself, used postal service.
+- Airbnb did not build property inventory; listed founders’ own apartment, used Facebook Marketplace groups.
+- Zomato did not build restaurant integrations; photographed menus, made PDF.</p>
+<p>Principle: <strong>keep your operations light until you have scaled to the point where you genuinely need a technology product</strong>. Humans deliver the service first; you learn the process by doing it manually; you get better at it; then you build product around what you learned. Automating a process you do not yet understand is the most expensive mistake for a startup.</p>
+<p>Counterweight: a good MVP alone will not take you anywhere. Ola’s airport‑counter idea was not original (Meru Cabs already doing it). Ola won because it replaced the manual MVP with better technology and better operations, and scaled across India. Meru did not, and left the market. Your MVP buys you the right to build the real thing; it is not the real thing.</p>
+<h4>Vibe coding as an MVP tool</h4>
+<p>I learned that this term was introduced because it changes what a non‑engineer PM can produce. <strong>Vibe coding</strong> means asking AI to build the website, application, or mobile product for me by describing what I want. The ISB story below shows what one person built with it in a single placement cycle. For now: the cost of a working MVP has fallen far enough that “I could not build it” is no longer a defensible reason to ship only a slide deck.</p>
+<h3>Frameworks &amp; Models</h3>
+<h4>1. The launch ladder (discovery → prototype → MVP → alpha → beta → GA)</h4>
+<ul>
+<li><strong>What it is:</strong> sequence of gates a product passes through from idea to public launch, each answering one question.</li>
+<li><strong>When to use it:</strong> any time you are asked “how would you take this to market?” or “how would you validate this?” It is the backbone of a structured interview answer.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Question it answers</th>
+<th>Who is involved</th>
+<th>What you produce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td>What is the real problem?</td>
+<td>Target users, non‑users</td>
+<td>Interview notes, survey data, empathy map, persona</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td>Should we build this at all?</td>
+<td>Internal team, a few stakeholders</td>
+<td>Sketch or Figma click‑through</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>What is the least we can launch to learn?</td>
+<td>Early adopters, real users</td>
+<td>A working, minimal product with a metric</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>Is it working well enough internally?</td>
+<td>People you know — team, friends, family</td>
+<td>Bug list, usability fixes</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td>Is it ready for the real world?</td>
+<td>Opted‑in strangers, not the general public</td>
+<td>Edge cases, scale and performance data</td>
+</tr>
+<tr>
+<td>Public launch</td>
+<td>Can we serve everyone?</td>
+<td>Everyone</td>
+<td>Growth, retention, revenue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked mini‑example — AI task tracker:</strong><br />
+Discovery: interview twelve working professionals about how they plan a day.<br />
+Prototype: five‑screen Figma flow of the WhatsApp conversation.<br />
+MVP: WhatsApp number where <em>you</em> manually send the morning prompt and three nudges, for twenty people from one gym.<br />
+Alpha: your own colleagues, week one.<br />
+Beta: WhatsApp group of fifty strangers from that gym’s member list, week three.<br />
+Metric throughout: tasks completed per user per week.</p>
+<h4>2. Prototype vs MVP vs Alpha vs Beta — the four mnemonics</h4>
+<ul>
+<li><strong>Prototype:</strong> “Should we build this?” — idea validation  </li>
+<li><strong>MVP:</strong> “What’s the minimum we can launch to learn?” — value testing  </li>
+<li><strong>Alpha:</strong> “Is it working well enough internally?” — tech and usability check  </li>
+<li><strong>Beta:</strong> “Is it ready for the real world?” — scale and polish check  </li>
+</ul>
+<h4>3. Alpha launch vs beta launch</h4>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Alpha launch</th>
+<th>Beta launch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Test functionality in early, controlled environment</td>
+<td>Gather feedback from real users before full release</td>
+</tr>
+<tr>
+<td>User involvement</td>
+<td>Internal team or selected friendly users</td>
+<td>Broader external users, still not the general public</td>
+</tr>
+<tr>
+<td>Development level</td>
+<td>Early, functional, may be unstable</td>
+<td>Near‑final, stable, may still have bugs</td>
+</tr>
+<tr>
+<td>Features included</td>
+<td>Most key features, not necessarily polished</td>
+<td>Almost complete, missing only polish and final touches</td>
+</tr>
+<tr>
+<td>Testing focus</td>
+<td>Bug detection, performance, usability</td>
+<td>Edge cases, performance, scale readiness</td>
+</tr>
+<tr>
+<td>Output / goal</td>
+<td>Fix major flaws before wider testing</td>
+<td>Validate stability and readiness for full launch</td>
+</tr>
+<tr>
+<td>Time in lifecycle</td>
+<td>Before beta</td>
+<td>Just before full public launch</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked mini‑example:</strong> launching a college parcel‑collection app.<br />
+Alpha = you, three friends, two security guards in one hostel block for a week; watching for crashes and confusion.<br />
+Beta = every student in two hostels who signs up via WhatsApp group; watching for what happens at 7 pm when forty parcels arrive at once.</p>
+<h4>4. The ten types of MVP</h4>
+<ul>
+<li><strong>When to use it:</strong> the moment you know what you are uncertain about. Each type answers a different uncertainty — demand, desirability, willingness to pay, usability, operational feasibility.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>How it works</th>
+<th>Real example</th>
+<th>When to use it</th>
+<th>What you should be doing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing Page MVP</td>
+<td>Single page explaining product; collect emails/sign‑ups</td>
+<td>Robinhood — waitlist page validating interest in commission‑free trading</td>
+<td>Need to know if anyone cares, and you have nothing built</td>
+<td>One clear value proposition, one CTA, measure sign‑up rate against visits</td>
+</tr>
+<tr>
+<td>Explainer Video MVP</td>
+<td>Show product vision in video before building it</td>
+<td>Dropbox — 2‑3 min demo video, 75,000+ sign‑ups overnight</td>
+<td>Product technically hard to build, must justify build</td>
+<td>Keep short, show value moment, track sign‑ups and drop‑off</td>
+</tr>
+<tr>
+<td>Concierge MVP</td>
+<td>Deliver service manually; user knows it is manual</td>
+<td>Airbnb — founders personally hosted first three guests</td>
+<td>Need to learn service deeply before designing it</td>
+<td>Do work by hand, sit with user, write down every pain point</td>
+</tr>
+<tr>
+<td>Wizard of Oz MVP</td>
+<td>User believes it is automated; humans behind curtain</td>
+<td>Zappos — founder photographed shoes in local stores, bought and shipped each order himself</td>
+<td>Want realistic demand data without building backend</td>
+<td>Fake automation convincingly, measure real conversion</td>
+</tr>
+<tr>
+<td>Piecemeal MVP</td>
+<td>Stitch existing tools together to simulate product</td>
+<td>Groupon — WordPress, PDFs, email; Zomato — menu PDF over WhatsApp</td>
+<td>Need something functional this week with no engineering</td>
+<td>Notion, Google Forms, WhatsApp, Sheets, Zapier</td>
+</tr>
+<tr>
+<td>Single‑Feature MVP</td>
+<td>Ship exactly one feature and see if anyone cares</td>
+<td>Instagram — photo, filter, share, nothing else</td>
+<td>Clear hypothesis about one core behaviour</td>
+<td>Pick one user problem and solve it better than anyone</td>
+</tr>
+<tr>
+<td>Email MVP</td>
+<td>Send personalised email with value proposition instead of building</td>
+<td>Product Hunt — Ryan Hoover emailed friends daily list of cool products before site existed</td>
+<td>Audience small, reachable, specific</td>
+<td>Email tight target list, measure clicks and replies</td>
+</tr>
+<tr>
+<td>Marketing‑Led MVP</td>
+<td>Run campaign to validate need before product ready</td>
+<td>Superhuman — manufactured FOMO with exclusivity and onboarding queue; One8 by Virat Kohli — founder as walking advertisement</td>
+<td>Category crowded, desire is constraint, not capability</td>
+<td>Build positioning and early‑access sign‑ups; be own brand ambassador</td>
+</tr>
+<tr>
+<td>Physical MVP</td>
+<td>Small batch of real physical product</td>
+<td>Paper Boat — limited local production of traditional Indian drinks</td>
+<td>Form factor, taste, packaging, or feel is thing being tested</td>
+<td>Small batch, D2C or local channels, watch repeat purchase</td>
+</tr>
+<tr>
+<td>Community‑Led MVP</td>
+<td>Engage community and co‑build with them</td>
+<td>Notion — evolved with indie hackers and product communities; Cult.fit and Hyrox in India</td>
+<td>Identity and belonging are part of value</td>
+<td>Start in niche community — Reddit, Discord, WhatsApp group — and build in the open</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common mistake:</strong> confusing concierge and Wizard of Oz. From outside they look identical; the difference is what the <strong>user believes</strong>.<br />
+- Concierge: user knows a person is helping them (Airbnb founders opened their own front door).<br />
+- Wizard of Oz: user thinks the system is automated (Zappos customers believed they were buying from a warehouse).<br />
+Use concierge when you want to learn from a conversation. Use Wizard of Oz when you want clean behavioural data uncontaminated by the user knowing they are being helped by a founder.</p>
+<h4>5. MVP dos and don’ts</h4>
+<table>
+<thead>
+<tr>
+<th>Do</th>
+<th>Don't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus on solving <strong>one core problem for one target persona</strong></td>
+<td>Don't try to build every feature you imagine from day one</td>
+</tr>
+<tr>
+<td>Validate with <strong>real user feedback early and often</strong></td>
+<td>Don't ignore user input or treat your assumptions as facts</td>
+</tr>
+<tr>
+<td>Use <strong>low‑cost, low‑code, or no‑code tools</strong> to move fast</td>
+<td>Don't spend months or large budgets before validating the idea</td>
+</tr>
+<tr>
+<td>Build <strong>just enough functionality to complete the user story</strong></td>
+<td>Don't aim for a perfect, polished product in the first version</td>
+</tr>
+<tr>
+<td><strong>Define and track success metrics</strong> — retention, sign‑ups, adoption, engagement</td>
+<td>Don't launch without knowing what you are testing or measuring</td>
+</tr>
+</tbody>
+</table>
+<p>My added emphasis on the “don’ts”: if I take months and a large budget before I validate, a competitor will take the market while I am still polishing. Confusion point is real — Just Dial’s problem was that a user landing on it could not tell what it was for.</p>
+<h4>6. The four conflict types (product storytelling frame)</h4>
+<ul>
+<li><strong>When to use it:</strong> when you have to explain in thirty seconds why your product should exist.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Conflict type</th>
+<th>Pain point</th>
+<th>Example from deck</th>
+<th>Story angle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User vs Process</td>
+<td>Inefficient workflows, complex interfaces</td>
+<td>Khatabook — small shopkeepers kept manual ledgers that were error‑prone and slow; Khatabook digitised bookkeeping in a simple mobile app</td>
+<td>“From 20 minutes per transaction to instant records — without learning Excel.”</td>
+</tr>
+<tr>
+<td>User vs Competition</td>
+<td>Feature gaps, switching costs</td>
+<td>Zerodha — traders stuck with traditional brokers charging high commissions on clunky platforms; Zerodha offered zero‑brokerage direct investing with a modern interface</td>
+<td>“Trade without paying more for what you don't need.”</td>
+</tr>
+<tr>
+<td>User vs Deadline</td>
+<td>Deadlines, scaling, time pressure</td>
+<td>Dunzo / Amazon Prime — urban users needed errands done in under an hour: groceries, packages, medicine; instant pick‑up and delivery via large rider network</td>
+<td>“What if you could get back an hour of your day, every day?”</td>
+</tr>
+<tr>
+<td>User vs Technical limits</td>
+<td>Integration issues, technical limitations</td>
+<td>Razorpay — Indian businesses struggled to integrate UPI, cards, and wallets across different providers; one unified gateway removed the friction</td>
+<td>“Multiple systems slow you down — one clean integration removes all of it.”</td>
+</tr>
+</tbody>
+</table>
+<p>More examples:
+- <strong>Zerodha vs Groww</strong> is a user‑vs‑competition story told from the other side. Zerodha’s minimalist, no‑frills interface was its virtue at MVP stage. Groww arrived with a better experience and took the market. Zerodha is now second‑largest, not first. Lesson: minimalism is a starting position, not a permanent strategy; better user experience beats incumbency.
+- <strong>Paytm vs PhonePe</strong> is a friction story. Paytm required KYC and a Paytm Payments Bank account before you could send money. PhonePe integrated UPI directly and let you transact immediately. Removing friction is a valid MVP wedge on its own.</p>
+<h4>7. The MVP failure taxonomy</h4>
+<ul>
+<li><strong>When to use it:</strong> as a risk checklist against your own plan.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>What goes wrong</th>
+<th>Case</th>
+<th>Check to run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over‑engineering</td>
+<td>Build sophisticated tech for problem that does not need it</td>
+<td>Juicero — Wi‑Fi‑enabled press whose packets could be squeezed by hand</td>
+<td>Ask: what is the dumbest version that delivers the same value?</td>
+</tr>
+<tr>
+<td>Wrong target segment</td>
+<td>MVP fine; market has no need</td>
+<td>Stayzilla — homestays for Tier 2/3 cities where hotels were already cheap and half empty</td>
+<td>Ask: is there actual scarcity or pain in this segment, or am I assuming?</td>
+</tr>
+<tr>
+<td>Untested negative use cases</td>
+<td>Test happy path only; abuse kills you</td>
+<td>Yik Yak, Koo in India — went viral, never tested moderation at scale</td>
+<td>Ask: what is the worst thing a bad actor can do with this?</td>
+</tr>
+<tr>
+<td>Ignoring the signal users gave you</td>
+<td>Users tell you what they love; you build something else</td>
+<td>Hike — users came for stickers; it added fraud detection, group messaging, file sharing</td>
+<td>Ask: what is the one thing my users keep coming back for, and am I doubling down on it?</td>
+</tr>
+<tr>
+<td>Operations that cannot scale</td>
+<td>Demand grows, operating model breaks</td>
+<td>Foodpanda — early lead in Tier‑1 food delivery, could not batch multiple orders to one rider</td>
+<td>Ask: what breaks at 10× volume, and what does each unit cost me?</td>
+</tr>
+<tr>
+<td>Cluttered value proposition</td>
+<td>User lands and cannot tell what product is for</td>
+<td>Just Dial; also Facebook Deals — users could not distinguish from Marketplace and died in four months</td>
+<td>Ask: can a stranger say what this does in one sentence after five seconds?</td>
+</tr>
+<tr>
+<td>Failure to keep up</td>
+<td>Product does not evolve with how people work</td>
+<td>Orkut, Yahoo — outpaced by email‑based collaboration and better experiences</td>
+<td>Ask: what has changed in my users' lives since we designed this?</td>
+</tr>
+</tbody>
+</table>
+<h3>Examples &amp; Case Studies</h3>
+<h4>Global success stories</h4>
+<ol>
+<li>
+<p><strong>Dropbox — explainer video MVP</strong><br />
+   - Format: 2‑3 min demo video; no shippable product behind it.<br />
+   - Result: 75,000+ sign‑ups overnight before hard engineering.<br />
+   - Lesson: test idea before building infrastructure.<br />
+   - Extension: now standard at largest tech companies (Anthropic, OpenAI, Google I/O, Microsoft Build, Apple WWDC show demos months before launch). Also parallels social proof in education (past student landing a 15 LPA role from same cohort).</p>
+</li>
+<li>
+<p><strong>Airbnb — concierge MVP</strong><br />
+   - Format: simple website with photos of founders’ own apartment.<br />
+   - India translation: listing my own place during a high‑demand event (G20 summit in Delhi, World Cup final near Narendra Modi Stadium, Ram Mandir opening in Ayodhya).
+   - Lesson: solve a real, time‑sensitive problem with scrappy, testable version; market timing + manual execution validated concept.<br />
+   - Later positioning shift: reframed from price competition with hotels to “why stay in a white‑walled hotel bedroom when you could stay with locals and get the local experience?”</p>
+</li>
+<li>
+<p><strong>Zappos — Wizard of Oz MVP</strong><br />
+   - Format: manual, deliberately non‑scalable backend. Founder photographed shoes in local stores, listed them on site; when ordered, he went to store, bought pair, shipped himself. Customers thought they were buying from an online shoe retailer.<br />
+   - Lesson: prove demand first, even if operations are entirely manual; focus on user behaviour, not scalability, at ppm.<br />
+   - Modern parallel: founder‑as‑brand‑ambassador marketing (Virat Kohli’s One8 shoes, founder wearing branded t‑shirt through airports). You are not buying media; you are being the media.</p>
+</li>
+<li>
+<p><strong>Amazon — niche‑first MVP</strong><br />
+   - Format: online bookstore with manual fulfilment.<br />
+   - Lesson: focus on a niche, master logistics manually, grow only after validating trust and delivery.<br />
+   - AWS coda: Amazon Web Services began as internal tool to scale storage for Amazon’s own employees; someone realised cloud integration was good enough to sell; today AWS contributes more revenue and profit than e‑commerce business. Internal tools are a legitimate, under‑used source of MVPs.</p>
+</li>
+<li>
+<p><strong>Facebook — closed‑network MVP</strong><br />
+   - Format: campus‑only social network, TheFacebook, gated by .edu email addresses.<br />
+   - Lesson: use your network; launch to a tight, well‑defined user group with high trust factor; exclusivity creates desire.<br />
+   - Live Indian version at ISB placements: student built WhatsApp‑based OTP forwarding system for security guards to receive deliveries; guard’s app generated a new OTP sent to student; guard hands parcel only when student presents second OTP. Access restricted to ISB email IDs, profiles per batch — exactly Facebook’s .edu gate. This is a textbook MVP: obvious observable problem, closed high‑trust user group, near‑zero build cost via vibe coding, live with real users.</p>
+</li>
+</ol>
+<h4>Indian success stories</h4>
+<ol start="6">
+<li>
+<p><strong>Zomato — piecemeal MVP (PDF)</strong><br />
+   - Format: PDF food directory of restaurant menus; no app, no delivery, no reviews.<br />
+   - Deepinder Goyal noticed lunch hour convergence causing huge queues; responded by photographing menus, compiling into PDF, sending over WhatsApp/Slack/Teams/email before lunch; pre‑booked orders so food arrived at desk or ready to collect without queueing. Early web version called Foodiebay, focused only on menu discovery.<br />
+   - Commercial validation: once service working, they said “if you want this delivered to your office, we will charge ₹20 extra”. People paid → proved willingness to pay → built the app.<br />
+   - Lesson: start with what people need right now (menus), solve that well, layer other services later (delivery, reviews, loyalty).<br />
+   - My answer to prototype vs MVP question: the PDF <em>was</em> the artefact; it was sent, people used, people paid → makes it an MVP, not merely a prototype.</p>
+</li>
+<li>
+<p><strong>Ola — manual‑dispatch MVP</strong><br />
+   - Format: phone booking, basic website, manual driver coordination.<br />
+   - Started at busiest airports (Delhi, Bangalore), staff at counter asked arriving passengers destination, offered fixed price; drivers waited outside; calls routed to founder team in Bangalore who matched requests against driver phone list and rang them individually. No app, no automation, no GPS, no tracking.<br />
+   - Core behaviour tested: do people want a predictable cab without wasting time at airport, without negotiating price? Once proven, they built app — first version had rides only, no AC option, no cab categories, flat vehicles at flat prices.<br />
+   - I did not start with own fleet; partnered with existing drivers/operators on commission — outsourced‑operations pattern repeated across cases.
+   - Uncomfortable counterpoint raised: idea not original (Meru Cabs already doing it). Ola won because it executed better and scaled nationally on back of technology and operations. My conclusion: if my MVP is good but I cannot replace it with scalable product and scalable operations, I become Meru and someone else takes the market. Building an MVP does not, by itself, take me anywhere.
+   - Lesson: validate whether core behaviour — ride booking — is desirable before investing in a technology‑heavy platform.</p>
+</li>
+<li>
+<p><strong>Razorpay — developer‑pain MVP</strong><br />
+   - Format: simplified API with three‑step integration aimed at startups.<br />
+   - Incumbents (PayU, Citrus Payments, etc.; PayPal never really penetrated India) onboarded merchants by: obtain banking licence, get GST approval, file regulatory documents, then have engineer sit with your engineer to write twenty‑thirty lines of code, then test — days to weeks before first rupee.<br />
+   - Razorpay’s insight: any business needing a payment gateway will pay commission; what they will not tolerate is waiting. For a snacks brand grown big enough to collect payments online, do you want to spend four‑five days integrating a gateway, or start transacting this afternoon?<br />
+   - Offered three steps and roughly a single line of code, integrable by engineer or non‑engineer, live in hours rather than weeks, no waiting on approvals. No dashboards, no analytics — just a clean way to collect payments.<br />
+   - Lesson: focus MVP on solving one key developer pain, especially in regulated, red‑tape‑heavy space.</p>
+</li>
+</ol>
+<h4>Other examples</h4>
+<ul>
+<li><strong>Microsoft Teams</strong>: launched as desperate measure when COVID hit; improved continuously; now largest player in segment despite Slack and Zoom head start. Corporate MVPs are real; speed beat polish.  </li>
+<li><strong>Amazon AWS</strong>: covered above.  </li>
+<li><strong>NotebookLM</strong>: built as prototype to test RAG — upload document, summarise with AI, generate other formats including audio podcast; became one of most‑used products of its kind; prototypes sometimes escape the lab.  </li>
+<li><strong>Urban Company</strong>: started in services fixing/replacing RO water‑purifier filters; doing work manually taught them filter supply chain and that customers face filter change every two‑three months; now launched own Native purifier with value proposition “no filter change for at least two years”. Service first, learn demand, then productise.  </li>
+<li><strong>Cult.fit and Hyrox</strong> as community‑led MVPs; positioning line: “I'm not gym‑going, I cult‑go”.  </li>
+<li><strong>Zerodha vs Groww</strong>: Zerodha kept deliberately minimal experience; Groww arrived with better experience and took share; Zerodha now second‑largest. Lesson: minimalism is starting position; better UX beats incumbency.  </li>
+<li><strong>Paytm vs PhonePe</strong>: Paytm insisted on KYC and Paytm Payments Bank account before money could move; PhonePe integrated UPI and removed step; removing friction is a strategy.  </li>
+<li><strong>Zepto, Blinkit, Instamart</strong>: new users get 5‑7‑minute deliveries plus free goodies and sample packs; regular users, three‑four months in, quietly get 10‑12‑15 min. Drift is deliberate; once habit formed, deadline promise no longer what retains you.</li>
+</ul>
+<h4>Failed MVPs</h4>
+<ul>
+<li><strong>Juicero</strong> — Wi‑Fi‑enabled juice machine. Razor‑and‑blades model: sell machine cheap, make money on proprietary juice packets that only fit that machine. Investors funded heavily; ran ~1.5 years. YouTube demo showed packets could be squeezed by hand → MVP over‑engineered; customers found out packets could be squeezed by hand. Lesson: engineering solution built for problem that did not need engineering is not an MVP, whatever else it is.  </li>
+<li><strong>Yik Yak</strong> (and Koo in India) — anonymous college chat app. MVP went viral; never tested moderation at scale; once moderators and law‑enforcement caught up, users left and product died. Lesson: you tested that people want it; you did not test what people would do with it. Negative use cases are part of MVP, not post‑launch concern.  </li>
+<li><strong>Facebook Deals</strong> — local deal offers. Facebook Marketplace already existed; users could not tell difference between the two. Deck’s verdict: lacked merchant interest and user adoption; killed in four months. Lesson: internal clarity is not user clarity; if a user cannot articulate why this exists and the other thing does not do it, you have a positioning failure, not a feature gap.  </li>
+<li><strong>Stayzilla</strong> — homestay platform like Airbnb, India. Wanted to make Tier 2/3 cities next Airbnb hotspots. Hotels in those cities already cheap, occupancy already low → no scarcity, no price gouging, no unmet demand. Add trust and safety concern of staying in stranger’s home in smaller city → value proposition disappears. Deck adds: MVP did not validate host‑side experience in Tier 2/3, mismatch in user expectations. Contrast with Airbnb: Airbnb targeted saturated markets where hotels were fully booked and unavailable; Stayzilla targeted markets where hotels were empty. Same MVP, opposite outcome because of segment. My take: if I have a good MVP but I take it to the wrong users, it will most likely fail.</li>
+<li><strong>Hike</strong> — app with Indian sticker culture. Everyone who used Hike used it for stickers. Signal: users told Hike exactly what they valued. Instead of consolidating on it and becoming leader in that niche, Hike expanded into fraud detection, group messaging, file sharing — areas where it had no competency and where WhatsApp already dominant. Deck verdict: feature‑rich, but failed to test retention loops and could not compete with WhatsApp. My take: when I release an MVP and my customers have given me approval for something, I try to make <em>that</em> big. Why do I want to try something where my competencies do not lie?</li>
+<li><strong>Foodpanda</strong> — food delivery MVP in Tier‑1 cities. Early advantage over Swiggy and Zomato; leading food‑delivery player in Tier‑1 cities. Failed on operations: could not scale, specifically could not assign multiple orders to a single rider — batching problem that determines whether food delivery is profitable at all. Deck verdict: focused on growth over unit metrics; MVP never stress‑tested logistics and vendor coordination. Lesson: in operations‑heavy business, MVP has to test operating model, not just demand.  </li>
+<li><strong>Just Dial, Orkut, Yahoo</strong> — mentioned in passing. Just Dial’s problem: clutter — user arrives and cannot work out what they are there for. Orkut failed to keep up with shift toward email‑based collaboration and products built around it. Both are versions of same trap: product stopped answering a clearly‑stated question for the user.</li>
+</ul>
+<h4>Where to keep finding examples like these</h4>
+<p>My sources:
+- <strong>TechCrunch</strong> (Apps section) — what is launching and why.<br />
+- <strong>The Neuron</strong> newsletter — free, daily, AI‑focused; ~20 min each morning reading two‑three articles.<br />
+- <strong>The Economist</strong> — paid, physical subscription, for depth rather than novelty.<br />
+- <strong>Growth.Design</strong> case studies — Grammarly, Strava, Spotify, etc.; site not updated often, much content dated; still useful for foundational design principles.<br />
+- <strong>Beta programmes themselves</strong> — fastest way to see unreleased products.</p>
+<h3>Key Takeaways</h3>
+<ol>
+<li><strong>“Build first, polish later”</strong> is right only if “first” means the smallest thing that delivers complete value. User must be able to complete the full action.  </li>
+<li><strong>Not all prototypes are MVPs, but all MVPs are prototypes.</strong> Prototype is the broader category; MVP is a working, high‑fidelity member of it.  </li>
+<li><strong>Keep operations as light as possible, and outsource the MVP wherever you can.</strong> Ola partnered with drivers; Amazon used post office; Airbnb used Facebook groups. Humans deliver service manually first; you learn the process; only then do you build product around it.  </li>
+<li><strong>A good MVP does not win the market. Scaling it does.</strong> If you cannot follow your MVP with a scalable product and scalable operations, someone else will take the market you proved existed.  </li>
+<li><strong>Take the MVP to the right segment.</strong> Repeated across Stayzilla vs Airbnb contrast: same product succeeds in market with scarcity, fails in market without it. Segment choice is part of MVP, not separate exercise.  </li>
+<li><strong>When users tell you what they love, double down on it.</strong> Hike lesson: customers approved stickers → make stickers enormous. Do not diversify into competencies you do not have.  </li>
+<li><strong>Never launch without knowing what you will measure.</strong> Listed among the five “don’ts”; returned to when framing task‑tracker exercise where metric was stated before question: number of tasks successfully completed using the app.  </li>
+<li><strong>Convenience and comfort are different businesses.</strong> Given its own definition line; tested against six products; fastest way to understand how defensible your product actually is.  </li>
+<li><strong>Join a beta programme this week.</strong> Open the Play Store, find the beta programmes for apps I use, join one, and write up the experience a month later. Beta participation should be a habit, not a one‑off.</li>
+<li><strong>Type your own answers.</strong> Twice declined to accept answers obviously pasted from ChatGPT, and said so openly. Point was not about tooling — course teaches AI prompting every week — but that thinking muscle only develops if you use it.</li>
+</ol>
+<h3>Common Mistakes to Avoid</h3>
+<ul>
+<li><strong>Confusing “minimum” with “incomplete.”</strong> An MVP with a broken or missing final step teaches you nothing because the user’s drop‑off is caused by your gap, not their lack of interest. Build the full user story, narrowly.  </li>
+<li><strong>Building the technology before validating the behaviour.</strong> Ola’s founders picked up phones for months; Zomato photographed menus. If first instinct is “we need an app”, ask what the equivalent of the PDF is for your product.  </li>
+<li><strong>Treating friends and family as evidence.</strong> Alpha users useful for catching crashes and confusion; useless for measuring desire because they want you to succeed. Do not report alpha feedback as validation.  </li>
+<li><strong>Confusing a survey response with a purchase.</strong> “Would you use this?” is answered by almost everyone with a polite yes. Pre‑booking, paying, or repeatedly using are the only reliable signals. Class’s strongest suggestion was the pre‑book test for exactly this reason.  </li>
+<li><strong>Picking the MVP type before naming the uncertainty.</strong> Every type in catalogue answers a different question. If you cannot state in one sentence what you are unsure about, you cannot choose sensibly, and you will default to whatever is easiest to build.  </li>
+<li><strong>Testing only the happy path.</strong> Yik Yak and Koo went viral and died on abuse. Ask what a hostile or careless user can do with your product before you widen the group.  </li>
+<li><strong>Launching into a market with no scarcity.</strong> Stayzilla’s failure. Before you take an MVP to a segment, verify there is genuine unmet demand there. Empty hotels mean no problem to solve.  </li>
+<li><strong>Chasing every feature request while ignoring the one thing users love.</strong> Hike’s failure. Retention comes from doubling down, not from breadth.  </li>
+<li><strong>Ignoring unit economics because growth looks good.</strong> Foodpanda’s failure. If you cannot state what one order or one user costs you and what breaks at ten times the volume, your MVP has not tested the business.  </li>
+<li><strong>Confusing “we are minimal” with “we are done.”</strong> Zerodha’s minimalism was an MVP virtue that became a vulnerability when Groww arrived with a better experience. Minimalism is a starting position with an expiry date.  </li>
+<li><strong>Assuming an MVP means a poor experience.</strong> It means a narrow experience. Razorpay’s MVP had no dashboards and no analytics, but the one thing it did — integrate in three steps — was better than anything else on the market.  </li>
+<li><strong>Skipping the revenue logic.</strong> An MVP should make clear how the business would eventually earn money, even if it does not collect a rupee yet. Zomato’s ₹20 delivery charge was the whole point of the exercise, not an afterthought.</li>
+</ul>
+<h3>Interview &amp; Portfolio Angle</h3>
+<h4>How to talk about this in an interview</h4>
+<p>MVP questions come in three shapes:<br />
+1. “How would you validate this idea?”<br />
+2. “You have three weeks and no engineers, what do you ship?”<br />
+3. “Tell me about an MVP you admire and why.”<br />
+All three test whether you can trade certainty for speed deliberately, and whether you know what you are buying with that trade.</p>
+<p><strong>Structure that works:</strong><br />
+1. <strong>State the riskiest assumption first.</strong> Example: “The thing most likely to be wrong here is that busy professionals will respond to an AI nudge rather than ignore it.”<br />
+2. <strong>Choose an MVP type and justify the choice against that assumption.</strong> Example: “Because my uncertainty is about behaviour rather than about whether I can build it, I would run a Wizard of Oz MVP over WhatsApp before writing any code.”<br />
+3. <strong>Define the population and the size.</strong> Example: “Twenty members of one gym, for two weeks.”<br />
+4. <strong>Name the metric and the bar.</strong> Example: “Tasks completed per user per week. My bar is that at least eight of twenty users complete three or more tasks a week in week two without me chasing them.”<br />
+5. <strong>State what each outcome makes you do next.</strong> Example: “If it clears the bar, I build the automation. If half clear it, I interview the other half before building anything. If nobody does, the nudge is not the product and I go back to discovery.”  </p>
+<p>That last step separates a senior‑sounding answer from a junior one. Anyone can propose a test; deciding in advance what each result will make you do is the actual PM skill.</p>
+<p>I sprinkle in vocabulary where it fits naturally — concierge versus Wizard of Oz, alpha versus beta, fidelity — but I do not perform it. One well‑chosen term beats five.</p>
+<h4>Sample questions and shape of a strong answer</h4>
+<p><strong>Q1. “What is the difference between a prototype and an MVP?”</strong><br />
+<em>Strong answer:</em> lead with hierarchy, not a list of differences. “Prototype is the broader term — every MVP is a working, high‑fidelity prototype, but most prototypes never become MVPs. The functional difference is completion and evidence: with a prototype a user can complete part of a flow and give me an opinion on the concept; with an MVP a user completes the whole job, in the real world, and gives me behaviour. A prototype answers ‘should we build this?’ An MVP answers ‘what is the least we can launch to learn?’ A prototype might be a paper sketch. An MVP has to work, and it should make clear how the business eventually earns money.” Then give one example of each from a product you know.</p>
+<p><strong>Q2. “You are a solo founder with no budget. How do you get your first hundred users?”</strong><br />
+<em>Strong answer:</em> I refuse the generic. I do not say “social media and word of mouth”. I name a place where my persona already gathers and is already performing a version of the behaviour. sabziwalas and milkwalas who already send bills over WhatsApp — the channel and habit already exist, so the product upgrades rather than creates. I follow with mechanism (free access, a seven‑day challenge, partnership with a gym or college), then the metric I would watch, then the honest failure condition. I mention that I would run this as a concierge or piecemeal MVP so the first version costs me time rather than money.</p>
+<p><strong>Q3. “Tell me about an MVP that failed and what you would have done differently.”</strong><br />
+<em>Strong answer:</em> pick one where failure has a clean, teachable cause. Stayzilla is excellent because contrast with Airbnb is sharp: Airbnb targeted markets where hotels were sold out and prices had tripled; Stayzilla targeted Tier 2/3 cities where hotels were cheap and half empty. Product was not wrong, segment was. What I would have done differently: before building supply, I would have run a landing‑page or email MVP in three candidate cities and measured booking intent per city, and I would have validated the host side first, since supply was the harder half. Hike is another strong choice because it shows you can read a retention signal.</p>
+<h4>What belongs in your portfolio</h4>
+<ol>
+<li><strong>Acquisition‑trigger teardown</strong> (exercise explicitly asked for). Take six to eight products you use, and for each one document honestly: what made you try it the first time, what made you keep using it, and whether it is a convenience product or a comfort product by the “if it disappeared, would my life change?” test. Then close with a paragraph on what this tells you about how you would launch your own product. It is personal, specific, cannot be generated by anyone else, and demonstrates a way of thinking rather than a memorised framework. Good for LinkedIn post as well as portfolio page.  </li>
+<li><strong>MVP plan for the idea you have been developing through the course.</strong> One page: the riskiest assumption, the MVP type chosen and why, the exact user group, what you will build and what you will deliberately not build, the metric and the pass bar, and the decision you will take at each outcome. This page becomes the front of your PRD in Week 6.  </li>
+<li><strong>If I took the beta challenge</strong>, a short write‑up of a beta programme I joined: what I got early, what was broken, what I reported, and one product decision I would have made differently as the PM of that product. Almost no candidate walks into an interview with that.</li>
+</ol>
+<h3>Practice Tasks</h3>
+<p><strong>T06.1 — The acquisition‑trigger and comfort audit.</strong><br />
+Pick eight products you personally use. For each, write three lines: the first time you used it and why, why you still use it, and whether it is convenience or comfort by the disappearance test. Then write a closing paragraph on which of your eight are genuinely defensible and why.<br />
+<em>Done when:</em> you have a single page with eight products, each classified, and a closing paragraph that names at least one product you would consider fragile and explains why.</p>
+<p><strong>T06.2 — Choose and defend an MVP type for your course idea.</strong><br />
+Take the product idea you have been working with since Week 2. Write your single riskiest assumption in one sentence. Then pick exactly one of the ten MVP types from the catalogue and justify the choice in a short paragraph. Write down what you will build, what you are deliberately excluding, and the one metric you will watch.<br />
+<em>Done when:</em> one page containing a stated assumption, a named MVP type with justification, an explicit exclusion list of at least three features you are not building, and a metric with a numeric pass bar.</p>
+<p><strong>T06.3 — Design a concierge MVP you could run this week for free.</strong><br />
+Using the same idea, design a version where <em>you</em> do all the work manually. Who are the ten to twenty users, and where do they already gather? What exactly will you do by hand each day? What will you record about each interaction? How long will you run it before deciding?<br />
+<em>Done when:</em> you have a daily operating script (what you do, in order, each day), a named user group with a plan for reaching them, a feedback capture format, and an end date.</p>
+<p><strong>T06.4 — MVP failure post‑mortem.</strong><br />
+Choose one failed product from the list — Juicero, Yik Yak, Koo, Facebook Deals, Stayzilla, Hike, or Foodpanda — and write a one‑page post‑mortem. Cover: what the MVP was, what it validated correctly, what it never tested, and the two specific decisions I would have made differently, in order.
+<em>Done when:</em> the page names the failure mode from the taxonomy, and your two alternative decisions are concrete actions rather than principles (“run a landing‑page test in three cities before hiring supply staff”, not “understand the market better”).</p>
+<p><strong>T06.5 — Join a beta programme and report back.</strong><br />
+Use the prompt: “I want to try some of the latest B2C beta products. Can you tell me in India which companies offer access to join the beta products, and also give me the link to join those programs. Focus on consumer tech products only.” I pick one, I read the data‑sharing terms before I accept, and I enrol. I use it for at least two weeks. If I had enrolled on the call, this would be the deliverable I would present in a month.
+<em>Done when:</em> you have a short write‑up covering the programme you joined, one feature you saw before the public did, one bug or rough edge you found, whether you reported it and what happened, and one decision you would have made differently as that product’s PM.</p>
+<p><strong>T06.6 — Rewrite your product pitch using a conflict type.</strong><br />
+Take your idea and write four one‑line story angles, one for each conflict type: user vs process, user vs competition, user vs deadline, user vs technical limits. Then choose the one that is truest for your product and expand it into a three‑sentence pitch modelled on the Khatabook line: “From 20 minutes per transaction to instant records — without learning Excel.”<br />
+<em>Done when:</em> you have all four one‑liners written, one selected with a reason, and a three‑sentence pitch that names the old pain, the new state, and what the user no longer has to do.</p>
+<p><strong>T06.7 (stretch) — Sketch the low‑fidelity flow.</strong><br />
+On paper or in any free tool, sketch the five to nine screens your MVP needs, and draw arrows for every navigation path between them. No colour, no branding, no real copy. This is deliberate preparation for the Figma and wireframing week.<br />
+<em>Done when:</em> every screen has at least one inbound and one outbound arrow, and there is no screen a user can reach with no way back.</p>
+<h3>Glossary</h3>
+<ul>
+<li><strong>Alpha group / alpha launch</strong> — Testing with people you personally know: team members, friends, family. Controlled environment, tolerant users, early and possibly unstable build. Answers “is it working well enough internally?”  </li>
+<li><strong>Beta group / beta launch</strong> — Testing with opted‑in strangers who are not yet the general public. Near‑final build. Answers “is it ready for the real world?”  </li>
+<li><strong>Beta programme</strong> — A company's public mechanism for enrolling outside users into pre‑release builds, e.g., the “Join the beta program” link at the bottom of a Google Play listing.  </li>
+<li><strong>Bug bounty</strong> — Payment for finding defects in a product, usually reserved for security risks that could cost the company real revenue rather than for every bug.  </li>
+<li><strong>Comfort product</strong> — A product whose disappearance would leave your life essentially unchanged, only slightly less easy. Zepto, Blinkit, Instamart.  </li>
+<li><strong>Community‑Led MVP</strong> — Building with and inside a niche community, so identity and belonging carry the product. Notion with indie hackers; Cult.fit.  </li>
+<li><strong>Concierge MVP</strong> — You deliver the service manually and the user knows it is manual. Airbnb's founders hosting their first guests.  </li>
+<li><strong>Conflict type</strong> — The narrative frame for a product story: user vs process, user vs competition, user vs deadline, or user vs technical limits.  </li>
+<li><strong>Convenience product</strong> — A product that formalised a genuinely painful process, so its disappearance would return you to something materially worse. Uber and Ola versus roadside fare negotiation.  </li>
+<li><strong>Dogfooding</strong> — Using your own product internally before exposing it to users.  </li>
+<li><strong>Email MVP</strong> — Delivering the value proposition by personal email instead of building a product. Product Hunt began this way.  </li>
+<li><strong>Explainer Video MVP</strong> — A video demonstrating the product's value before the product exists. Dropbox.  </li>
+<li><strong>Fidelity</strong> — How much detail a prototype captures. Low fidelity captures structure only; high fidelity captures colours, buttons, and some animation.  </li>
+<li><strong>High‑fidelity prototype</strong> — A prototype with real colours, buttons, and motion, close enough to the real thing that users react to it as a product.  </li>
+<li><strong>Landing Page MVP</strong> — A single page describing the product, used to collect sign‑ups or interest. Robinhood's waitlist.  </li>
+<li><strong>Low‑fidelity prototype</strong> — A sketch‑level prototype, including pen and paper, that shows flow and structure without visual detail.  </li>
+<li><strong>Marketing‑Led MVP</strong> — Validating demand through a campaign, positioning, or the founder's own visibility before the product is ready. Superhuman; One8 by Virat Kohli.  </li>
+<li><strong>MoSCoW</strong> — A prioritisation framework (must have, should have, could have, would have) mentioned as part of feature prioritisation.</li>
+<li><strong>MVP (Minimum Viable Product)</strong> — The smallest working version of a product that lets a real user complete a real job end to end, generates learning, and makes the revenue logic clear. In phrasing, a working prototype.</li>
+<li><strong>Physical MVP</strong> — A small batch of a real physical product made to test form, packaging, or usability. Paper Boat.  </li>
+<li><strong>Piecemeal MVP</strong> — Stitching existing tools together to simulate a product. Groupon on WordPress, PDFs, and email; Zomato's menu PDF.  </li>
+<li><strong>Product‑market fit</strong> — Evidence that a defined group of users genuinely want your product, usually shown by real usage and willingness to pay.  </li>
+<li><strong>Product muscle</strong> — the phrase for the instinct that lets me spot who my real users are and where they already are, without being told.</li>
+<li><strong>Proof of concept</strong> — Used interchangeably with prototype in normal PM conversation; a demonstration that an idea can work.  </li>
+<li><strong>Prototype</strong> — Any early representation of a product used to validate the idea or the design direction. The broader category that contains MVPs.  </li>
+<li><strong>Razor and blades model</strong> — Selling the base product cheaply and making money on the consumables that only work with it. Juicero's machine and juice packets; the iPhone and its accessories.  </li>
+<li><strong>RAG (retrieval‑augmented generation)</strong> — The technique NotebookLM was originally built to test: an AI system that answers using documents you supply.  </li>
+<li><strong>Single‑Feature MVP</strong> — Shipping exactly one feature to test one behaviour. Instagram's photo, filter, share.  </li>
+<li><strong>SKU</strong> — A distinct sellable item. Amazon chose books partly because the SKU count is effectively unlimited.  </li>
+<li><strong>Unit economics</strong> — What one order, user, or transaction costs and earns. Foodpanda's failure was a unit‑economics failure disguised as a growth story.  </li>
+<li><strong>Vibe coding</strong> — Building a website, app, or product by describing it to AI rather than writing the code yourself.  </li>
+<li><strong>Waitlist</strong> — A list of people who have registered interest before launch; the primary output of a landing‑page or explainer‑video MVP.  </li>
+<li><strong>Wizard of Oz MVP</strong> — The user believes the product is automated while humans perform the work behind the scenes. Zappos.  </li>
+<li><strong>0‑to‑1 product</strong> — A new product that has not yet been launched.</li>
+</ul>
+<h3>Source Files</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Classtranscript.txt</code></td>
+<td>Full auto‑generated transcript of the two‑hour (Academic 7 — Case Study: The MVP, 3 Aug 2026, 8‑10 PM IST). Contains the two opening scenario exercises with answers, the convenience vs comfort discussion, the Play Store beta walkthrough, the prototype vs MVP debate, every case study told in full, the Dropbox video, the failed‑MVP discussion, the MVP type summary, the resource recommendations, and the closing schedule announcement moving theory to Monday and Friday with TA on Thursday.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+<section class="more">
+<h2>More on Product management course</h2><ul><li><a href="../bias-teardown-ten-interview-questions-for-zepto/">Bias teardown: ten interview questions for Zepto</a></li><li><a href="../personas-empathy-maps-and-user-journeys/">Personas empathy maps and user journeys</a></li><li><a href="../research-methods-for-product-managers/">Research methods for product managers</a></li><li><a href="../usability-testing-and-concept-validation/">Usability testing and concept validation</a></li><li><a href="../user-interview-knowledge-note/">User interview knowledge note</a></li><li><a href="../what-and-how-test-for-user-interview-questions/">What-and-how test for user-interview questions</a></li></ul>
+<a class="back" href="../../#791c8a03">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

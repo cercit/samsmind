@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vahan Data API plan part 1 | SamsMind notes</title>
+<meta name="description" content="Vahan Data API plan outlines government and private approaches to sell aggregated vehicle registration data.">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/vahan-data-api-plan-part-1/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Vahan Data API plan part 1">
+<meta property="og:description" content="Vahan Data API plan outlines government and private approaches to sell aggregated vehicle registration data.">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/vahan-data-api-plan-part-1/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-plan-part-1/#article","headline":"Vahan Data API plan part 1","description":"Vahan Data API plan outlines government and private approaches to sell aggregated vehicle registration data.","url":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-plan-part-1/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-plan-part-1/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"Vahan","keywords":"vahan-data-api, customer-segments, financial-projections, api-endpoints, product-management","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Vahan Data API plan part 1","item":"https://samsm.vercel.app/samsmind/notes/vahan-data-api-plan-part-1/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › Vahan</nav>
+<article>
+<h1>Vahan Data API plan part 1</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · Vahan · vahan-data-api, customer-segments, financial-projections, api-endpoints, product-management</p>
+<p class="summary">Vahan Data API plan outlines government and private approaches to sell aggregated vehicle registration data.</p>
+
+<div class="body">
+<blockquote>
+<p><strong>Scope:</strong> An end-to-end plan (requirements → design → build → deploy) plus a full financial plan for an <strong>aggregate</strong> Vahan vehicle-registration <strong>Data API</strong>, from two angles: <strong>(A) the Government operating it</strong> (MoRTH/NIC, aiming for self-sufficiency) and <strong>(B) a private company</strong> building a product on top.
+⚠️ <strong>Read this first.</strong> All forward-looking figures are <strong>illustrative estimates on stated assumptions</strong>, not official budgets, forecasts, or a MoRTH/NIC plan. The only hard facts are cited (e.g. the 2019 policy's ₹111.4 cr / 142 buyers).</p>
+</blockquote>
+<h3>Executive Summary</h3>
+<p>The Vahan Data API presents a timely opportunity to revolutionize access to vehicle registration data in India. Currently, numerous industries — including vehicle financiers, manufacturers, dealers, insurers, researchers, and data aggregators — rely on fragmented and often unreliable data sources for critical business decisions. </p>
+<p>This situation stems from the retirement of the existing dashboard and the lack of an official, structured interface for accessing aggregate vehicle registration information.  Currently, demand is met through fragile web scraping practices and third-party resellers, leading to inconsistencies, security risks, and ethical concerns.</p>
+<p>The Vahan Data API addresses these challenges by providing a secure, standardized, and transparent platform for accessing de-identified, aggregate vehicle data. This initiative can be pursued through two distinct but complementary lenses: </p>
+<ol>
+<li><strong>Government-operated API:</strong>  A self-sufficient public service directly managed by the government, ensuring data sovereignty and control over its usage.</li>
+<li><strong>Private product built on top of the API:</strong> A commercial offering leveraging the government's open data infrastructure to provide tailored solutions and value-added services to specific industry segments.</li>
+</ol>
+<p>Designed in strict compliance with the DPDP Act 2023, the Vahan Data API prioritizes user privacy by providing only aggregated, anonymized data, eliminating any risk of personal information exposure. This robust framework ensures responsible data governance and fosters trust among users.</p>
+<p>The overarching goal is to establish a sustainable and self-financing public data service that empowers businesses, fuels innovation, and contributes to India's digital economy. Detailed financial projections outlining the potential revenue streams and cost structure are presented in the subsequent sections. </p>
+<hr />
+<h3>Customer base</h3>
+<p>The addressable market for a Vahan Aggregate Data API spans financial services, automotive commerce, insurance, logistics, and research. Because the underlying regulatory environment strictly limits access to personal identifiable information (PII) under the Digital Personal Data Protection (DPDP) Act 2023, the product design focuses entirely on non-personal, aggregated, time-series, and spatial-registration datasets (e.g., fuel-type distribution by RTO, EV penetration velocity, brand market share by district, and vintage decay curves).</p>
+<p>The following segment-by-segment breakdown details the counts, specific data needs, and estimated willingness to pay (WTP) for each group:</p>
+<h4>1. NBFCs &amp; Vehicle Financiers</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~300 active serious vehicle financiers (out of ~9,000 registered NBFCs; vehicle finance constitutes ~50% of NBFC retail credit).</li>
+<li><strong>Data Needed:</strong> RTO-level default and saturation rates, asset concentration by fuel type/maker, vintage curves of commercial vs. passenger vehicles, and geographical default-risk mapping.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹3 Lakh to ₹12 Lakh / year (Enterprise subscription).</li>
+</ul>
+<h4>2. Commercial Banks (Auto &amp; Retail Lending)</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~50 major scheduled commercial banks active in retail auto and CV lending.</li>
+<li><strong>Data Needed:</strong> District-level EV adoption rates, macro-registration trends for target commercial vehicle segments, and competitive market share shifts across national footprints to calibrate lending targets.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹5 Lakh to ₹20 Lakh / year (Enterprise multi-seat license).</li>
+</ul>
+<h4>3. General Insurance Companies</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~30 active general/motor insurers (out of 34 total).</li>
+<li><strong>Data Needed:</strong> State/RTO-level insurable population breakdowns by vehicle class, age, fuel type, and accident-prone zone cross-referencing to optimize geographic underwriting and pricing risk models.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹5 Lakh to ₹15 Lakh / year (Data feed integration).</li>
+</ul>
+<h4>4. Auto OEMs &amp; Tier-1 Suppliers</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~100 active entities (Passenger vehicles, 2W, 3W, CV manufacturers, and major Tier-1 component makers).</li>
+<li><strong>Data Needed:</strong> Real-time segment market share tracking by district/RTO, competitive dispatch-to-registration velocity, fuel-type shifts (ICE to EV/CNG), and capacity utilization planning.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹10 Lakh to ₹30 Lakh / year (Advanced analytics dashboard + API access).</li>
+</ul>
+<h4>5. Auto Dealership Networks &amp; Associations</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~15,000 dealerships / ~30,000 outlets represented via bodies like FADA (~50 major dealer groups buy bulk analysis; local dealers consume through downstream platforms).</li>
+<li><strong>Data Needed:</strong> Localized micro-market demand for specific models, competitor discounting impact visible via registration surges, and used-vs-new ratio analytics.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹50,000 to ₹2 Lakh / year (Aggregated dealer-portal access).</li>
+</ul>
+<h4>6. Used-Car &amp; Marketplace Platforms</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~20 to 50 platforms (e.g., Cars24, Spinny, OLX Auto, CarTrade).</li>
+<li><strong>Data Needed:</strong> Historical valuation benchmarking based on regional registration volumes, age-distribution of scrap/deregistered vehicles, and liquidity indices of specific models by geography.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹3 Lakh to ₹10 Lakh / year.</li>
+</ul>
+<h4>7. Fintechs &amp; Data Aggregators</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~50 to 100 players (e.g., Surepass, Signzy, EKO, Karza, credit bureaus).</li>
+<li><strong>Data Needed:</strong> Raw aggregated streams to embed inside risk-scoring models, macro-economic dashboards, and alternative credit assessment engines for logistics and transport operators.</li>
+<li><strong>Willingness to Pay (WTP):</strong> Usage-based pricing scaling from ₹2 Lakh to ₹15 Lakh / year.</li>
+</ul>
+<h4>8. Market Researchers, Consultancies &amp; Think Tanks</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~100+ institutions (e.g., CRISIL, ICRA, EY, McKinsey, TERI, CSE).</li>
+<li><strong>Data Needed:</strong> Historical data (dating back to 1970 where available), multi-variable cuts (State x Fuel x Maker x Year), and electric vehicle transition velocity indicators.</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹1 Lakh to ₹5 Lakh / year (Ad-hoc export licenses or research tier).</li>
+</ul>
+<h4>9. Fleet Operators, Logistics &amp; Supply Chain</h4>
+<ul>
+<li><strong>Segment Count:</strong> ~50+ large institutional fleet owners and logistics networks.</li>
+<li><strong>Data Needed:</strong> Commercial vehicle saturation indices, toll-to-registration correlation data, and infrastructure density indicators (e.g., EV charging station viability mapping based on local EV registrations).</li>
+<li><strong>Willingness to Pay (WTP):</strong> ₹1 Lakh to ₹4 Lakh / year.</li>
+</ul>
+<hr />
+<h4>Total Addressable Customer (TAC) Table</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Segment</th>
+<th style="text-align: left;">Estimated Count</th>
+<th style="text-align: left;">Target Addressable Count</th>
+<th style="text-align: left;">Average WTP (INR / Year)</th>
+<th style="text-align: left;">Potential Annual Market Size (Illustrative)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>NBFCs &amp; Financiers</strong></td>
+<td style="text-align: left;">~9,000 (Reg.)</td>
+<td style="text-align: left;">300</td>
+<td style="text-align: left;">₹6,00,000</td>
+<td style="text-align: left;">₹18.00 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Commercial Banks</strong></td>
+<td style="text-align: left;">~100</td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">₹12,00,000</td>
+<td style="text-align: left;">₹6.00 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>General Insurers</strong></td>
+<td style="text-align: left;">~34</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">₹10,00,000</td>
+<td style="text-align: left;">₹3.00 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auto OEMs &amp; Tier-1</strong></td>
+<td style="text-align: left;">~100</td>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">₹20 lakh</td>
+<td style="text-align: left;">₹16.00 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dealer Groups (FADA/Large)</strong></td>
+<td style="text-align: left;">~15,000 dealerships</td>
+<td style="text-align: left;">200 (Enterprise groups)</td>
+<td style="text-align: left;">₹1,50,000</td>
+<td style="text-align: left;">₹3.00 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Used-Car Marketplaces</strong></td>
+<td style="text-align: left;">~50</td>
+<td style="text-align: left;">35</td>
+<td style="text-align: left;">₹5,00,000</td>
+<td style="text-align: left;">₹1.75 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fintechs &amp; Aggregators</strong></td>
+<td style="text-align: left;">~100</td>
+<td style="text-align: left;">70</td>
+<td style="text-align: left;">₹7,50,000</td>
+<td style="text-align: left;">₹5.25 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Research / Consultancies</strong></td>
+<td style="text-align: left;">~200+</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">₹2,50,000</td>
+<td style="text-align: left;">₹2.50 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fleet &amp; Logistics</strong></td>
+<td style="text-align: left;">~100+</td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">₹2,00,000</td>
+<td style="text-align: left;">₹1.00 Cr</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;"><strong>~24,584</strong></td>
+<td style="text-align: left;"><strong>915</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>₹56.50 Cr / year</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>(Note: Figures are illustrative estimates based on current enterprise SaaS benchmarks in the Indian financial-data sector).</em></p>
+<h4>Key assumptions in this section:</h4>
+<ol>
+<li>Enterprise willingness to pay is tied to regulatory risk avoidance and compliance with the DPDP Act 2023, driving demand away from raw PII lookups toward compliant, aggregate macro data.</li>
+<li>The addressable market filters out micro-entities (small unorganized dealers, individual transport operators) who rely on free public portals rather than paid enterprise APIs.</li>
+<li>Market sizing assumes 1,000+ RTOs and 36 states/UTs are fully harmonized under the aggregate data release architecture.</li>
+</ol>
+<hr />
+<h3>Demand &amp; request-volume estimation</h3>
+<p>To design an API infrastructure capable of handling systemic load without degradation, request volumes are projected bottom-up across distinct customer tiers. Unlike real-time per-vehicle RC verification (which handles transactional lookups like EKO's ~₹3.00/verification), aggregate analytics APIs are driven by automated batch pulls, dashboard refreshes, and scheduled reporting pipelines.</p>
+<h4>Segment-by-Segment Request Volume Model (Illustrative Estimates)</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Segment</th>
+<th style="text-align: left;">Active Accounts</th>
+<th style="text-align: left;">Avg. Requests / Day / Account</th>
+<th style="text-align: left;">Peak Multiplier</th>
+<th style="text-align: left;">Annual Request Volume (Illustrative)</th>
+<th style="text-align: left;">Primary Interaction Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>NBFCs &amp; Financiers</strong></td>
+<td style="text-align: left;">300</td>
+<td style="text-align: left;">500</td>
+<td style="text-align: left;">3x</td>
+<td style="text-align: left;">54,750,000</td>
+<td style="text-align: left;">Scheduled ETL / Portfolio Risk Dashboards</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Commercial Banks</strong></td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">2.5x</td>
+<td style="text-align: left;">18,250,000</td>
+<td style="text-align: left;">Macro-economic Credit Modeling</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>General Insurers</strong></td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">800</td>
+<td style="text-align: left;">2x</td>
+<td style="text-align: left;">8,760,000</td>
+<td style="text-align: left;">Underwriting Risk Mapping</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auto OEMs &amp; Tier-1</strong></td>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">2,500</td>
+<td style="text-align: left;">4x</td>
+<td style="text-align: left;">73,000,000</td>
+<td style="text-align: left;">Market Share &amp; Competitor Tracking</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dealer Groups</strong></td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">2x</td>
+<td style="text-align: left;">7,300,000</td>
+<td style="text-align: left;">Localized Demand Queries</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Used-Car Marketplaces</strong></td>
+<td style="text-align: left;">35</td>
+<td style="text-align: left;">1,500</td>
+<td style="text-align: left;">3x</td>
+<td style="text-align: left;">19,162,500</td>
+<td style="text-align: left;">Valuation &amp; Liquidity Indexing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fintechs &amp; Aggregators</strong></td>
+<td style="text-align: left;">70</td>
+<td style="text-align: left;">5,000</td>
+<td style="text-align: left;">5x</td>
+<td style="text-align: left;">127,750,000</td>
+<td style="text-align: left;">White-label Risk Engine Feeds</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Research / Consultancies</strong></td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">1.5x</td>
+<td style="text-align: left;">7,300,000</td>
+<td style="text-align: left;">Periodic Report Generation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fleet &amp; Logistics</strong></td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">150</td>
+<td style="text-align: left;">2x</td>
+<td style="text-align: left;">2,737,500</td>
+<td style="text-align: left;">EV Transition Planning</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total Aggregate Demand</strong></td>
+<td style="text-align: left;"><strong>915</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>319,010,000 (~319M requests/yr)</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h4>Core Assumptions &amp; Calculations:</h4>
+<ul>
+<li><strong>Base Pool Growth:</strong> The system processes approximately <strong>~319 million API queries annually</strong> across all paid commercial tiers.</li>
+<li><strong>System Load Profile:</strong> Unlike transactional payment gateways, aggregate query loads are front-loaded during business hours (09:00 to 18:00 IST) and peak sharply on the 1st and last business days of every month when enterprise dashboards execute automated reconciliation scripts.</li>
+<li><strong>Data Freshness Constraints:</strong> New registrations (~26 million per year) are ingested continuously from 1,000+ RTOs, translating to an average ingestion velocity of ~71,000 records/day. API caching layers must refresh nightly to serve consistent aggregate views.</li>
+</ul>
+<hr />
+<h3>API product &amp; packaging</h3>
+<p>The Vahan Aggregate Data API product is structured to balance open-access transparency mandates (for citizens, media, and academia) with high-value enterprise data monetization. Personal data (owner names, precise addresses, hypothecation specifics linked to individuals) is strictly redacted to maintain alignment with the DPDP Act 2023.</p>
+<h4>Endpoint &amp; Product Architecture</h4>
+<ol>
+<li><code>/v1/aggregate/national</code> — Macro totals (Total active fleet, YoY growth, EV penetration).</li>
+<li><code>/v1/aggregate/state/{state_code}</code> — State-level filtering (Fuel mix, vehicle class distribution).</li>
+<li><code>/v1/aggregate/rto/{rto_code}</code> — Micro-market RTO intelligence (District saturation, monthly registration velocity).</li>
+<li><code>/v1/aggregate/timeseries</code> — Historical trends dating back to available archives (1970+ baseline aggregations).</li>
+</ol>
+<hr />
+<h4>Packaging Tiers &amp; Rate Limits</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tier Name</th>
+<th style="text-align: left;">Target Audience</th>
+<th style="text-align: left;">Pricing (Illustrative)</th>
+<th style="text-align: left;">Rate Limits</th>
+<th style="text-align: left;">Data Granularity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tier 0: Public / Open</strong></td>
+<td style="text-align: left;">Citizens, Media, Academia, Students</td>
+<td style="text-align: left;"><strong>Free</strong></td>
+<td style="text-align: left;">100 requests / day (Token-authenticated)</td>
+<td style="text-align: left;">National &amp; State-level summaries only (Monthly aggregated CSV/JSON).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 1: Standard Developer</strong></td>
+<td style="text-align: left;">Startups, Small Fleet Operators, App Developers</td>
+<td style="text-align: left;"><strong>₹25,000 / year</strong> or ₹2,500 / month</td>
+<td style="text-align: left;">1,000 requests / hour</td>
+<td style="text-align: left;">State &amp; District-level filters; basic fuel/class splits.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 2: Business Pro</strong></td>
+<td style="text-align: left;">Used-car platforms, Mid-tier NBFCs, Regional Dealers</td>
+<td style="text-align: left;"><strong>₹3,00,000 / year</strong></td>
+<td style="text-align: left;">10,000 requests / hour</td>
+<td style="text-align: left;">Full RTO-level granularity, maker/model aggregate breakdowns, monthly history.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 3: Enterprise Scale</strong></td>
+<td style="text-align: left;">Tier-1 OEMs, Major Banks, National Insurers, Fintechs</td>
+<td style="text-align: left;"><strong>₹12 lakh to ₹25 lakh / year</strong></td>
+<td style="text-align: left;">Custom / Unlimited (Burst up to 50,000 req/hr)</td>
+<td style="text-align: left;">Real-time batch feeds, multi-year historical archives (from 1970), custom webhook alerts, dedicated account support.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../vahan-data-api-requirements-rules-and-roadmap/">Vahan Data API requirements rules and roadmap</a></li><li><a href="../vahan-glossary-of-key-terms/">VAHAN glossary of key terms</a></li><li><a href="../vahan-portal-knowledge/">Vahan portal knowledge</a></li></ul><h2>More on Vahan</h2><ul><li><a href="../guide-to-the-new-vahan-public-report-portal/">Guide to the new Vahan public report portal</a></li><li><a href="../known-issues-and-caveats/">Known issues and caveats</a></li><li><a href="../technical-changes-moving-from-vahan4dashboard-to-vahan-public-report/">Technical changes moving from Vahan4Dashboard to Vahan Public Report</a></li><li><a href="../vahan-auto-intelligence-pipeline/">Vahan auto intelligence pipeline</a></li></ul>
+<a class="back" href="../../#2d7fba07">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

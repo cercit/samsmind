@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons learned building SamsMind in four days | SamsMind notes</title>
+<meta name="description" content="Lessons learned building SamsMind include deciding privacy model first, using closed AI categories, tuning link thresholds on real data, and separating…">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/lessons-learned-building-samsmind-in-four-days/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Lessons learned building SamsMind in four days">
+<meta property="og:description" content="Lessons learned building SamsMind include deciding privacy model first, using closed AI categories, tuning link thresholds on real data, and separating…">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/lessons-learned-building-samsmind-in-four-days/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/lessons-learned-building-samsmind-in-four-days/#article","headline":"Lessons learned building SamsMind in four days","description":"Lessons learned building SamsMind include deciding privacy model first, using closed AI categories, tuning link thresholds on real data, and separating…","url":"https://samsm.vercel.app/samsmind/notes/lessons-learned-building-samsmind-in-four-days/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/lessons-learned-building-samsmind-in-four-days/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"SamsMind","keywords":"privacy-model, ai-filing, rag-citations, local-model, testing","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Lessons learned building SamsMind in four days","item":"https://samsm.vercel.app/samsmind/notes/lessons-learned-building-samsmind-in-four-days/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › SamsMind</nav>
+<article>
+<h1>Lessons learned building SamsMind in four days</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · SamsMind · privacy-model, ai-filing, rag-citations, local-model, testing</p>
+<p class="summary">Lessons learned building SamsMind include deciding privacy model first, using closed AI categories, tuning link thresholds on real data, and separating approvals from data.</p>
+
+<div class="body">
+<p>I built my second brain end to end in four days, following the Second Self course: capture, AI filing, linking, a map, and an ask box that answers from my notes. These are the lessons worth keeping, written so I can reuse them on cercit, the IJP case and future projects.</p>
+<h3>Product and PM lessons</h3>
+<p><strong>Decide the privacy model before writing code.</strong> The original plan said "local AI only" for everything. That would have meant a slow model sorting my notes badly. Splitting notes into three levels (blocked, personal, shareable) let the free cloud model handle Masai and cercit notes while personal ones never leave the laptop. One early decision removed a whole class of later arguments.</p>
+<p><strong>Give the AI a closed list, not an open question.</strong> "Pick one of my 18 areas" works far better than "invent a category". The same idea applies to any classification product: constrain the output and the quality goes up.</p>
+<p><strong>Copy the course where it helps, deviate where it hurts, and write down why.</strong> I followed the course on auto-filing and auto-linking, which is less manual work. I deviated on the public repo and Streamlit hosting, which would have put my notes on the internet. A table of "course vs mine, and why" made those choices easy to defend instead of looking like gaps.</p>
+<p><strong>Users don't read the UI the way the builder does.</strong> My Ask box worked, but I couldn't tell which box asks and which box searches, and the browser's autocomplete dropdown looked like something I had to pick from. Labels like "Ask anything, then press Enter" fixed it. Test with the real user, not with the person who built it.</p>
+<p><strong>Let the user change the rules.</strong> The course design refuses to answer when the notes don't cover a question. I wanted "ask anything". The fix wasn't a debate: answer from my notes first with sources, and put general knowledge in a clearly marked "Not from your notes:" paragraph. Honesty came from the labelling, not the restriction.</p>
+<p><strong>Tune numbers on real data.</strong> The course's link threshold of 0.75 gave only 14 links on my notes. Looking at the actual pairs showed everything down to 0.65 was clearly related, so 0.65 became the default. A dry run before committing to a number paid off.</p>
+<p><strong>Ship in weekly slices, each one usable.</strong> Every week ended with something I could run: capture, then filing, then the map, then ask. Each week's output fed the next.</p>
+<h3>Privacy and safety lessons</h3>
+<ul>
+<li><strong>Fail closed.</strong> A missing or wrong privacy level means personal. Unknown means "don't send".</li>
+<li><strong>Approval lives outside the data.</strong> Public approvals sit in their own file, so the raw captures never change.</li>
+<li><strong>Check the thing you publish, not the thing you meant to publish.</strong> The validator scans the actual bundle, and <code>mind public validate</code> refuses a bundle that changed after it was checked. On its first run it caught a path. It was a false alarm (an example path from a public web page), which taught me to make the rules specific (real personal folders) rather than loose.</li>
+<li><strong>Clean data before AI sees it.</strong> The Vault import removed names, phone numbers, keys and employer details, and rewrote class notes as my own knowledge before anything was captured. Files with work logic, diaries and meeting notes stayed out completely.</li>
+<li><strong>Booby-trapped links are a real risk on a public page.</strong> Rendered notes now only keep normal web links.</li>
+</ul>
+<h3>How the AI parts actually work (in plain words)</h3>
+<ul>
+<li><strong>Embeddings:</strong> text becomes a list of 384 numbers that stands for its meaning. Similar meanings give similar numbers, measured with cosine similarity.</li>
+<li><strong>A small local model doesn't know jargon.</strong> It didn't recognise "FOIR", so asking "What is FOIR?" found nothing. Adding keyword search on the question's important words fixed it. Meaning-search plus keyword-search beats either one alone.</li>
+<li><strong>Send the relevant part of a long note, not the start.</strong> The FOIR formula sat deep inside long notes. Picking the paragraphs that mention the question's words fixed the answer.</li>
+<li><strong>RAG with citations:</strong> find notes, send only those to the model, make it cite <code>[note-id]</code>, and remove any citation of a note it was never given. That stops invented sources.</li>
+<li><strong>Free models change.</strong> <code>inkling:free</code> stopped working for API calls ("only available on agentic harnesses"). Nemotron 3 Super worked. Keep the model name in <code>.env</code> so switching takes one line.</li>
+<li><strong>Writing rules can be enforced, not just requested.</strong> Summaries and answers that use banned words (crucial, delve…) or open with "The note…" are rewritten once automatically.</li>
+</ul>
+<h3>Windows and tooling gotchas</h3>
+<ul>
+<li>OneDrive locks folders, so deleting and recreating a folder fails. Empty it instead.</li>
+<li>SQLite's <code>with</code> block doesn't close the file on Windows, so it stays locked. Close it explicitly.</li>
+<li>Windows consoles default to cp1252, which crashes on ₹ or —. Force UTF-8 output.</li>
+<li>Keep the Python environment outside OneDrive, or OneDrive tries to sync a gigabyte of torch.</li>
+<li>Install torch's CPU build. The GPU build is huge and not needed here.</li>
+<li>Commands only work from the right folder (<code>.\mind</code> failed from <code>C:\Windows\system32</code>). Adding the folder to PATH fixes it for good.</li>
+</ul>
+<h3>Working with AI agents: what went wrong and what caught it</h3>
+<ul>
+<li><strong>A test deleted real data.</strong> The first CLI tests cleared the real capture archive and wiped two test captures. Fix: every test now uses a temporary folder. Rule: tests must never touch real data.</li>
+<li><strong>Escaping bugs from generated code.</strong> Several times, writing code through shell commands turned <code>\n</code> or <code>\b</code> into real newlines or hidden characters. One hidden character made a style rule silently match nothing, and the redo found zero notes. Writing code as files, not shell one-liners, avoided it. A test that checks the rule actually fires would have caught it at once.</li>
+<li><strong>Two sessions doing the same job overwrote each other.</strong> Parallel rewrite workers from another session clobbered finished notes. One owner per job.</li>
+<li><strong>Big multi-agent audits hit the account's session limit.</strong> The first audit ran only 3 of 82 reviewers, and the second about half. Smaller fleets, or running after the limit resets, would have finished cleanly.</li>
+<li><strong>Independent checks are worth it.</strong> Three skeptics per finding cleanly separated real gaps (missing requirements, a stale README) from claims that didn't hold up (the "uncommitted change" was already committed).</li>
+</ul>
+<h3>Numbers at the end</h3>
+<ul>
+<li>120 notes captured.</li>
+<li>97 filed across all four PARA buckets, with 23 personal notes waiting for a local model.</li>
+<li>37 links.</li>
+<li>96 tests.</li>
+<li>10 notes approved for the public site, which is built and checked but not published.</li>
+</ul>
+<h3>Still open</h3>
+<ul>
+<li>Approve more notes so the public map has links, then decide whether to publish.</li>
+<li>Set up a local model (Ollama) so the 23 personal notes get sorted and can be used in answers.</li>
+<li>Optional: capture and process buttons on the map page (the course's Streamlit sidebar).</li>
+<li>Finish the audit dimensions that didn't run (privacy, bugs, data quality).</li>
+</ul>
+</div>
+</article>
+<section class="more">
+
+<a class="back" href="../../#db3df4a5">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

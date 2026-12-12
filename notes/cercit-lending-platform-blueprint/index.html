@@ -1,0 +1,6035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cercit lending platform blueprint | SamsMind notes</title>
+<meta name="description" content="The cercit lending platform blueprint outlines policies, admin parameters, impact analysis, and a phased build plan to turn cercit into an end-to-end lending…">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/cercit-lending-platform-blueprint/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Cercit lending platform blueprint">
+<meta property="og:description" content="The cercit lending platform blueprint outlines policies, admin parameters, impact analysis, and a phased build plan to turn cercit into an end-to-end lending…">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/cercit-lending-platform-blueprint/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/cercit-lending-platform-blueprint/#article","headline":"Cercit lending platform blueprint","description":"The cercit lending platform blueprint outlines policies, admin parameters, impact analysis, and a phased build plan to turn cercit into an end-to-end lending…","url":"https://samsm.vercel.app/samsmind/notes/cercit-lending-platform-blueprint/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/cercit-lending-platform-blueprint/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"cercit","keywords":"cercit, lending-platform, supabase, aws, rules-engine","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Cercit lending platform blueprint","item":"https://samsm.vercel.app/samsmind/notes/cercit-lending-platform-blueprint/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › cercit</nav>
+<article>
+<h1>Cercit lending platform blueprint</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · cercit · cercit, lending-platform, supabase, aws, rules-engine</p>
+<p class="summary">The cercit lending platform blueprint outlines policies, admin parameters, impact analysis, and a phased build plan to turn cercit into an end-to-end lending system.</p>
+
+<div class="body">
+<p>Policies, admin parameter register, impact analysis and build plan for turning cercit into an end-to-end lending platform.
+17 Sep 2026
+Turning cercit into a lending platform
+Foundation live
+All foundation migrations run on Supabase, the rules engine is deployed on AWS, and the code is pushed.
+13
+migrations run on the live database
+120
+database checks passing
+26
+weeks, one module at a time
+118
+small tasks, each develop → integrate → go
+229
+admin fields, current / proposed / go-live
+Where the build stands.
+Week 1 is done and the foundation is live rather than merely written:
+Migrations 009, 011–019, 021 and 022 are in. PAN and mobile are encrypted, plain text is blocked, permission checks sit in the database, and every module switch is off.
+Rule version 2026.08 is live; the unified 25-rule set sits beside it as draft 2026.09, changing nothing until someone other than its author approves it.
+The rules engine runs on AWS in Mumbai and answered five test applications correctly, naming the version it used each time.
+Credit control has started: propose, withdraw, approve, reject and the job that makes an approved version live on its date.
+Waiting on you:
+open the site and check the dashboard, one application and a new submission still work after the permission changes; run migration 023; say when 020 should go in, since it switches off the Policy Rules toggles; confirm the Supabase region; and say yes or no to running the checks automatically on GitHub.
+How the old site gets replaced
+The current site keeps running the whole time. Each new piece is built next to the old one behind an on/off switch. When it passes its checks, the switch goes on and the old piece is deleted. Nothing is rebuilt all at once. That is why the first foundation task was the switch itself.
+What "the rules are in the database" buys you
+Until today the credit rules lived in the browser, where anyone could read them and no record said which rules produced a given decision. Now a rule set is a version: it is written, proposed, approved by a second person, and starts on a date. The old version is closed at the exact moment the new one starts, so a decision made last month can still be read against the rules that were in force last month. Nobody can approve their own change, and the database refuses it rather than the screen hiding the button.
+Build order
+Ground — seven decisions, flagged values checked, migrations 011–014
+done
+Foundation — switches, dated and approved rule values, server permission checks, one server-side rules engine
+done
+Credit control — propose, impact check, approve, schedule; charges; deviation rules
+started
+Admin — users, roles, limits, second approval
+KYC — activation tab, consent, methods on mock providers, risk rating
+Underwriting — documents, bureau, bank data, server-side model score, deviations
+Sanction — Key Fact Statement, letters, decline reasons, email
+Compliance — audit trail, PII reveal log, version on every case
+Roof — admin console, app split, security review, deploy, then a two-week buffer
+Parked until the end
+Certifications, security testing by an auditor, real vendor contracts, multi-lender setup, single sign-on, billing, loan servicing, collections and co-lending. Each module lists its own parked items, split into "before real customers", "before selling" and "improvements".
+Your question about the webpage
+The site was never only a front end. The 18 credit rules, the pricing and the ML model all ran inside the browser, and the model file could be downloaded. The rules have now moved to the database and the engine to AWS; pricing and the model follow in the next stages.
+Details
+Week 1 decisions (17 Sep 2026)
+FOIR — keep existing: net salary + other income, as the database engine does
+LTV — keep existing: ex-showroom primary, on-road rule kept
+Demo login — parked, all access during the build
+Backend — stay on Supabase
+Rules — GoRules Zen on a Python Lambda in Mumbai.
+Built and deployed
+; free to run, and it comes with a visual rule editor
+Multi-lender —
+tenant_id
+from the start
+Hosting — Supabase + AWS Mumbai (Supabase region still to confirm)
+The seven credit decisions (D1–D7)
+Two rule sets disagreed, and both passed files with missing reports. Your answers settled them and became one 25-rule set: age over 65 at maturity refers; FOIR over 50% refers; one bounce refers and two decline; recent payment delays decline; one rule for scores under 700; a missing bureau, bank or income report refers. Three existing test cases change outcome, all of them intended. The rules were checked against a separately written copy on 40 scenarios and 3,000 generated cases.
+Two problems found and closed
+The review found that the loan decision function could be called by anyone reaching the API, and that several powerful database functions were open to the public. Both are closed. During the first live call the AWS engine was refused by Supabase, which showed that the rules tables were readable by the app but not by the engine; that is now granted as read-only and covered by a test.
+Values to verify
+Your research files disagree in places — record retention is 5 years in one and 7 in the other. Every value marked
+verify
+is checked against the RBI, UIDAI or FIU-IND text before its module is built. The ones the essential modules use are already verified: prepayment charges, the Key Fact Statement, Aadhaar OTP limits and penal charges.
+14-Build-Backlog.md
+Build backlog — start here
+Build backlog — develop, integrate, go
+week 1 nearly done
+Created: 17 Sep 2026
+Related:
+Task Plan
+·
+Impact Analysis
+·
+Admin Parameter Register
+Start here
+Week 1 in progress (17 Sep 2026).
+Decisions 0.1–0.6 done, 0.8 done. Done: 0.1–0.6, 0.5a, 0.8, 0.10. Engine confirmed: Zen on Lambda. Repo stays public.
+Pending on you (parked 17 Sep so the build can continue): 0.7
+Supabase region,
+0.9
+migrations 011–014. Foundation work started; its migrations are written but not run until you run them.
+Legend:
+✅ done · ◐ partly done · ⏸ waiting on you · ☐ not started · 🔀 merged locally, waiting for you to run the migration / switch on / deploy
+Foundation status (17 Sep):
+foundation is LIVE — migrations 009, 011–019, 021 and 022 run on Supabase; the policy engine is deployed on AWS and answering from the database. Waiting on you: check the running site still behaves after the permission changes; 020 when you choose; approve adding
+verify
+to GitHub Actions (FD7.2). D1–D7 answered, FD4.2 done and FD4.3 deployed 17 Sep.
+Note on 0.11 (decided: keep public).
+cercit/CERCIT_autoloan
+is public — GitHub Pages on a free plan needs that. Your rule is private first. Public code is not a problem in itself (no keys are committed, and 012 holds only a placeholder key), but the coming work adds permission and KYC design to a public repo. Options: keep it public and never commit secrets or security findings (the Vault notes stay out of the repo); make it private and host the demo on Cloudflare Workers, which already has a deploy config; or keep a private repo for the build and publish only the demo.
+How the old site gets replaced
+The current cercit site keeps running the whole time. Each new piece is built next to the old one, hidden behind an on/off switch. When it passes its checks, the switch goes on and the old piece is deleted. At no point is the whole site rebuilt at once.
+flowchart LR
+P[Pick the next&lt;br/&gt;unticked task] --&gt; D[Develop&lt;br/&gt;on a branch]
+D --&gt; T[Test&lt;br/&gt;typecheck, 40 scenarios,&lt;br/&gt;module tests]
+T --&gt; I[Integrate&lt;br/&gt;merge with switch OFF]
+I --&gt; G[Go&lt;br/&gt;switch ON, you check it,&lt;br/&gt;deploy]
+G --&gt; X[Retire&lt;br/&gt;delete the old piece]
+X --&gt; R[Record&lt;br/&gt;tick task, note anything parked]
+R --&gt; P
+Rules for the loop
+One task in progress at a time. One module in progress at a time.
+The live site must work after every task.
+Claude writes migrations as new numbered files; you read and run them. Nothing runs in Supabase without you.
+Nothing is pushed until you say so.
+A task is done only when: code merged, tests pass, deployed, switch on, old path removed or listed for removal at module end, this file ticked.
+Start a fresh Claude session for each Opus task.
+If a task turns out bigger than its size, split it here before continuing.
+Size
+= your time: S ≈ 1 hour, M ≈ 2–4 hours, L ≈ 5–8 hours. Claude's coding time is not counted.
+A change to the earlier recommendation
+For this 26-week build, stay on Supabase rather than building a separate backend first (decision-pack option A, confirmed as decision 0.4). The rules run in GoRules Zen (decision 0.5, evaluation 0.5a) on a Python Lambda in ap-south-1, while rule versions, approvals and audit stay in Supabase. Each module keeps its own folder and table prefix, so moving to a separate backend later is a lift, not a rewrite.
+Stage 0 — Ground (week 1)
+✓
+ID
+Task
+Who
+Size
+✅
+0.1
+FOIR base → keep existing: net salary + other income (database engine)
+You
+S
+✅
+0.2
+LTV base → keep existing: ex-showroom primary, on-road rule kept
+You
+S
+✅
+0.3
+Demo login → parked; all access during the build
+You
+S
+✅
+0.4
+Backend → stay on Supabase
+You
+S
+✅
+0.5
+Rules engine → open-source engine
+You
+S
+✅
+0.5a
+Engine evaluation done (Zen MIT, json-rules-engine ISC — both free). Both matched today's engine on 40 scenarios + 2,000 generated cases.
+Confirmed 17 Sep 2026: GoRules Zen on a Python 3.12 Lambda in ap-south-1
+— Zen will not load in Supabase's Deno runtime. Report:
+docs/engine-evaluation/README.md
+Opus
+M
+✅
+0.6
+Multi-lender →
+tenant_id
+now
+You
+S
+⏸
+0.7
+Hosting → Supabase + AWS India. AWS confirmed
+ap-south-1
+;
+you confirm the Supabase project region in its dashboard
+You
+S
+✅
+0.8
+Verified the values essential modules use: prepayment charges, KFS, Aadhaar OTP cap, penal charges; register updated
+Sonnet
+M
+⏸
+0.9
+Read and run migrations 011–014 (set the key in 012 first); check rate grid and application detail load live.
+012 was fixed on 17 Sep
+(it would have failed on the required mobile column); run
+npm run test:sql
+before pasting
+You
+M
+✅
+0.10
+docs/build_log.md
+and
+docs/engine-evaluation/
+committed locally (not pushed)
+Opus
+S
+✅
+0.11
+Repo stays public (decided 17 Sep 2026). Rule: no keys, credentials or security findings in the repo; those stay in the Vault and secret stores
+You
+S
+Stage 1 — Foundation (weeks 2–5)
+✓
+ID
+Task
+Who
+Size
+🔀
+FD0.1
+Migration 015:
+tenants
++
+feature_flags
+(+ history) — merged
+6dca8f7
+; runs when you run 015
+Opus
+S
+✅
+FD0.2
+useFeature()
+in
+src/lib/feature-flags.ts
+;
+fn_feature_enabled()
+in 015; missing table reads as off
+Opus
+M
+🔀
+FD0.3
+Ten switches seeded in 015, all off
+Opus
+S
+✅
+FD1.1
+Design note
+docs/design/FD1-versioned-policy.md
+— one version = full snapshot; rules live only in the Zen document, other settings in typed parameters
+Opus
+M
+🔀
+FD1.2
+Migration 016 with database guards (approver ≠ author, frozen once submitted, allowed status moves, one active, no overlapping dates, never deleted, typed settings)
+Opus
+M
+🔀
+FD1.3
+Migration 017 generated by
+scripts/gen-policy-seed.py
+: baseline 2026.08 from today's values
+Opus
+M
+✅
+FD1.4
+fn_policy_version_at
+,
+fn_policy_param
+,
+fn_policy_document_at
+Opus
+S
+⏸
+FD1.5
+Run 015–019 and 021 after 011–014, and 020 when you choose (run
+npm run verify
+first); check
+select * from fn_policy_document_at()
+returns 2026.08
+You
+M
+🔀
+FD2.1
+fn_require_permission
+in 018 — mirrors today's
+auth.ts
+rights for existing roles; new roles get target rights
+Opus
+M
+🔀
+FD2.2
+Checks on decision, list, PII (018) and submission (019); audit names the real actor; pipeline steps closed to the API
+Opus
+M
+🔀
+FD2.3
+020 makes policy, pricing and switch tables read-only through the API.
+Your call when to run it
+— it disables the Policy Rules switches until CC2.1
+Opus
+S
+✅
+FD3.1
+009 revised before first use: staff-only reads of loan data, no self-edit of
+users
+, audit notes only in the writer's name (
+a41f84f
+)
+Opus
+M
+⏸
+FD3.2
+Run 009 (with 011–020); fix demo mode if it breaks
+You
++ Sonnet
+M
+⏸
+FD3.3
+Playwright smoke suite passes — meaningful only after 009 is run
+Sonnet
+S
+✅
+FD4.0
+Install the SAM CLI and confirm
+sam build
+works on the existing template (moved forward from UW1.1)
+You
++ Sonnet
+M
+✅
+FD4.1
+Comparison done; decisions D1–D7 made 17 Sep (FOIR &gt;50% and age &gt;65 refer; 1 bounce refers, 2+ decline; strict DPD; one under-700 rule; missing data refers; 24 rules)
+Opus
+M
+✅
+FD4.2
+Unified 25-rule set (D1–D7) as
+policy/credit-rules-2026.09.json
+, stored as draft 2026.09 (021); Zen agrees with a hand-written copy on 40 scenarios + 3,000 generated cases (
+npm run test:rules
+)
+Opus
+M
+✅
+FD4.3
+Python 3.12 Lambda
+policy-engine
+in the SAM template: loads the active rule version, evaluates, returns decision and failed rules; deploy to ap-south-1
+Sonnet
++ You
+M
+☐
+FD4.4
+Parity test: 40 scenarios through the new engine vs today's browser engine, differences reported
+Sonnet
+M
+☐
+FD4.5
+Assessment pipeline and screens call the Lambda (via a Supabase Edge Function, or
+pg_net
+from Postgres) behind switch
+server_engine
+Sonnet
+M
+☐
+FD4.6
+Check a few cases; switch on
+You
+S
+☐
+FD4.7
+Remove browser engine logic and retire
+fn_run_policy_engine
+; keep rule text for display only
+Haiku
+S
+☐
+FD5.1
+Prices read from the database in the four screens that use
+engine.ts
+— after FD4.5, because
+engine.ts
+also runs the whole browser-side assessment
+Sonnet
+M
+☐
+FD5.2
+Delete
+engine.ts
+pricing and the mock
+rateGrid
+Haiku
+S
+✅
+FD6.1
+25 unimported modules found; broken
+supabase-rpc.ts
+deleted, the rest assigned to the module that reuses or retires them (
+docs/design/unused-modules.md
+)
+Opus
+S
+✅
+FD7.1
+npm run verify
+: clean typecheck + 40 policy scenarios + 82 SQL checks (includes access tests)
+Opus
+S
+☐
+FD7.2
+Run
+verify
+in GitHub Actions (asks you before changing CI)
+Sonnet
+S
+☐
+FD8
+Stage check: deploy, demo still works, build log updated
+You
+S
+Module 1 — Admin (weeks 6–7)
+✓
+ID
+Task
+Who
+Size
+☐
+AD1.1
+Migration: roles, permissions, role-permissions, user-roles, user scopes
+Sonnet
+(Opus review)
+M
+☐
+AD1.2
+Seed the permission list (~45) and six roles
+Sonnet
+S
+☐
+AD1.3
+Move
+users.role
+into user-roles; permission helper reads the new tables
+Sonnet
+M
+☐
+AD2.1
+Users screen reads the database (replaces mock)
+Sonnet
+M
+☐
+AD2.2
+Create / edit / suspend user, with login invite
+Sonnet
+M
+☐
+AD2.3
+Assign role, branch, product and sanction limit
+Sonnet
+M
+☐
+AD3.1
+Role builder from the permission list
+Sonnet
+M
+☐
+AD3.2
+Block conflicting permission pairs (database rule + clear message)
+Sonnet
+M
+☐
+AD4.1
+Role changes go through a second approval
+Sonnet
+M
+☐
+AD5.1
+Organisation settings: company name, CIN, RBI no., employee email domains
+Haiku
+S
+☐
+AD6.1
+Access tests from Hermes H5; fix what fails
+Sonnet
+M
+☐
+AD7
+Switch on, delete mock users, give the demo account all roles (decision 0.3), deploy
+You
++ Haiku
+S
+Module 2 — Credit control (weeks 8–10)
+✓
+ID
+Task
+Who
+Size
+☐
+CC1.1
+Submit, approve (approver ≠ author) and schedule functions
+Sonnet
+M
+☐
+CC1.2
+Scheduled job that activates approved changes on their date
+Sonnet
+M
+☐
+CC2.1
+Policy rules screen: read-only + "propose change"; remove the direct switch
+Haiku
+M
+☐
+CC2.2
+Rate grid screen: read-only + "propose change"
+Haiku
+S
+☐
+CC3.1
+Impact check: re-run recent applications on the proposed version
+Sonnet
+L
+☐
+CC3.2
+Impact shown on the proposal
+Sonnet
+S
+☐
+CC4.1
+Approval inbox
+Sonnet
+M
+☐
+CC4.2
+Before/after view and change history
+Sonnet
+M
+☐
+CC5.1
+Store policy and model version on every decision
+Sonnet
+M
+☐
+CC5.2
+Mark old decisions "2026.08 (assumed)"
+Sonnet
+S
+☐
+CC6.1
+Apply decision 0.1 (FOIR base) in engine and docs
+Sonnet
+S
+☐
+CC6.2
+Apply decision 0.2 (LTV base)
+Sonnet
+S
+☐
+CC6.3
+Tenure: tightest of rule, band and category
+Sonnet
+S
+☐
+CC7.1
+Enforce sanction limit and daily case count
+Sonnet
+M
+☐
+CC8.1
+Deviation authority and non-deviable list as settings
+Sonnet
+M
+☐
+CC9.1
+Charges as settings: processing, bounce, penal, foreclosure
+Sonnet
+M
+☐
+CC10
+Switch on, delete
+togglePolicyRule
+, deploy
+You
++ Haiku
+S
+Module 3 — KYC (weeks 11–13)
+✓
+ID
+Task
+Who
+Size
+☐
+KY1.1
+Design: provider adapter (method, provider, request, response, errors, fallback)
+Opus
+M
+☐
+KY1.2
+Migration: providers, provider settings, customer KYC, KYC events, consents
+Sonnet
+M
+☐
+KY1.3
+Mock providers: Aadhaar OTP, V-CIP, PAN, mobile OTP (responses from Hermes H11)
+Sonnet
+M
+☐
+KY2.1
+Activation tab: method cards with status, provider, limits, fallback
+Sonnet
+L
+☐
+KY2.2
+Status changes need compliance approval
+Sonnet
+S
+☐
+KY3.1
+Consent step in the apply flow
+Sonnet
+M
+☐
+KY4.1
+KYC method choice step
+Sonnet
+S
+☐
+KY4.2
+Mobile OTP (mock)
+Sonnet
+S
+☐
+KY4.3
+Aadhaar OTP (mock) with the ₹60,000 cap and full-KYC flag
+Sonnet
+M
+☐
+KY4.4
+V-CIP hand-off (mock session record)
+Sonnet
+M
+☐
+KY4.5
+PAN verification (mock) in place of format-only check
+Sonnet
+S
+☐
+KY5.1
+Risk rating from settings; stored, never shown to customer
+Sonnet
+M
+☐
+KY6.1
+Masking check across screens and logs
+Haiku
+S
+☐
+KY7
+Switch on, remove old apply steps, deploy
+You
++ Haiku
+S
+Module 4 — Underwriting (weeks 14–18)
+✓
+ID
+Task
+Who
+Size
+☐
+UW1.1
+Add the six document Lambdas' settings for your AWS account (SAM CLI already installed in FD4.0)
+You
++ Sonnet
+S
+☐
+UW1.2
+Deploy the six Lambdas to sandbox; connect
+aws-doc-api
+You
++ Sonnet
+M
+☐
+UW2.1
+Confidence threshold as a setting; low-confidence fields listed on the case
+Sonnet
+M
+☐
+UW2.2
+Officer confirms or corrects a field; logged
+Sonnet
+M
+☐
+UW3.1
+Run bureau migration; upload → parse → case tab from database
+You
++ Sonnet
+M
+☐
+UW4.1
+Run bank migration; mock Account Aggregator fills bank tables
+You
++ Sonnet
+M
+☐
+UW4.2
+Cash-flow summary on the case from the database
+Sonnet
+M
+☐
+UW5.1
+Employment details on the case
+Haiku
+S
+☐
+UW6.1
+Server scoring (Edge Function or Lambda with ONNX runtime)
+Sonnet
+L
+☐
+UW6.2
+Case uses server score; browser scoring removed; model file out of
+public/
+Sonnet
+M
+☐
+UW7.1
+Model record (owner, approval, synthetic-data note); version stored with score
+Sonnet
+M
+☐
+UW8.1
+Raise a deviation on a rule from the case; manager approves; logged
+Sonnet
+M
+☐
+UW9.1
+Case queue from database, with assignment and limits
+Haiku
+M
+☐
+UW10
+Switches on, remove client scoring and mocks, deploy
+You
++ Haiku
+S
+Module 5 — Sanction (weeks 19–20)
+✓
+ID
+Task
+Who
+Size
+☐
+SN1.1
+KFS layout and APR calculation (formula checked against the RBI KFS annex)
+Sonnet
+M
+☐
+SN1.2
+KFS PDF from the case
+Sonnet
+M
+☐
+SN2.1
+Letters read company details from settings
+Haiku
+S
+☐
+SN3.1
+Decline letter with approved reason wording (Hermes H9)
+Sonnet
+M
+☐
+SN4.1
+Email on status change (mock sender)
+Sonnet
+M
+☐
+SN5.1
+Application status page from the database
+Haiku
+S
+☐
+SN6
+Switch on, deploy
+You
+S
+Module 6 — Compliance (week 21)
+✓
+ID
+Task
+Who
+Size
+☐
+CO1.1
+Audit trail screen from the database, with filters
+Sonnet
+M
+☐
+CO2.1
+Audit records cannot be edited or deleted
+Sonnet
+S
+☐
+CO3.1
+PII reveal needs a reason; reveal button on the case
+Haiku
+S
+☐
+CO4.1
+Case shows policy and model version used
+Haiku
+S
+☐
+CO5
+Switch on, deploy
+You
+S
+Roof (weeks 22–24)
+✓
+ID
+Task
+Who
+Size
+☐
+R1.1
+Admin console shell and section navigation
+Sonnet
+M
+☐
+R1.2
+Field component: current / proposed / go-live / status, with Hermes H1 tooltips
+Sonnet
+M
+☐
+R1.3
+Each module's settings placed in the console
+Sonnet
+L
+☐
+R2.1
+Feature switch screen
+Sonnet
+S
+☐
+R3.1
+Separate customer app from staff/admin console
+Sonnet
+L
+☐
+R4.1
+Security review of the whole build; fix list
+Opus
+L
+☐
+R4.2
+Fix what the review finds
+Sonnet
+L
+☐
+R5.1
+Demo script across the six modules (Hermes H12) and run it
+You
++ Sonnet
+M
+☐
+R5.2
+Final deploy; update review report and portfolio notes
+You
++ Haiku
+M
+Weeks 25–26 — Buffer
+Usage-limit pauses, rework, anything a module check sent back.
+Totals
+Stage
+Tasks
+Your time (approx.)
+Ground
+12
+18 h
+Foundation
+28
+60 h
+Admin
+12
+30 h
+Credit control
+17
+40 h
+KYC
+14
+34 h
+Underwriting
+14
+40 h
+Sanction
+7
+15 h
+Compliance
+5
+7 h
+Roof
+9
+39 h
+Total
+118
+about 283 h
+Counted as S = 1 h, M = 3 h, L = 6.5 h. At 12 hours a week that is about 24 weeks of work, which uses the 24 working weeks with the 2-week buffer still spare. Foundation (weeks 2–5) is the heaviest stretch at about 15 hours a week; the open-source engine added tasks there, and the SAM CLI install moved in from Underwriting.
+13-Task-Plan.md
+Module plan
+proposed, replaces the three-phase plan of 17 Sep 2026 (overnight)
+Created: 17 Sep 2026
+Related:
+Impact Analysis
+·
+Future Proofing Decision Pack
+·
+Admin Parameter Register
+·
+Admin Console and IAM Policy
+The step-by-step version of this plan, with 114 ticked-off tasks, is
+Build Backlog
+.
+The rule
+The platform is built as business modules — Admin, KYC, Credit control, Underwriting, Sanction, Compliance. Each module gets only what it needs to be used for real work on sandbox data. The rest of that module is written down and parked. One module is finished, tested and deployed before the next starts. Existing code is kept; only duplicated or broken pieces are replaced.
+Certifications, real vendor contracts and commercial features are parked for the end.
+Build order
+flowchart LR
+G[Week 1&lt;br/&gt;Ground] --&gt; F[Weeks 2-5&lt;br/&gt;Foundation]
+F --&gt; M1[Weeks 6-7&lt;br/&gt;Admin]
+M1 --&gt; M2[Weeks 8-10&lt;br/&gt;Credit control]
+M2 --&gt; M3[Weeks 11-13&lt;br/&gt;KYC]
+M3 --&gt; M4[Weeks 14-18&lt;br/&gt;Underwriting]
+M4 --&gt; M5[Weeks 19-20&lt;br/&gt;Sanction]
+M5 --&gt; M6[Week 21&lt;br/&gt;Compliance]
+M6 --&gt; R[Weeks 22-24&lt;br/&gt;Roof]
+R --&gt; B[Weeks 25-26&lt;br/&gt;Buffer]
+Why this order: Admin comes first because every other module needs roles and permissions. Credit control comes before Underwriting because the officer's decision must run on governed, versioned rules from day one.
+Who does the work
+Tag
+Use for
+You
+Decisions, approvals, migrations, console steps, testing each module
+Opus
+Security and correctness-critical design
+Sonnet
+Most build work
+Haiku
+Small edits and cleanup
+Hermes
+Drafts from a source document; Claude checks before use
+About 12–15 hours a week from you. Claude writes the code.
+Week 1 — Ground
+ID
+Task
+Who
+G1
+Seven decisions: FOIR base, LTV base, demo backdoor, backend shape, rules engine, tenancy, hosting
+You
+G2
+Check the
+verify
+values that the essential modules use
+Sonnet
+(web)
+G3
+Read and run migrations 011–014
+You
+Weeks 2–5 — Foundation
+Shared by every module. Mostly reuse.
+ID
+Task
+Who
+Reuses
+FD0
+On/off switch per module, so each new piece can sit next to the old one until it is ready
+Sonnet
+—
+FD1
+Tables for dated, approved values and change requests;
+tenant_id
+added now for later
+Opus
+policy_rules
+,
+rate_grid
+FD2
+Server-side permission check in every database function
+Opus
+fn_customer_pii
+pattern
+FD3
+Apply row-level security, re-test demo mode
+Sonnet
++ You
+009_rls_policies.sql
+FD4
+One decision engine on the server; browser copy deleted; parity test on the 40 scenarios
+Opus
+fn_run_policy_engine
+,
+scripts/test-cases
+FD5
+Prices read from the database;
+engine.ts
+pricing removed
+Sonnet
+rate_grid
+, migration 011
+FD6
+Unused parser files deleted
+Haiku
+—
+FD7
+Test gate on every merge
+Sonnet
+existing tests
+Module 1 — Admin (weeks 6–7)
+Used by:
+system admin.
+Usable when:
+an admin can create a user, give them a role and limits, and have a second person approve it.
+Essential now
+ID
+Task
+Who
+Reuses
+AD1
+Role and permission tables; six roles including Policy Manager and Credit Head
+Sonnet
+FD2
+AD2
+User screen: create, edit, suspend, assign role, branch, sanction limit
+Sonnet
+users.tsx
+(mock today)
+AD3
+Role screen: build custom roles from the permission list; blocked conflicting pairs
+Sonnet
+access-control policy
+AD4
+Second approval on any role or permission change
+Sonnet
+FD1
+AD5
+Organisation settings: company name, CIN, employee email domains
+Haiku
+hardcoded values
+AD6
+Access-control tests
+Sonnet
+Hermes H5
+Parked
+Item
+When
+MFA on privileged roles
+Before real customers
+Quarterly access review, dormant-account disable
+Before real customers
+Break-glass access
+Improvement
+Single sign-on for lender staff
+Before selling
+Per-lender setup and branding
+Before selling
+Module 2 — Credit control (weeks 8–10)
+Used by:
+Policy Manager, Credit Head.
+Usable when:
+a Policy Manager can propose a rule or price change, see its impact, and a Credit Head can approve and schedule it; every decision records which version applied.
+Essential now
+ID
+Task
+Who
+Reuses
+CC1
+Propose → approve (approver ≠ author) → schedule
+Sonnet
+FD1
+CC2
+Policy rules and rate grid screens: read-only plus "propose change"; direct switch removed
+Haiku
+existing screens
+CC3
+Impact check against recent applications
+Sonnet
+run-test-cases.ts
+CC4
+Approval inbox with before/after view and history
+Sonnet
+—
+CC5
+Policy version recorded on every decision; old ones marked "2026.08 (assumed)"
+Sonnet
+credit_decisions
+CC6
+Fix the three contradictions: FOIR base, LTV base, tenure precedence
+Sonnet
+G1
+CC7
+Sanction and daily case limits enforced
+Sonnet
+users
+columns
+CC8
+Deviation rules: who can approve which rule; non-deviable list
+Sonnet
+Credit policy
+CC9
+Charges set up: processing fee, bounce, penal, foreclosure
+Sonnet
+register section I
+Parked
+Item
+When
+Emergency tightening path
+Before real customers
+Automatic approval with kill switch and sampling
+Improvement
+Champion / challenger policy testing
+Improvement
+Subvention and OEM scheme pricing
+Improvement
+Module 3 — KYC (weeks 11–13)
+Used by:
+customer, KYC officer, admin.
+Usable when:
+a customer can give consent and complete KYC through a switched-on method (mock provider), and gets a risk rating.
+Essential now
+ID
+Task
+Who
+Reuses
+KY1
+KYC module with provider adapters and mock providers
+Opus
+design · Sonnet build
+—
+KY2
+Activation tab: each method with status, provider, limits, fallback
+Sonnet
+admin policy
+KY3
+Consent step in the apply flow
+Sonnet
+/apply
+KY4
+Method choice, mock mobile OTP, mock Aadhaar OTP, mock V-CIP, PAN check
+Sonnet
+pan-validator.ts
+KY5
+Customer risk rating (low / medium / high), never shown to the customer
+Sonnet
+KYC policy, Hermes H7
+KY6
+Masking rules: Aadhaar last four only, PAN masked on screen
+Haiku
+migration 012
+Parked
+Item
+When
+Real Aadhaar e-KYC, V-CIP, PAN and DigiLocker providers
+Before real customers
+CKYCR search, download, upload
+Before real customers
+Sanctions and PEP screening on real lists
+Before real customers
+Re-KYC scheduler and reminders
+Before real customers
+Live photo capture
+Before real customers
+Aadhaar face authentication
+Improvement
+Module 4 — Underwriting (weeks 14–18)
+Used by:
+credit officer, manager.
+Usable when:
+a case shows documents, bureau, bank data, the rules result and the model score, and the officer can decide or raise a deviation.
+Essential now
+ID
+Task
+Who
+Reuses
+UW1
+Deploy the six document Lambdas
+Sonnet
++ You (SAM)
+aws/
+UW2
+Low-confidence fields sent to the officer to confirm
+Sonnet
+document_extractions.confidence
+UW3
+Bureau report on the case
+Sonnet
+ccr-parser
+, bureau migration
+UW4
+Bank data through a mock Account Aggregator
+Sonnet
+bank migration
+UW5
+Employment details on the case
+Haiku
+migration 014
+UW6
+Model scoring on the server; model file taken out of the public folder
+Sonnet
+ONNX model
+UW7
+Model record with owner, approval, synthetic-data note; version stored with each score
+Sonnet
+onnx-inference.ts
+UW8
+Deviation raised against a specific rule, approved by manager or above
+Sonnet
+override_logs
+, CC8
+UW9
+Case queue reads real cases and limits
+Haiku
+/applications
+Parked
+Item
+When
+Real bureau and AA providers
+Before real customers
+Document tamper detection
+Before real customers
+Vahan check for existing hypothecation
+Before real customers
+Model drift monitoring
+Improvement (needs repayment data)
+AI-drafted credit memo
+Improvement
+Fraud-ring and dealer analytics
+Improvement
+Module 5 — Sanction (weeks 19–20)
+Used by:
+credit officer, customer.
+Usable when:
+an approved case produces a Key Fact Statement and sanction letter, a declined case produces a decline letter, and the customer is told.
+Essential now
+ID
+Task
+Who
+Reuses
+SN1
+Key Fact Statement with APR and all charges
+Sonnet
+letters, CC9
+SN2
+Sanction and approval letters read company details from settings
+Haiku
+existing letters, AD5
+SN3
+Decline letter with approved reason wording
+Sonnet
+reason_codes
+, Hermes H9
+SN4
+Email on status change
+Sonnet
+—
+SN5
+Application status page reads real status
+Haiku
+/application-status
+Parked
+Item
+When
+Letters in Hindi and Tamil
+Before real customers
+Cooling-off handling
+Before real customers
+e-sign, e-stamp, NACH mandate
+Before real customers
+SMS and WhatsApp
+Improvement
+Disbursal, loan servicing, collections
+Separate modules, later
+Module 6 — Compliance (week 21)
+Used by:
+compliance officer.
+Usable when:
+they can see who did what, which policy version decided each case, and every PII reveal with its reason.
+Essential now
+ID
+Task
+Who
+Reuses
+CO1
+Audit trail screen with filters
+Sonnet
+audit_events
+,
+/audit-log
+CO2
+Audit records made append-only
+Sonnet
+—
+CO3
+PII reveal log, reason made mandatory
+Haiku
+fn_customer_pii
+CO4
+Case view showing policy and model version used
+Haiku
+CC5, UW7
+Parked
+Item
+When
+Grievance module with SLA clock
+Before real customers
+Retention schedule, legal hold, purge job
+Before real customers
+CTR / STR reporting
+Before real customers
+Data principal request handling (DPDP)
+Before real customers
+Regulatory returns, bureau reporting
+Improvement
+Regulatory watch with AI
+Improvement
+Weeks 22–24 — Roof
+ID
+Task
+Who
+R1
+Admin console joining every module's settings; each field shows current / proposed / go-live / status
+Sonnet
+(uses Hermes H1, H6)
+R2
+Feature switches per module
+Sonnet
+R3
+Split into customer app and staff/admin console
+Sonnet
+R4
+Security review of the whole build
+Opus
+R5
+Deploy and end-to-end demo across all six modules
+Sonnet
++ You
+Weeks 25–26 — Buffer
+For usage-limit pauses and rework.
+Parked for the end — whole platform
+Item
+Security test by an approved auditor (VAPT)
+ISO 27001 and SOC 2
+Encryption key moved to a managed key store
+Full multi-lender setup, usage billing, lender sandbox, API docs
+Uptime and disaster recovery targets and test
+Move everything onto AWS Mumbai
+Dealer portal
+Loan servicing, collections, co-lending modules
+Hermes work
+Done overnight: H1 tooltips, H2 glossary (corrected), H3 policy change procedure, H5 access tests, H6 admin console stories, H7 KYC procedure, H8 four short policies. Review notes in
+REVIEW NOTES
+.
+Next, timed to the module that needs them:
+ID
+Draft
+For
+H9
+Decline and status message wording
+SN3, SN4
+H10
+KFS field list with plain-language explanations
+SN1
+H11
+Mock provider responses for KYC and AA (M3)
+KY1, UW4
+H12
+Demo script across the six modules
+R5
+12-Future-Proofing-Decision-Pack.md
+Decisions for you
+for Sameer to decide — nothing chosen yet
+Created: 17 Sep 2026
+Related:
+Platform Architecture
+·
+Impact Analysis
+·
+Task Plan
+Seven decisions. Each has options, a recommendation and the trade-off. Tool names come from general knowledge as of this writing; check current licensing and pricing before committing.
+Decision 1 — backend shape
+Option
+What it is
+For
+Against
+A. Stay on Supabase
+Postgres + Edge Functions + the existing Lambdas
+Cheapest, fastest, already running
+Complex rules and workflows get awkward in SQL and edge functions; harder to present to a bank
+B. Modular monolith
+One backend service with clear internal modules (decisioning, config, KYC hub, LOS), on Postgres, plus a small model-serving component
+One thing to deploy and test; modules can be split out later without a rewrite
+Needs a proper backend codebase and hosting
+C. Microservices
+Separate services, event bus, workflow engine
+Scales to many lenders and teams
+Three to five times the effort; operational load a small team cannot carry
+Recommendation: B
+, keeping Supabase Postgres and Auth underneath for now. It gives the server-side decision engine a proper home without committing to infrastructure you do not need yet.
+Updated 17 Sep 2026 for the 26-week essentials build: A first.
+The server engine already exists as a database function, so staying on Supabase is faster. Each module keeps its own folder and table prefix, so moving to B later is a lift, not a rewrite. See
+Build Backlog
+.
+Decision 2 — rules engine
+Option
+For
+Against
+Own decision tables in Postgres
+Full control, fits the versioning design, no new dependency
+Building an editor and evaluator yourself
+Open-source decision engine (e.g. GoRules Zen, json-rules-engine)
+Ready evaluator; some come with a business-user editor
+Another dependency; must fit effective dating and maker-checker
+DMN / Drools
+Industry standard notation
+Java-heavy, steep
+Commercial (FICO Blaze, Experian PowerCurve)
+What large banks already use
+Expensive; competing with them is the point
+Recommendation:
+own decision tables now, shaped close to DMN decision tables so moving to a standard engine later is a translation, not a redesign. Spend two days trying an open-source engine before building the editor.
+Decision 3 — tenancy
+Option
+For
+Against
+Shared database,
+tenant_id
++ RLS
+Cheapest; Supabase is built for it
+One bad policy leaks across lenders; some banks will refuse it
+Schema per tenant
+Stronger isolation
+Migrations multiply
+Dedicated deployment per lender
+What banks usually ask for
+Highest running cost
+Recommendation:
+put
+tenant_id
+in the data model from P1 — cheap now, expensive later — and offer dedicated deployment as a premium tier.
+Decision 4 — where it runs
+Option
+For
+Against
+Supabase (Mumbai region) + AWS Lambdas (ap-south-1)
+What exists
+Two providers, two sets of controls to evidence
+Consolidate on AWS Mumbai
+One provider for audit, KMS, Secrets Manager, Lambdas already there
+Migration effort off Supabase later
+Indian cloud / on-premise for bank clients
+Some banks require it
+Only when a client demands it
+Recommendation:
+keep both for now, pin both to India, and plan to consolidate on AWS once the backend service exists.
+Decision 5 — feature flags, identity, workflow
+Need
+Now
+Later
+Feature flags
+Own table — few flags, tied to the approval trail
+Self-hosted Unleash / Flagsmith / GrowthBook if flags multiply
+Identity
+Supabase Auth + MFA
+Keycloak or a managed IdP for lender SSO (SAML/OIDC)
+Long-running workflows (disbursal, re-KYC, grievance clocks)
+Scheduled jobs
+Temporal or Camunda
+Model registry
+A table plus model cards
+MLflow, or SageMaker registry if on AWS
+Secrets and keys
+Move from
+app_secrets
+to AWS Secrets Manager + KMS
+HSM if Aadhaar vault is ever needed
+Decision 6 — build, buy, partner
+Capability
+Recommendation
+Decisioning, config/policy service, CAM
+Build — this is what you sell
+KYC providers (Aadhaar KUA, V-CIP, CKYCR, PAN)
+Buy through licensed vendors; build the hub
+Bureau, AA, bank statement analysis
+Buy data; build adapters
+LMS and collections
+Partner or buy first; build only if cercit becomes a full-stack lender
+e-sign, e-stamp, NACH
+Buy
+Sanctions and PEP lists
+Buy
+Decision 7 — product positioning
+Who you would be competing with, broadly: large LOS/LMS suites (Nucleus FinnOne, Pennant, Newgen), decisioning platforms (FICO, Experian, CRIF), and Indian verification and data infrastructure (Perfios, Signzy, IDfy, HyperVerge and others). Verify each before using in a pitch.
+The gap cercit can own:
+policy governance as a product
+— a lender changes its credit policy with maker-checker, simulation and full reconstructibility, sitting on an explainable model with car-loan domain depth. Suites treat configuration as an implementation project done by the vendor. Making it a self-serve, audited feature is the differentiator.
+Where AI and ML belong — and where they do not
+Use
+Type
+Why
+Guardrail
+Document extraction and classification
+ML (OCR, vision)
+Volume; officers should not retype payslips
+Confidence threshold, critical fields human-checked
+Document tamper and forgery signals
+ML
+Edited PDFs are the common fraud
+Flags only, never an auto-decline
+Face match and liveness in V-CIP
+ML (vendor)
+Regulatory spoof-detection requirement
+Vendor certification; officer makes the call
+Default risk (PD)
+ML — gradient boosting, with a scorecard as challenger
+Ranks risk better than rules alone
+Advisory; policy decides; independent validation before any auto-decision
+Income estimation and transaction categorisation
+ML / NLP
+Bank statements are messy
+Show the categorised transactions, not just a number
+Application fraud and synthetic identity
+ML, graph links (shared mobile, device, account)
+Rings are invisible one file at a time
+Referral to a person
+Dealer collusion
+Anomaly detection
+Early-default clusters by dealer
+Review, not automatic delisting
+AML transaction monitoring
+Rules + ML to reduce false alerts
+Rules alone flood compliance
+STR filing stays human
+Early warning in servicing
+ML behavioural score
+Catch stress before the first bounce
+P3, needs LMS data
+Collections prioritisation
+ML propensity
+Where to spend calls
+Conduct rules unchanged
+CAM narrative drafting
+GenAI (LLM)
+Saves the officer the write-up
+Officer edits and signs; no PII to external models
+Officer copilot (exists:
+copilot-review.tsx
+)
+GenAI
+Answers "why was this flagged"
+Labelled advisory; cites the rule
+Policy Q&amp;A over the policy library
+GenAI with retrieval
+Staff ask the policy instead of the Policy Manager
+Answers cite the document version
+Regulatory watch
+GenAI summarisation
+New circular → change request for the Policy Manager
+A person decides whether it applies
+Grievance triage and reply drafting
+GenAI
+30-day clock
+Human sends
+Where AI must not be used:
+the eligibility decision itself, KYC pass/fail, sanctions match disposition, AML reporting, the wording of a decline reason (use approved templates), and anything that changes a policy parameter. These need to be deterministic, explainable to a regulator and owned by a named person.
+Why this split survives regulation changes:
+if the model is always advisory and the policy is always data, a new rule on AI in lending changes how you validate and disclose the model — it does not force a rebuild of the decision path.
+Additional policies still needed
+The answer to your earlier question. These are beyond the eight documents already written and beyond the standard NBFC list in your research, and each is tied to something in cercit.
+Policy
+Why cercit specifically needs it
+When
+Data quality and extraction confidence
+document_extractions.confidence
+is stored and nothing uses it — a low-confidence salary figure flows straight into FOIR
+P2
+Straight-through processing
+Auto-approval is the Phase 2 goal and "no-deviation segment" is still undefined
+Before P3
+Adverse action and reason communication
+reason_codes
+already splits customer and internal wording; nothing governs which is sent, or how specific to be without teaching people to game the rules
+P2
+Algorithmic accountability and explainability
+The model shows counterfactual contributions, not SHAP — what cercit claims about "why" must be accurate
+P1
+Generative AI usage
+Staff will paste case data into AI tools; your own rule that confidential data never reaches cloud models needs to be a company rule
+P1
+Dealer and channel conflict of interest
+dealers.risk_tier
+exists; dealers want approvals to sell cars
+P3
+Third-party dependency and degraded mode
+Bureau down — decline, queue or proceed? That is a credit decision
+P2
+Penal charges, APR and foreclosure disclosure
+RBI changed penal charge rules; KFS must show all-in cost
+P2
+Data principal rights operations
+DPDP access, correction and erasure requests need an owner and a clock
+P2
+Release control for decision code
+Different from parameter changes — a code change to the engine needs the regression suite and sign-off
+P1
+Portfolio monitoring and early warning
+The dashboard's FPD figure is hardcoded at 1.8%
+P2
+Regulatory change management
+Who reads RBI circulars and how they become parameter changes
+P1
+Expected credit loss (Ind AS 109)
+From your research — applies once loans are actually on book
+P3 / licensed
+Complaint root-cause feedback
+Repeated complaints about one rule should reach the Policy Manager
+P2
+Insurance and cross-sell conduct
+Car loans often bundle insurance; mis-selling is a known issue
+P3
+10-Platform-Architecture.md
+Platform architecture
+draft for decision
+Created: 17 Sep 2026
+Related:
+Admin Console and IAM Policy
+·
+Impact Analysis
+·
+Future Proofing Decision Pack
+Your question: is the webpage just the front end?
+Your mental model is the right target. It is not how cercit works today.
+A webpage should be a window: it shows data and sends the user's actions somewhere else. Decisions, data and models should live behind it, where the user cannot see or change them. In cercit right now, three pieces of real business logic run inside the browser:
+Logic
+File
+Why it matters
+The 18 credit rules
+src/lib/policy-rule-engine.ts
+Anyone can open the browser's developer tools and read or alter them before a result is shown
+Pricing
+src/lib/engine.ts
+Uses a 5-band mock matrix that disagrees with the database
+The ML risk model
+src/lib/risk-score-model.ts
++
+public/models/cercit-risk-v1.onnx
+The trained model is downloadable, and the score is computed on the user's machine
+And there is a second copy of the policy engine on the server —
+fn_run_policy_engine
+in
+sql/004_functions.sql
+. Two engines for one policy means they will drift apart, and nobody will know which one decided a given loan.
+The backend pieces that do sit where they should: Supabase Postgres (tables, decision and assessment functions, RLS policies not yet applied) and six AWS Lambda document extractors (built, not deployed).
+One more finding:
+bank-statement-parser
+,
+cashflow-analyzer
+,
+salary-slip-parser
+,
+document-classifier
+,
+cam-data-assembler
+,
+scheme-eligibility
+,
+employer-verifier
+and
+ccr-parser
+sit in
+src/lib
+with nothing importing them. They duplicate what the Lambdas do. Dead code that looks like a feature is a problem during due diligence — a buyer will ask what it does.
+So, corrected:
+in the target design, the webpage has no business logic. In cercit today, it has the most important business logic.
+Moving it out is the first architecture job.
+The lending lifecycle a commercial platform has to cover
+cercit today covers roughly steps 3 to 8, and only for the officer's view.
+flowchart LR
+L[1 Lead] --&gt; K[2 Onboarding &amp; KYC]
+K --&gt; A[3 Application]
+A --&gt; D[4 Documents]
+D --&gt; G[5 Data gathering&lt;br/&gt;bureau, AA, employer, Vahan]
+G --&gt; S[6 Assessment&lt;br/&gt;rules, model, pricing]
+S --&gt; X[7 Decision&lt;br/&gt;officer or STP]
+X --&gt; KF[8 Sanction &amp; KFS]
+KF --&gt; E[9 Agreement&lt;br/&gt;e-sign, e-stamp]
+E --&gt; P[10 Pre-disbursal checks&lt;br/&gt;insurance, NACH, RC]
+P --&gt; DB[11 Disbursal to dealer]
+DB --&gt; SV[12 Servicing&lt;br/&gt;EMI, charges, prepayment]
+SV --&gt; C[13 Collections]
+SV --&gt; CL[14 Closure&lt;br/&gt;NOC, hypothecation removal]
+CL --&gt; R[15 Retention &amp; purge]
+Running across all fifteen: identity and access, configuration and policy, audit, consent, notifications, fraud and AML monitoring, grievance, regulatory reporting (CIC, FIU-IND, RBI returns), and a data platform.
+Should these be built separately? Yes.
+cercit is currently one React app doing five jobs: public website, customer application, officer console, admin screens, and decision engine. That is fine for a prototype and wrong for a product. Recommended split:</p>
+<h2></h2>
+<p>Module
+Build or buy
+Why separate
+1
+Decisioning engine
+— rules, model scoring, pricing, CAM
+Build. This is the IP
+Different change cadence, heavy audit, must be server-side
+2
+Configuration &amp; policy service
+— parameter register, versions, maker-checker, flags
+Build
+Every other module reads from it; "change as a feature" lives here
+3
+Identity &amp; access
+Buy/adopt (Supabase Auth now; Keycloak or a managed IdP later)
+Security-critical; lenders will demand SSO
+4
+Origination workflow (LOS)
+— application, case queue, tasks
+Build, thin
+The glue between customer and decision
+5
+KYC &amp; onboarding hub
+Build the hub, buy the providers
+Providers change; the hub's interface should not
+6
+Document AI
+Build (Lambdas exist)
+Scales separately, GPU/OCR costs
+7
+Data connectors
+— bureau, AA, Vahan, PAN
+Build adapters, buy data
+Each provider fails differently
+8
+Documentation
+— KFS, sanction, agreement, e-sign, e-stamp
+Build templates, buy e-sign/e-stamp
+Legal templates versioned like policy
+9
+Loan management (LMS)
+— schedules, EMI, charges, prepayment, closure
+Buy or partner first
+Large, accounting-heavy, well served by existing Indian vendors
+10
+Collections
+Later; buy or partner
+Out of Phase 1
+11
+Fraud &amp; AML monitoring
+Build rules, buy screening lists
+Different users (compliance), different data
+12
+Grievance &amp; customer service
+Build thin or use a CRM
+Regulatory SLAs
+13
+Co-lending &amp; partnerships
+Later
+Only if a bank partner is signed
+14
+Data &amp; reporting platform
+Build
+MIS, model monitoring, regulator returns
+15
+Front ends
+— customer app, staff console, admin console, dealer portal
+Build, shared design system
+Different users, different security
+Modules 1, 2, 3 and 15 are the minimum split to do next. The rest can stay as folders inside one backend (a "modular monolith") until volume justifies breaking them out — see
+Future Proofing Decision Pack
+.
+How "change as a feature" actually works
+Five mechanisms. Together they mean a regulation change or a new provider is a configuration change with an approval, not a software release.
+1. Parameters are data with a schema.
+Every row in
+Admin Parameter Register
+becomes a record that knows its type, unit, allowed range, owner role, approver role, whether it is locked, and which regulation it traces to. The admin screen is generated from that schema, so adding a parameter does not need a new screen.
+2. Everything is effective-dated.
+A value has a from-date and a to-date. Changes are scheduled, not applied on click. Every decision records which version it used.
+3. Rules are decision tables, not code.
+The 18 rules become rows: parameter, operator, threshold, severity, reason code, version. A server-side engine evaluates them. Thresholds never appear in source code.
+4. Providers sit behind adapters.
+A KYC provider, bureau or AA connector implements one interface. Switching vendor is a dropdown on the activation tab.
+5. Features ship dark.
+New capability is released switched off and turned on per tenant, product, branch or percentage, through Off → Sandbox → Pilot → Live.
+A sixth, worth building later: a regulatory watch. New RBI and UIDAI circulars are pulled and summarised, and each one that touches a parameter opens a change request for the Policy Manager. That is a good use of AI — see
+Future Proofing Decision Pack
+.
+What selling this requires
+A company buying cercit will check these before it looks at the features.
+Area
+Requirement
+cercit today
+Tenancy
+Each lender's data and policy isolated —
+tenant_id
+everywhere plus RLS, or a dedicated deployment
+Single tenant
+Data residency
+All data in India
+Not pinned
+SSO
+Lender staff log in with their own identity provider (SAML/OIDC)
+Email + password
+Security assurance
+ISO 27001, SOC 2 Type II, annual VAPT by a CERT-In empanelled auditor
+None
+RBI outsourcing fit
+Right to audit, business continuity, exit plan, data handback on termination
+None
+DPDP
+Data processing agreement; the lender is the fiduciary, you are the processor
+None
+Availability
+Stated uptime, RTO and RPO, tested DR
+Not defined
+Integration
+Documented APIs, webhooks, sandbox environment
+Internal only
+Configurability
+Lender sets its own policy, pricing, roles, workflow, branding
+Hardcoded
+Audit
+Immutable trail, exportable for the lender's auditors
+Table exists, writable
+Commercials
+Usage metering (per application / per decision), billing
+None
+Support
+Release notes, change notice to lenders, support SLAs
+None
+One regulatory point to settle with a lawyer: if cercit ever talks to borrowers on a lender's behalf, it may be a Lending Service Provider under the digital lending directions, which brings its own obligations. Sold purely as software run by the lender's staff, it is a technology vendor under outsourcing rules instead. The product boundary decides which.
+Target shape
+flowchart TB
+subgraph Front[Front ends — no business logic]
+CW[Customer web/app]
+SC[Staff console]
+AC[Admin console]
+DP[Dealer portal]
+end
+GW[API gateway&lt;br/&gt;auth, rate limits, tenant]
+Front --&gt; GW
+subgraph Core[Core services]
+IAM[Identity &amp; access]
+CFG[Config &amp; policy service]
+LOS[Origination workflow]
+DEC[Decisioning&lt;br/&gt;rules + model + pricing]
+KYC[KYC hub]
+DOC[Document AI]
+CON[Data connectors]
+DOCS[Documentation &amp; e-sign]
+end
+GW --&gt; Core
+DEC --&gt; CFG
+LOS --&gt; DEC
+LOS --&gt; KYC
+LOS --&gt; DOC
+LOS --&gt; CON
+subgraph Later[Later / partner]
+LMS[LMS]
+COL[Collections]
+AML[Fraud &amp; AML]
+CLA[Co-lending]
+end
+Core --&gt; EV[(Event log &amp; audit)]
+EV --&gt; DATA[Data platform&lt;br/&gt;MIS, monitoring, returns]
+KYC -.adapters.-&gt; EXT[UIDAI KUA, CKYCR, V-CIP,&lt;br/&gt;DigiLocker, NSDL]
+CON -.adapters.-&gt; EXT2[CIBIL, Experian, CRIF,&lt;br/&gt;AA, Vahan]
+08-Admin-Parameter-Register.md
+Admin parameter register
+Admin parameter register
+draft for review, nothing implemented
+Created: 17 Sep 2026
+Related:
+Policy Change Management
+·
+Admin Console and IAM Policy
+·
+Impact Analysis
+Sources:
+Policies Research Source
+·
+KYC Research Source
+· India KYC Policy Research (Sep 2026) · Lending Organization Policy Framework (Sep 2026) · cercit code as of commit
+249a078
+How to read this
+Every row is one value an admin will one day see as an editable field. Each change to a row goes through
+Policy Change Management
+: someone proposes a new value with a date, someone else approves, and the old value is kept.
+Column
+Meaning
+Parameter
+The field label in the admin console
+Field
+What kind of input it is: number, %, ₹, days, toggle, dropdown, list, date
+Current
+What cercit does today. "Not built" means there is no such control yet
+Proposed
+The recommended value
+Go-live
+Proposed implementation date (see phases below)
+Basis
+Why — a regulation, the research, or a product choice
+Proposed go-live phases.
+These are suggestions to argue with, not commitments.
+Phase
+Date
+What lands
+P1
+01 Nov 2026
+Governance foundation: roles, maker-checker, versioning, credit and pricing parameters
+P2
+01 Jan 2027
+Compliance modules: KYC, AML screening, KFS, grievance, consent, retention
+P3
+01 Apr 2027
+Commercial readiness: tenancy, integrations marketplace, model governance tooling
+Values marked
+verify
+.
+Your two research files disagree in places — record retention is 5 years in one and 7 in the other; V-CIP audit retention of 8 years comes from a vendor blog, not an RBI text. Anything marked
+verify
+must be checked against the primary RBI/UIDAI source before it is set live. The PMLA minimum I can stand behind is 5 years after the relationship ends.
+Week 1 decisions (17 Sep 2026).</p>
+<h2></h2>
+<p>Decision
+Answer
+0.1
+FOIR base
+Keep existing — net salary + other income, as the database engine does
+0.2
+LTV base
+Keep existing — ex-showroom primary, on-road rule kept
+0.3
+Demo login
+Parked — all access during build, revisit later
+0.4
+Backend
+Stay on Supabase
+0.5
+Rules engine
+Open-source engine. Evaluation 0.5a: GoRules Zen (MIT) and json-rules-engine (ISC) both matched today's engine exactly;
+confirmed 17 Sep 2026: Zen on a Python 3.12 Lambda in ap-south-1
+(free: MIT licence, within Lambda's always-free allowance) because Zen does not load in Supabase's Deno runtime and it has a visual editor
+0.6
+Multi-lender
+tenant_id
+now, full isolation later
+0.7
+Hosting
+Supabase + AWS, India region
+Verified 17 Sep 2026 against RBI text or the RBI circular:
+prepayment charges, KFS validity and APR sheet, Aadhaar OTP loan cap and one-year limit, penal charges. Sources:
+RBI Pre-payment Charges Directions 2025
+,
+RBI KFS circular, 15 Apr 2024
+,
+RBI Penal Charges circular
+,
+RBI KYC Master Direction
+. The Aadhaar OTP details were read from secondary summaries of the Master Direction; check the paragraph when KY4.3 is built. Values still marked
+verify
+belong to parked items and are checked when those items are picked up.
+The admin console groups these into sections so no screen is cluttered. The section numbers below are the menu.
+A. Organisation and tenancy
+8 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Legal entity name
+text
+Hardcoded "cercit Vehicle Finance Ltd" in letters
+Editable per tenant
+P3
+Needed to sell to more than one lender
+CIN / RBI registration no.
+text
+Hardcoded in letter header
+Editable per tenant
+P3
+Printed on KFS and sanction letter
+NBFC layer (SBR)
+dropdown: Base / Middle / Upper
+Not built
+Set per tenant
+P3
+Drives which policies are mandatory
+Regulated entity type
+dropdown: NBFC / Bank / HFC / SFB
+Not built
+Set per tenant
+P3
+Aadhaar-OTP loan caps differ by entity type
+Employee email domains
+list
+cercit.in
+,
+cercit.com
+(code)
+Editable list
+P1
+Today changing this needs a deploy
+Default language(s) for customer documents
+multi-select
+English only
+English + Hindi + Tamil (initial)
+P2
+FPC: terms in a language the borrower understands
+Business hours / holiday calendar
+calendar
+Not built
+Editable
+P2
+Needed for SLA clocks and effective dating
+Data region
+dropdown
+AWS Lambdas:
+ap-south-1
+(Mumbai), confirmed in
+aws/samconfig.toml
+. Supabase: to confirm in dashboard
+India region only, locked
+P2
+Decision 0.7. Digital lending data must be stored in India
+B. Users, roles and access
+13 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Roles available
+list
+admin, credit_officer, reviewer, viewer
++ credit_manager, credit_head, policy_manager, compliance, kyc_officer, auditor
+P1
+Access Control and SoD
+Custom roles allowed
+toggle
+No
+Yes, built from the permission catalogue
+P1
+Each lender's org chart differs
+Role creation needs second approval
+toggle
+No
+Yes
+P1
+Stops an admin granting themselves rights
+Conflicting permission pairs
+list
+Not built
+Author+approve policy; decide+approve own override; manage users+any credit right
+P1
+SoD
+Session idle timeout
+minutes
+15 (warning at 13)
+15 officers, 10 admin and policy roles
+P1
+Tighter for privileged roles
+MFA required
+toggle per role
+No
+Mandatory for admin, credit_head, policy_manager, compliance
+P1
+RBI IT governance expectations
+Password minimum length
+number
+Supabase default
+12
+P1
+Internal standard
+Failed logins before lockout
+number
+Not built
+5
+P1
+Internal standard
+Access recertification cycle
+months
+Not built
+3
+P2
+Quarterly review
+Dormant account auto-disable
+days
+Not built
+45
+P2
+Leavers and long leave
+Officer max sanction amount
+₹ per user
+Column exists (demo 25,00,000), not enforced
+Enforced server-side, set per user
+P1
+Delegation of authority
+Officer daily case limit
+number per user
+Column exists (demo 40), not enforced
+Enforced, per user
+P1
+Workload and quality
+Demo login enabled
+toggle
+Always on (
+[email removed]
+), officer rights only
+Decided 17 Sep 2026: parked
+— stays on with all access during the build; revisit once the essential modules exist
+Later
+Decision 0.3. Live site holds synthetic data only
+C. Product and scheme
+7 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Products active
+multi-select
+New car only
+New car (on); used car, CV, 3W, two-wheeler (off, ready)
+P3
+Modular product catalogue
+Customer segments
+multi-select
+Salaried
+Salaried (on); SENP, govt employee flag (off)
+P2
+Scope control
+Applicant types
+multi-select
+Single
+Single (on); co-applicant, guarantor (off)
+P3
+Sourcing channels
+multi-select
+Direct
+Direct (on); dealer, DSA, digital partner (off)
+P3
+Each channel needs its own policy
+Minimum loan amount
+₹
+Not set
+1,00,000
+P1
+Product choice
+Maximum loan amount
+₹
+Not set
+50,00,000
+P1
+Product choice; above this goes to credit_head
+Policy version in force
+read-only
+2026.08
+(string on each rule)
+Governed version with effective dates
+P1
+Policy Change Management
+D. Credit policy — eligibility
+10 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Minimum age at application
+years
+21 (hard)
+21
+P1
+No change
+Maximum age at maturity
+years
+65 (soft)
+65 (soft); 60 for private sector salaried
+P1
+Retirement age
+Minimum net monthly income
+₹
+Not set
+25,000
+P1
+Product choice
+Minimum total work experience
+years
+Not set
+2
+P2
+Needs
+total_work_experience_years
+(migration 014)
+Minimum time in current job
+months
+Not set
+6
+P2
+Needs
+years_in_current_job
+Govt employee minimum permanent service
+years
+3 (hard)
+3
+P1
+No change
+Salary credit regularity
+months of last 6
+5 (soft)
+5
+P1
+No change
+Employer must be on verified master
+toggle
+Soft rule
+Soft; hard for Category C
+P2
+Category C carries the most risk
+Negative list / caution profiles
+list
+Not built
+Editable list
+P2
+Standard credit control
+Serviceable pin codes
+list
+Not built
+Editable list
+P2
+Geography limits
+E. Bureau
+13 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Bureaus enabled
+multi-select
+CIBIL (parsed from uploaded report)
+CIBIL primary; Experian, CRIF, Equifax as fallback
+P2
+Provider activation, section S
+Bureau score floor (hard)
+score
+650
+650
+P1
+Load-bearing on a known model weakness, see
+Model Risk Management
+Score for preferential terms
+score
+700 (soft)
+700
+P1
+Post Feb-2026 recalibration
+Approve band lower bound
+score
+750
+750
+P1
+No change
+Maybe band
+score range
+650–749
+650–749
+P1
+No change
+New-to-credit (no score) handling
+dropdown
+Not built
+Route to manual review
+P2
+Otherwise NTC files fail silently
+90+ DPD / write-off lookback
+months
+12 (hard)
+24
+P1
+12 months is lenient for a secured retail product
+30/60 DPD lookback
+months
+6 (soft)
+12
+P1
+Max unsecured enquiries
+count in 90 days
+Not built
+4
+P2
+Enquiry velocity
+Max active unsecured accounts
+count
+Reason code seeded, not enforced
+5
+P2
+Card serviced at minimum-due only
+toggle
+Soft flag
+Soft flag
+P1
+No change
+Bureau report validity
+days
+Not built
+30
+P1
+Stale report risk
+Consent captured before pull
+toggle
+Not built
+Mandatory
+P2
+CIC Act / DPDP
+F. Income and obligations
+10 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+FOIR base
+dropdown: gross / net
+Database engine: net salary + other income. Browser engine and
+foir-calculator.ts
+differ
+Decided 17 Sep 2026: keep existing
+— net salary + other income, as the database engine does
+P1
+Decision 0.1. Browser copies removed in FD4/FD5
+FOIR maximum (hard)
+%
+50 (Approve band), 45 (Maybe band) from rate grid
+No change
+P1
+Decision 0.1
+FOIR for best pricing
+%
+40
+40
+P1
+No change
+Free income floor
+% of net
+15 (hard)
+15
+P1
+No change
+Bank statement months required
+months
+Not set in config
+6
+P1
+Salary slips required
+count
+Not set
+3
+P1
+Cheque / ECS bounces allowed
+count in 6 months
+0 (soft)
+0 inward-return for insufficient funds
+P1
+Minimum average monthly balance
+₹
+Reason code
+AMB_LOW
+seeded
+5,000
+P2
+Unverified cash deposits
+% of credits
+Reason code seeded
+Flag above 20%
+P2
+AML and income quality
+Existing obligations source
+dropdown
+Declared
+Bureau, fall back to declared
+P2
+Declared EMIs are under-reported
+G. Collateral and LTV
+9 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+LTV denominator (primary)
+dropdown: ex-showroom / on-road
+Database engine: ex-showroom.
+LTV_100_SALARIED
+rule: on-road
+Decided 17 Sep 2026: keep existing
+— ex-showroom primary, on-road rule kept alongside
+P1
+Decision 0.2
+LTV cap — band
+% of ex-showroom
+120 (Approve), 100 (Maybe) from rate grid
+No change
+P1
+Decision 0.2
+LTV cap — Category A
+% of ex-showroom
+120
+No change
+P1
+Decision 0.2
+LTV cap — Category B
+% of ex-showroom
+110
+No change
+P1
+Decision 0.2
+LTV cap — Category C
+% of ex-showroom
+90
+No change
+P1
+Decision 0.2
+LTV above 90% needs verified income
+toggle
+Yes (hard)
+Yes
+P1
+No change
+Price source
+dropdown
+Declared by applicant
+OEM/dealer price list
+P2
+Inflated invoices are a known fraud
+Hypothecation mark in RC required before disbursal
+toggle
+Not built
+Yes
+P3
+Needs Vahan integration
+Insurance with lender as loss payee
+toggle
+Not built
+Mandatory
+P3
+H. Tenure
+7 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Tenure precedence rule
+dropdown
+Implicit, three sources
+Tightest of rule, band and category
+P1
+Contradiction
+Minimum tenure
+months
+Not set
+12
+P1
+Maximum tenure — standard
+months
+84 (rule), 96 (Approve band)
+84
+P1
+Align band to rule
+Maximum tenure — Maybe band
+months
+84
+60
+P1
+Higher risk, shorter exposure
+Maximum tenure — Category C
+months
+60
+60
+P1
+No change
+Extended tenure for govt employee
+months
+120 on car under ₹12L
+120
+P1
+No change
+Extended tenure price ceiling
+₹
+12,00,000
+12,00,000
+P1
+No change
+I. Pricing and charges
+14 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Benchmark type
+dropdown: fixed / floating (EBLR/MCLR)
+Fixed, implied
+Fixed for Phase 1
+P1
+Drives foreclosure rules
+Base rate — Approve band
+%
+8.99
+8.99
+P1
+No change
+Base rate — Maybe band
+%
+9.90
+9.90
+P1
+No change
+Loading — Category A / B / C
+%
+0.00 / 0.40 / 1.25
+No change
+P1
+Rate floor and ceiling
+%
+Not set
+8.50 / 18.00
+P1
+Guardrail against config mistakes
+Processing fee — Category A / B / C
+₹
+5,000 / 6,500 / 8,000
+No change, plus GST shown separately
+P1
+Processing fee cap
+% of loan
+Not set
+2
+P1
+Guardrail
+Penal charge for late EMI
+₹ or % of overdue
+Not built
+Flat charge, not added to interest, not compounded
+P2
+Verified: RBI "Penal Charges in Loan Accounts" (18 Aug 2023) — penal charges not penal interest, no capitalisation, reasonable, disclosed; new loans from 1 Apr 2024
+Foreclosure charge — fixed rate
+% of
+amount prepaid
+Not built
+4 within 12 months, 3 after
+P2
+Verified: RBI Pre-payment Charges Directions 2025 — lender's own policy for fixed-rate loans; on the amount prepaid; must be in sanction letter, agreement and KFS; nothing undisclosed; no charge if the lender triggers the prepayment
+Foreclosure charge — floating rate, individual
+%
+Not built
+Nil, no lock-in
+P2
+Verified: same Directions — no prepayment charge on floating-rate non-business loans to individuals sanctioned on or after 1 Jan 2026
+Part-prepayment allowed
+toggle
+Not built
+Yes, after 6 EMIs
+P2
+Cheque / NACH bounce charge
+₹
+Not built
+500
+P2
+Must appear in KFS
+Subvention supported
+toggle
+Not built
+Off; on when OEM schemes go live
+P3
+OEM MoU policy
+APR shown on offer and KFS
+toggle
+Not built
+Mandatory
+P2
+RBI KFS requirement
+J. Decisioning and straight-through processing
+13 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Decision engine location
+read-only
+Two engines: SQL
+fn_run_policy_engine
+and browser
+policy-rule-engine.ts
+Decided 17 Sep 2026:
+one open-source engine, server-side; rule versions and approvals stay in our tables. Confirmed: GoRules Zen on AWS Lambda (evaluation 0.5a)
+P1
+Decisions 0.4, 0.5
+Auto-approve enabled
+toggle
+Off (Phase 1: officer signs)
+Off
+P1
+Phase 2 decision
+Auto-approve maximum loan
+₹
+n/a
+10,00,000 when enabled
+P3
+Limits blast radius
+Auto-approve requires model grade
+dropdown
+n/a
+A or B
+P3
+Auto-decline on any hard rule
+toggle
+Yes
+Yes
+P1
+No change
+Random manual sampling of auto-decisions
+%
+n/a
+5
+P3
+Quality control on STP
+STP kill switch
+toggle
+Not built
+Available to credit_head
+P3
+Stop all auto-decisions in one action
+Deviation authority — soft rules
+role
+Not enforced
+credit_manager and above
+P1
+Deviation authority — hard rules
+role
+Not enforced
+credit_head, except non-deviable list
+P1
+Non-deviable rules
+list
+Not built
+Bureau floor, severe DPD, free income floor, KYC failure
+P1
+Maximum deviations per file
+number
+Not built
+2
+P1
+Reason communicated on decline
+toggle
+reason_codes.customer_message
+exists
+Mandatory, in writing
+P2
+FPC: main reasons for rejection must be conveyed
+Decline communication deadline
+days
+Not built
+7
+P2
+Internal SLA
+K. Model governance
+8 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Active model version
+dropdown
+cercit-risk-v1
+(constant in code)
+Registry entry with approver
+P1
+Model output used in decision
+dropdown: advisory / gating
+Advisory
+Advisory
+P1
+No change
+Grade A / B / C / D thresholds
+% P(30+DPD)
+1 / 2.5 / 6 / 15
+No change until real outcomes exist
+P1
+Synthetic training data
+Where scoring runs
+read-only
+Browser
+Server
+P2
+Model file is publicly downloadable today
+PSI alert threshold
+number
+Not built
+0.2
+P3
+Drift
+Override rate alert
+%
+Not built
+15
+P3
+Officers disagreeing is a signal
+Revalidation cycle
+months
+Not built
+12
+P3
+MRM policy
+Champion / challenger split
+%
+Not built
+0 (off)
+P3
+Experimenting on real decisions needs sign-off
+L. KYC — onboarding methods
+20 fields
+The "activation tab" — see
+Admin Console and IAM Policy
+. Each method is a toggle with its own provider behind it.
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+In-person / assisted KYC
+toggle
+Not built
+On
+P2
+Aadhaar OTP e-KYC
+toggle
+Not built
+On, with limits below
+P2
+Aadhaar OTP — annual term-loan cap (non-face-to-face)
+₹
+Not built
+60,000
+P2
+Verified: RBI KYC MD — term loans only, aggregate ₹60,000 a year; customer declares no other OTP-based account; flagged as OTP-based on CKYCR upload. Car loans exceed this, so OTP alone cannot complete a car loan
+Aadhaar OTP — full CDD deadline
+months
+Not built
+12
+P2
+Verified: RBI KYC MD — account cannot stay OTP-based beyond one year
+Aadhaar face authentication
+toggle
+Not built
+Off, ready
+P3
+UIDAI face auth SDK
+Video KYC (V-CIP)
+toggle
+Not built
+On — primary digital route
+P2
+Treated as face-to-face
+V-CIP liveness pass score
+%
+Not built
+Set per vendor certification
+verify
+99.5% claim
+P2
+V-CIP geotag required
+toggle
+Not built
+Yes, India only
+P2
+V-CIP conducted by RE's own staff only
+toggle, locked
+Not built
+Locked on
+P2
+Cannot be outsourced
+CKYCR search before collecting documents
+toggle
+Not built
+On
+P2
+Mandatory search and download
+CKYCR upload deadline
+days
+Not built
+10
+P2
+PML Rules 9(1A)
+CKYCR update push deadline
+days
+Not built
+30
+verify
+P2
+DigiLocker document fetch
+toggle
+Not built
+On
+P2
+PAN verification (NSDL/ITD)
+toggle
+Format check only (
+pan-validator.ts
+)
+Live verification on
+P2
+Form 60 accepted in place of PAN
+toggle
+Not built
+Off for loans
+P2
+Product choice
+Accepted OVDs
+multi-select
+Aadhaar + PAN collected
+Passport, DL, Aadhaar, Voter ID, NREGA card, NPR letter
+P2
+RBI OVD list
+Current address proof deadline if OVD differs
+months
+Not built
+3
+P2
+Live photograph required
+toggle
+Not built
+Yes
+P2
+Mobile OTP verification
+toggle
+Not built
+Yes
+P2
+Unique customer ID (UCIC)
+toggle, locked
+Not built
+Locked on
+P2
+One ID per customer across products
+M. KYC — risk and re-KYC
+13 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Risk categories
+list
+Not built
+Low / Medium / High
+P2
+Default risk for non-face-to-face onboarding
+dropdown
+Not built
+High until address is positively verified
+P2
+Risk categorisation review cycle
+months
+Not built
+6
+P2
+Research cites RBI penalties for missing this
+Re-KYC — high risk
+years
+Not built
+2
+P2
+RBI KYC MD
+Re-KYC — medium risk
+years
+Not built
+8
+P2
+RBI KYC MD
+Re-KYC — low risk
+years
+Not built
+10
+P2
+RBI KYC MD
+Advance reminders before re-KYC due
+count
+Not built
+3 (one by letter)
+P2
+RBI June 2025 amendment
+Reminders after due date
+count
+Not built
+3
+P2
+Low-risk grace period after due
+months
+Not built
+12
+P2
+Self-declaration allowed if no change
+toggle
+Not built
+Yes, low risk only
+P2
+Risk category shown to customer
+toggle, locked
+n/a
+Locked off
+P2
+Tipping-off prohibition
+EDD needs senior approval
+toggle
+Not built
+Yes
+P2
+PEP treatment after leaving office
+months
+Not built
+12
+verify
+P2
+Research cites FATF
+N. AML — screening and reporting
+9 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Sanctions lists screened
+multi-select
+Not built
+UNSC, MHA UAPA lists; OFAC/EU where relevant
+P2
+Screening at
+multi-select
+Not built
+Onboarding + list update + disbursal
+P2
+Name-match threshold
+%
+Not built
+85
+P2
+Tune after go-live
+List refresh cadence
+hours
+Not built
+24
+P2
+CTR threshold
+₹ per month
+Not built
+10,00,000 cash
+P2
+PMLA
+STR filing deadline after suspicion formed
+working days
+Not built
+7
+P2
+PML Rules
+Cash EMI / prepayment acceptance limit
+₹
+Not built
+50,000 per transaction
+verify
+P2
+Product choice
+Principal Officer / Designated Director
+user picker
+Not built
+Named users
+P2
+PMLA
+Suspected mule account debit hold
+days
+Not built
+60 max (draft RBI SOP, verify)
+P3
+O. Digital lending and fair practices
+14 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+KFS issued before agreement
+toggle, locked
+Not built
+Locked on
+P2
+RBI KFS directions
+KFS validity
+working days
+Not built
+3
+P2
+Verified: RBI KFS circular (15 Apr 2024) — at least 3 working days for tenor of 7 days or more; KFS carries an APR computation sheet and repayment schedule
+Cooling-off period — tenure 7 days or more
+days
+Not built
+3
+P2
+RBI digital lending guidelines
+Cooling-off period — tenure under 7 days
+days
+Not built
+1
+P2
+Not applicable to car loans, kept for completeness
+Disbursal only to borrower's verified account or dealer
+toggle, locked
+Not built
+Locked on
+P2
+No pass-through accounts
+Sanction letter language
+dropdown
+English
+Borrower's chosen language
+P2
+FPC
+Application acknowledgement
+hours
+Not built
+24
+P2
+FPC
+Decision turnaround target
+working days
+Not built
+2
+P2
+Recovery contact hours
+time range
+Not built
+08:00–19:00
+P3
+RBI conduct rules
+Vehicle documents / NOC released after closure
+days
+Not built
+30
+verify
+applicability to hypothecation NOC
+P3
+RBI 2023 circular on release of documents
+Grievance acknowledgement
+days
+Not built
+2
+P2
+Grievance resolution
+days
+Not built
+30
+P2
+After 30 days the customer can go to the RBI Ombudsman
+Grievance Redressal Officer
+user picker
+Not built
+Named user, shown on site and KFS
+P2
+FPC
+Credit data reporting to CICs
+days
+Not built
+Fortnightly
+verify
+P3
+P. Data protection and retention
+18 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+PAN stored
+dropdown
+Plaintext (encryption written, not applied)
+Encrypted + masked
+P1
+Migrations 012/013
+Mobile stored
+dropdown
+Plaintext (same)
+Encrypted + masked
+P1
+Aadhaar stored
+dropdown, locked
+Last 4 only
+Last 4 only; reference token via vault if full number ever needed
+P2
+UIDAI; never full number
+Aadhaar images auto-masked
+toggle, locked
+Not built
+Locked on
+P2
+UIDAI
+Biometric data stored
+toggle, locked
+n/a
+Locked off
+P2
+UIDAI
+Encryption key location
+dropdown
+app_secrets
+table (migration 012)
+Managed KMS/HSM
+P3
+KYC records retention
+years after closure
+Not built
+5 minimum (PMLA); research also says 7 and 8 —
+verify
+P2
+Transaction records retention
+years
+Not built
+8 (longer of PMLA and tax)
+P2
+V-CIP recordings retention
+years
+Not built
+8
+verify
+P2
+Marketing / behavioural data retention
+months after purpose ends
+Not built
+6, then purge
+P2
+DPDP storage limitation
+E-KYC tokens / UIDAI responses
+toggle, locked
+n/a
+Discard after use
+P2
+Purge method
+dropdown
+Not built
+Crypto-erasure (NIST SP 800-88)
+P2
+Legal hold overrides purge
+toggle, locked
+Not built
+Locked on
+P2
+Consent required per purpose
+toggle, locked
+Not built
+Locked on
+P2
+DPDP
+Data principal request SLA
+days
+Not built
+30
+verify
+against DPDP Rules
+P2
+Breach notification to Board
+hours
+Not built
+72 for full report
+verify
+DPDP Rules
+P2
+Cyber incident report to CERT-In
+hours
+Not built
+6
+P2
+CERT-In directions
+Offshore processing — delete from foreign server within
+hours
+Not built
+24
+P2
+Digital lending guidelines
+Q. Document AI and verification
+8 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Extraction auto-accept confidence
+0–1
+Stored per field, no threshold enforced
+0.90
+P2
+Below this a person checks the field
+Hard-review confidence
+0–1
+Not built
+Below 0.70, document rejected for re-upload
+P2
+Critical fields always human-verified
+list
+Not built
+Name, PAN, net salary, employer, account number
+P2
+Max file size
+MB
+Not set in config
+10
+P1
+Accepted file types
+list
+Not set in config
+PDF, JPG, PNG
+P1
+Document hash stored
+toggle
+Not built
+On
+P2
+Tamper detection
+Password-protected PDF handling
+dropdown
+Not built
+Ask for password, never store it
+P2
+Name match threshold across documents
+%
+Not built
+85
+P2
+R. Fraud
+7 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Fraud signals module
+toggle
+Table exists, unused
+On
+P2
+Duplicate application check window
+days
+Not built
+90, on UCIC + PAN + mobile + device
+P2
+Same mobile across customers
+count
+Not built
+Flag at 2
+P2
+Same bank account across customers
+count
+Not built
+Flag at 2
+P2
+Dealer risk tier
+dropdown per dealer
+Column exists (
+dealers.risk_tier
+), unused
+Used in pricing and review
+P3
+Dealer early-default alert
+% of files with first-EMI bounce
+Not built
+3
+P3
+Dealer collusion
+Fraud report to RBI
+days
+Not built
+Per RBI fraud risk directions
+verify
+P3
+S. Integrations — provider activation
+14 fields
+Each integration is a toggle plus a provider dropdown and credentials held in a secrets store, never in this table.
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Bureau provider
+dropdown
+Uploaded PDF parse
+Live API, provider selectable
+P2
+Account Aggregator (FIU)
+toggle + provider
+Not built
+On
+P2
+Bank statement analyser
+toggle + provider
+In-house parser
+In-house, vendor as fallback
+P2
+Aadhaar e-KYC (via licensed KUA)
+toggle + provider
+Not built
+On
+P2
+V-CIP vendor
+toggle + provider
+Not built
+On
+P2
+CKYCR
+toggle
+Not built
+On
+P2
+PAN verification
+toggle + provider
+Not built
+On
+P2
+Vahan (vehicle registration)
+toggle
+Not built
+On
+P3
+e-Sign / e-Stamp
+toggle + provider
+Not built
+On
+P3
+NACH / UPI AutoPay mandate
+toggle + provider
+Not built
+On
+P3
+SMS / email / WhatsApp
+toggle + provider
+Not built
+On
+P2
+Document AI (AWS Lambdas)
+toggle
+Built, not deployed
+On
+P2
+Fallback when a provider is down
+dropdown: queue / manual / decline
+Not built
+Queue then manual; never auto-approve on partial data
+P2
+A credit decision, not an engineering one
+Provider timeout
+seconds
+Not set
+20
+P2
+T. Notifications and consent
+4 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Consent purposes
+list
+Not built
+KYC, bureau pull, AA, marketing, data sharing with co-lender
+P2
+DPDP
+Marketing consent default
+toggle, locked
+Not built
+Off (opt-in)
+P2
+Status update channels
+multi-select
+Not built
+SMS, email
+P2
+Message templates
+template editor
+Hardcoded
+Editable, versioned, approved
+P2
+Same change path as policy
+U. Audit and change control
+10 fields
+Parameter
+Field
+Current
+Proposed
+Go-live
+Basis
+Policy change approval
+toggle, locked
+None (direct toggle)
+Locked on
+P1
+The anchor gap
+Self-approval allowed
+toggle, locked
+n/a
+Locked off
+P1
+Material change notice period
+working days
+n/a
+5
+P1
+Standard change notice period
+working days
+n/a
+2
+P1
+Emergency tightening ratification window
+working days
+n/a
+5
+P1
+Impact simulation sample
+applications
+n/a
+Last 1,000
+P1
+Post-change monitoring window
+days
+n/a
+30
+P1
+Audit log retention
+years
+Not set
+8
+P1
+Audit log editable
+toggle, locked
+Table is writable
+Locked off, append-only
+P1
+PII reveal reason mandatory
+toggle
+Optional in
+fn_customer_pii
+Mandatory
+P1
+V. Feature flags
+12 fields
+Flags that let a module ship dark and be turned on per tenant without a release.
+Flag
+Current
+Proposed default
+Go-live
+ml_risk_card
+Always on
+On
+P1
+copilot_review
+Always on
+On, advisory label shown
+P1
+document_ai
+Off (not deployed)
+Off
+P2
+kyc_vcip
+n/a
+Off
+P2
+kyc_aadhaar_otp
+n/a
+Off
+P2
+ckycr
+n/a
+Off
+P2
+account_aggregator
+n/a
+Off
+P2
+auto_approve
+n/a
+Off
+P3
+co_lending
+n/a
+Off
+P3
+lms_servicing
+n/a
+Off
+P3
+collections
+n/a
+Off
+P3
+multi_language_documents
+n/a
+Off
+P2
+Row count: 229 parameters across 21 sections, plus 12 flags. About a third have a live value in cercit today; the rest are the gap.
+09-Admin-Console-and-IAM-Policy.md
+Admin console &amp; access
+draft for review, nothing implemented
+Created: 17 Sep 2026
+Related:
+Role Policy Manager
+·
+Access Control and SoD
+·
+Admin Parameter Register
+·
+Platform Architecture
+One correction first
+You asked for all policy tables to sit under admin. They should sit in the
+admin area
+— a separate console that officers never see — but not all under the
+admin role
+.
+If the system administrator who creates users can also edit the bureau floor, one person can create an account, give it policy rights, change a rule, and approve it. Every control in
+Policy Change Management
+falls over. So the console is one place, and inside it each section has an owner role. The admin role owns people, organisation, integrations and flags. Policy sections are owned by the Policy Manager and approved by the Credit Head.
+What the admin role can do
+Create, edit, suspend and reactivate users
+Create custom roles by picking permissions from a fixed catalogue
+Assign roles, branches, products and sanction limits to users
+Run access reviews and see who holds what
+Activate or deactivate integrations and feature flags (with approval, below)
+Manage organisation settings: branches, calendar, languages
+Read the audit trail
+What the admin role cannot do
+Change any credit, pricing, KYC-risk or model parameter
+Decide, override or view a loan application
+Reveal full customer PII
+Approve their own role change, or change their own permissions
+Create a permission that is not in the catalogue
+Edit or delete audit records
+Permission catalogue
+Permissions are defined in code and versioned with the application. Admins compose roles from them; they cannot invent new ones. This is what keeps custom roles safe — a new role can only ever be a combination of known, reviewed capabilities.
+Grouped by area, roughly 45 permissions:
+Area
+Permissions
+Applications
+app.view.own
+,
+app.view.team
+,
+app.view.all
+,
+app.create
+,
+app.evaluate
+,
+app.decide
+,
+app.override
+,
+app.reassign
+Customer data
+pii.view.masked
+,
+pii.reveal
+,
+kyc.verify
+,
+kyc.edd.approve
+Policy
+policy.view
+,
+policy.author
+,
+policy.simulate
+,
+policy.approve
+,
+policy.emergency
+Pricing
+pricing.view
+,
+pricing.author
+,
+pricing.approve
+Models
+model.view
+,
+model.propose
+,
+model.approve
+Compliance
+aml.review
+,
+aml.file_str
+,
+grievance.handle
+,
+retention.manage
+,
+consent.view
+People
+user.view
+,
+user.manage
+,
+role.manage
+,
+role.approve
+,
+access.review
+Platform
+integration.manage
+,
+integration.approve
+,
+flag.manage
+,
+org.manage
+Oversight
+audit.view
+,
+report.view
+,
+report.export
+Scoping — role is not enough
+A commercial lender needs more than "is a credit officer". Access is the role
+plus
+attributes:
+Attribute
+Example
+Product
+Can decide new car, not CV
+Branch / region
+Chennai region only
+Amount
+Up to ₹10 lakh
+Channel
+Direct and dealer, not DSA
+Time
+Access expires on a date (contract staff, auditors)
+This is attribute-based access control layered on roles. It matters for selling the product: every lender's delegation-of-authority matrix is different, and hardcoding four roles will not survive the first customer.
+Role creation with maker-checker
+Admin drafts a role or a role change
+The system checks the conflicting-pair list and blocks toxic combinations outright
+A second approver (another admin or compliance) approves
+The change takes effect, and everyone holding the role is listed in the approval record
+An admin cannot approve a change that grants a permission to a role they hold.
+Joiners, movers, leavers
+Event
+Rule
+Joiner
+Account created from HR request, lowest role by default, MFA set up before first access
+Mover
+Old role removed on the same day the new one is granted — no accumulation
+Leaver
+Disabled same day; sessions killed; access to open cases reassigned
+Long leave
+Suspended after 45 days dormant
+Contract / auditor
+Access with an expiry date, never open-ended
+Break-glass access
+For a production incident where normal roles are not enough. A named break-glass account, disabled by default, enabled only by two people together, time-boxed to four hours, every action logged, and reviewed by compliance within one working day.
+Console layout
+Eleven sections. Each opens to a short list, not a wall of fields.</p>
+<h2></h2>
+<p>Section
+Contains (from
+Admin Parameter Register
+)
+Owner edits
+Approver
+Visible to
+1
+People &amp; access
+B
+admin
+admin (second) / compliance
+admin, compliance, auditor
+2
+Organisation
+A
+admin
+compliance
+admin, compliance
+3
+Products &amp; credit policy
+C, D, E, F, G, H, J
+policy_manager
+credit_head
+governance roles
+4
+Pricing
+I
+policy_manager
+credit_head + finance
+governance roles
+5
+KYC &amp; AML — the activation tab
+L, M, N
+compliance (KYC risk), admin (provider switch)
+compliance head
+compliance, admin, credit_head
+6
+Customer protection
+O
+compliance
+business head
+governance roles
+7
+Data &amp; privacy
+P, T
+DPO / compliance
+DPO
+compliance, auditor
+8
+Models
+K
+model owner
+credit_head + CRO
+governance roles
+9
+Integrations
+S, Q
+admin
+compliance for anything touching KYC or bureau
+admin, compliance
+10
+Change control
+U — pending approvals, calendar, history, simulations
+—
+—
+every governance role
+11
+Feature flags
+V
+admin
+credit_head for decision-affecting flags
+admin, credit_head
+"Governance roles" means admin, policy_manager, credit_head, compliance and auditor. Officers and managers see none of this — they see the resulting policy as read-only text on the case screen.
+Each field in every section shows the same four things you asked for:
+current value, proposed value, proposed go-live date, status
+(draft / pending / approved / scheduled / live).
+The KYC activation tab
+The idea is sound and worth building exactly as you described: the admin turns methods on, and the provider plumbing sits behind the switch.
+Every KYC method is a card:
+Card field
+What it holds
+Status
+Off → Sandbox → Pilot → Live → Retired
+Provider
+Dropdown of providers that have an adapter built
+Credentials
+A pointer to the secrets store, never the key itself
+Limits
+e.g. Aadhaar OTP ₹60,000/year cap, 12-month full-CDD deadline
+Pilot scope
+Branches, products or a % of traffic
+Fallback
+What happens if this provider fails: next method, queue, manual
+Health
+Success rate, average latency, last error — last 24 hours
+Test connection
+Runs a sandbox call
+Go-live approval
+Compliance must approve Sandbox → Pilot and Pilot → Live
+Cards on the tab: in-person KYC, Aadhaar OTP e-KYC, Aadhaar face auth, V-CIP, CKYCR search/download/upload, DigiLocker, PAN verification, mobile OTP, sanctions &amp; PEP screening, live photo capture.
+Some settings on these cards are
+locked
+and shown with a padlock rather than a toggle — V-CIP by the lender's own staff, Aadhaar stored as last-four only, biometrics never stored, risk category never shown to the customer. They are displayed so the admin can see the rule exists, but there is no way to switch them off from the console. That is deliberate.
+The same lifecycle for everything switchable
+KYC methods, bureau providers, the AA connector, document AI, auto-approval, new products — all follow Off → Sandbox → Pilot → Live → Retired. One pattern, learned once, audited once. It is also what makes "change as a feature" real: new capability ships dark and is switched on by configuration, not by a release.
+Review
+Access review quarterly. This policy annually, and whenever a new module or provider is added.
+11-Impact-Analysis.md
+Impact on the code
+study only, no code written
+Created: 17 Sep 2026
+Baseline: cercit
+main
+at
+249a078
+Related:
+Admin Parameter Register
+·
+Admin Console and IAM Policy
+·
+Platform Architecture
+·
+Task Plan
+Summary
+The policies and the admin register do not bolt onto the current code. Three foundations have to be built first, because nearly every parameter depends on them:
+A configuration service
+— parameters stored as effective-dated, approved data instead of constants in TypeScript and SQL
+Real authorisation
+— permissions checked on the server, roles and scopes stored in the database
+One server-side decision engine
+— the browser stops deciding anything
+Everything else in the register — KYC, AML, KFS, retention, flags — is a module that plugs into those three. Building a module first means rebuilding it once the foundations exist.
+Size: roughly 40 to 55 engineer-weeks for P1 and P2 together, before LMS and collections. That estimate is rough; the task plan breaks it down.
+Where values live today
+Every hardcoded value is a change a lender cannot make without a release.
+Value
+Where it is hardcoded
+Becomes
+18 rule thresholds
+src/lib/policy-rule-engine.ts
+lines 11–29 and 73–95; also
+fn_run_policy_engine
+in
+sql/004_functions.sql
+Decision table rows, versioned
+Pricing bands
+src/lib/engine.ts
+via
+rateGrid
+mock (5 bands)
+rate_grid
++
+employer_category_pricing
+, versioned
+Grade cut-offs
+src/lib/risk-score-model.ts
+Model config, versioned
+Session timeout
+src/hooks/use-session-timeout.ts
+(15 min)
+Per-role setting
+Employee domains
+src/lib/auth.ts
+EMPLOYEE_DOMAINS
+Tenant setting
+Role permissions
+src/lib/auth.ts
+ROLE_PERMISSIONS
+roles
+/
+permissions
+tables
+Demo account
+src/lib/auth.ts
+DEMO_EMAIL
+Tenant flag, off in production
+Letter header, CIN, RBI reg. no.
+src/routes/applications/$id/approval.tsx
+,
+sanction.tsx
+Tenant settings + template versions
+Model version
+src/lib/onnx-inference.ts
+MODEL_VERSION
+Model registry
+Database
+New tables
+Group
+Tables
+Purpose
+Configuration
+parameter_definitions
+,
+parameter_values
+,
+change_requests
+,
+change_approvals
+,
+simulations
+The register as data: type, range, owner, approver, locked, regulatory reference; values with from/to dates; the proposal and its approval
+Policy
+policy_versions
+Version state machine: DRAFT → PENDING → APPROVED → ACTIVE → SUPERSEDED
+Access
+roles
+,
+permissions
+,
+role_permissions
+,
+user_roles
+,
+user_scopes
+,
+sod_conflicts
+,
+access_reviews
+Replaces the single
+users.role
+column; scopes carry product, branch, amount, expiry
+Flags
+feature_flags
+,
+flag_targets
+On/off with tenant, product, branch or percentage targeting
+Integrations
+providers
+,
+provider_configs
+,
+provider_health
+Activation state, secret reference (not the secret), health
+KYC
+customer_kyc
+,
+kyc_events
+,
+consents
+,
+screening_results
+,
+edd_cases
+Method, status, risk rating, next re-KYC date, CKYC number, UCIC, consent per purpose
+Deviations
+extend
+override_logs
+→
+deviations
+Rule deviated from, reason, approver, compensating factors
+Retention
+retention_classes
+,
+legal_holds
+,
+purge_runs
+What to keep, for how long, and proof of purge
+Service
+grievances
+Complaint, SLA clock, escalation
+Tenancy (P3)
+tenants
++
+tenant_id
+on every table
+Required to sell to more than one lender
+Changes to existing tables
+Table
+Change
+Risk
+policy_rules
+Rows become version-scoped;
+policy_version
+becomes a foreign key; in-place updates blocked
+Medium — the policy screen writes to it today
+credit_decisions
+,
+recommendations
+Add
+policy_version_id
+,
+model_version
+,
+config_hash
+Low, additive. Existing rows backfilled as
+2026.08 (assumed)
+— the assumption must be recorded, not hidden
+users
+role
+column retired in favour of
+user_roles
+;
+max_sanction_amount
+and
+daily_case_limit
+enforced
+Medium — every login path reads
+role
+customers
+Columns from migration 014; KYC fields move to
+customer_kyc
+Low
+audit_events
+Append-only: revoke UPDATE/DELETE, add a trigger that refuses changes
+Low
+documents
+Add file hash, retention class
+Low
+dealers
+Start using
+risk_tier
+Low
+Functions
+fn_run_policy_engine
+reads thresholds from the active policy version instead of literals
+fn_officer_decision
+checks the caller's permission, sanction limit and scope, and records the policy version
+New:
+fn_submit_change
+,
+fn_approve_change
+(refuses when approver = author),
+fn_activate_due_changes
+(scheduled),
+fn_simulate_change
+Every SECURITY DEFINER function gets the permission check pattern already used in
+fn_customer_pii
+The four pending migrations
+011
+–
+014
+still apply and fit this design. Two will be revisited later:
+employer_category_pricing
+(011) moves under the configuration service, and the PII key in
+app_secrets
+(012) moves to a managed key store. Nothing in them has to be undone.
+Backend
+Change
+Why
+Size
+Choose where server logic runs — Supabase Edge Functions, or a separate service
+Decision needed, see
+Future Proofing Decision Pack
+Decision
+One decision engine on the server; the TypeScript engine removed from the browser bundle or kept only to
+display
+rule text
+Two engines drift; browser logic can be altered
+L
+Reconcile or delete
+engine.ts
+pricing
+Its 5 bands contradict the database
+S
+Model scoring on the server (ONNX runtime for Node or Python); move the
+.onnx
+file out of
+public/
+Model is downloadable and score is client-computed
+M
+Configuration API: read active values, propose, approve, schedule, history, diff
+Foundation
+L
+Impact simulation job over the last 1,000 applications
+Approver needs numbers
+M —
+scripts/run-test-cases.ts
+is a starting point
+Scheduled jobs: activate due changes, re-KYC reminders, purge, access review, drift monitoring, dormant accounts
+Many register rows are time-based
+M
+Provider adapter interface and registry
+Activation tab
+M
+KYC hub orchestration: method selection, limits, fallback, CKYCR search-first
+Module L and M of the register
+L
+Notification service with versioned templates
+Decline reasons, KFS, re-KYC reminders
+M
+Deploy the six Lambdas; remove the unused parser copies from
+src/lib
+Duplication and dead code
+S
+Front end
+Change
+Size
+Split into customer app, staff console and admin console — separate bundles, separate auth guards. This also delivers the code-splitting task still open from Week 4
+M
+Admin console with 11 sections, forms generated from
+parameter_definitions
+L
+Every field shows current value, proposed value, go-live date and status
+Part of above
+Approval inbox, diff view, simulation results, version history
+M
+KYC activation tab: method cards with status, provider, limits, fallback, health, test connection
+M
+User and role management —
+users.tsx
+shows mock data today
+M
+policy-rules.tsx
+: remove the direct
+togglePolicyRule
+switch; read-only plus "propose change"
+S
+rate-grid.tsx
+: same
+S
+Case screen: show the policy version used; capture deviations against a specific rule
+S
+Apply flow: consent per purpose, KYC method choice, mobile OTP, live photo, V-CIP hand-off, language choice
+L
+KFS generation with APR, charges and cooling-off terms
+M
+Remove client-side decision and pricing calls; call the API
+M
+Feature flag hook used by every module
+S
+ML
+Server-side inference; model file no longer public
+Model registry entry for
+cercit-risk-v1
+with owner and approval record
+model_version
+stored with every score
+Monitoring job for score distribution and PSI
+Model card stating the synthetic-data limitation
+Infrastructure and security
+Secrets manager for provider credentials; managed key service for the PII key
+MFA on privileged roles; SSO for lender staff in P3
+India region pinned
+Three environments: dev, sandbox (for lenders and provider testing), production
+CI gate: no change to decision logic merges unless the 40 policy scenarios and the RBAC tests pass
+VAPT before any real customer
+Tests
+Suite
+Exists?
+40 policy scenarios (
+scripts/test-cases
+)
+Yes — point it at the server engine
+Parity test: old browser engine vs new server engine, same inputs, same outputs
+No — needed during cut-over
+RBAC and segregation-of-duties negative tests
+Drafted overnight by Hermes (H5), needs review
+Maker-checker and effective-dating tests
+No
+Migration tests for version backfill
+No
+Playwright UI suite (28 tests)
+Yes — will need updating for the console split
+Data migration
+From
+To
+Note
+Current
+policy_rules
+Policy version
+2026.08
+, status ACTIVE
+Historical decisions
+policy_version_id = 2026.08
+Flagged as assumed — rules may have been toggled before versioning existed, and there is no record either way
+admin
+/
+credit_officer
+/
+reviewer
+/
+viewer
+admin
+/
+credit_officer
+/
+credit_manager
+/
+auditor
+reviewer
+→
+credit_manager
+needs a human check per user
+employer_category_pricing
+,
+rate_grid
+Configuration service
+After P1
+What breaks if done in the wrong order
+Building the KYC tab before the configuration service: its settings get hardcoded, then rebuilt
+Adding roles before server-side enforcement: new roles are as advisory as the old ones
+Moving the model server-side before pinning versions: scores change with no record of why
+Splitting the front end before the API exists: the new apps have nothing to call
+Running
+009
+(RLS) without testing the demo path: demo mode may stop loading data
+Risks
+Risk
+Mitigation
+Server engine returns different decisions from the browser engine
+Parity test before switching; run both in shadow for two weeks
+Scope explodes into a full LOS + LMS build
+Keep LMS and collections as buy/partner, per
+Platform Architecture
+Admin console becomes the cluttered screen you wanted to avoid
+Schema-driven, section-owned, one screen per section
+Regulatory values set wrong
+Every
+verify
+value in the register checked against the primary source before go-live
+Free-tier models used for drafts introduce errors
+All Hermes output is marked draft and reviewed before use
+00-Policy-Framework-Overview.md
+Policy framework
+draft for review
+Owner: Sameer Mittimani
+Created: 16 Sep 2026
+Scope: cercit Phase 1 — new car loans, salaried, single applicant, direct leads
+Related:
+Role Policy Manager
+·
+Access Control and SoD
+·
+Policy Change Management
+·
+Model Risk Management
+·
+Credit Policy
+·
+KYC Policy
+·
+Policy Gap Register
+Why this exists
+cercit is built on one principle: AI assists, policy decides. That makes the policy the regulated artifact, not the model. If the rule set is the thing that actually approves or declines a loan, then how rules get changed matters more than how the model scores.
+Right now the system has 18 policy rules, a rate grid, and an XGBoost model — and no governed way to change any of them.
+togglePolicyRule()
+writes straight to
+policy_rules.is_active
+with no approval and no audit trail. A person who can open the Policy Rules screen can switch off the CIBIL floor, and nothing in the system records that it happened or who did it.
+This framework closes that, and sets up the wider policy suite a lender is expected to hold.
+The four components, and what governs each
+cercit separates four things that are often conflated. Each attracts a different policy owner.
+Component
+Question it answers
+Governing policy
+Owner
+Document AI
+What does the document say?
+Document Verification &amp; Authenticity; Outsourcing (AWS is material outsourcing); Records Retention
+Operations / CIO
+Data &amp; Feature Engine
+What does the borrower's behaviour look like?
+Income Assessment; Account Aggregator Consent; Bureau Usage
+Credit Head
+ML Risk Model
+How risky is this pattern historically?
+Model Risk Management
+Chief Risk Officer
+Policy &amp; Decision Engine
+Does this qualify under approved policy?
+Credit Policy
+; Delegation of Authority; Deviation &amp; Exception
+Credit Head, changes routed through Policy Manager
+Keeping these apart is what lets you answer an auditor's question. "The model said grade A but you declined" is only defensible if the policy that overrode it is versioned, approved, and pinned to that decision.
+Module to policy map
+Mapped against what is actually built, not a generic lender.
+cercit module
+Where it lives
+Policies required
+Priority
+Apply flow, eligibility check
+/apply
+,
+/check-eligibility
+KYC/CDD, Data Protection &amp; Privacy, Consent Management, Fair Practices Code
+Must
+Document upload &amp; extraction
+aws/
+Lambdas,
+document-orchestrator.ts
+Document Verification &amp; Authenticity, Outsourcing/Vendor, Data Localisation, Records Retention
+Must
+Bureau pull &amp; parsing
+ccr-parser.ts
+,
+bureau_reports
+Credit Bureau Usage (CIC Act — purpose limitation, consent, no bulk pulls), Bureau Recalibration handling
+Must
+Bank statement / AA
+bank-statement-parser.ts
+,
+cashflow-analyzer.ts
+Account Aggregator Consent, Income Assessment, Transaction Categorisation standards
+Must
+ML risk model
+risk-score-model.ts
+,
+public/models/<em>.onnx
+Model Risk Management
+Must
+Policy rule engine
+policy-rule-engine.ts
+,
+policy_rules
+Credit Policy
+,
+Policy Change Management
+, Deviation &amp; Exception
+Must
+Rate grid / pricing
+rate_grid
+,
+employer_category_pricing
+Pricing Policy, Fair Practices Code (APR and charge disclosure)
+Must
+Officer decision, override
+fn_officer_decision
+,
+override_logs
+Delegation of Authority, Deviation &amp; Exception, Segregation of Duties
+Must
+Approval &amp; sanction letters
+/applications/$id/approval
+,
+/sanction
+Fair Practices Code, Sanction Letter standards, Adverse Action / reason communication
+Must
+Audit log
+audit_events
+,
+/audit-log
+Audit Trail, Records Retention, IT &amp; Information Security
+Must
+Users &amp; roles
+users
+,
+auth.ts
+Access Control and SoD
+, Know Your Employee
+Must
+Dashboard / MIS
+/dashboard
+Risk Reporting &amp; MIS
+Should
+Employer master
+/employers
+Employer Categorisation Policy
+Should
+Grievance
+not built
+Grievance Redressal
+Must before live
+Collections
+not built (out of Phase 1)
+Collections &amp; Recovery, Repossession
+Won't — Phase 1
+MoSCoW for Phase 1
+Phase 1 is a portfolio-grade build on synthetic data, not a licensed lender. That changes what is genuinely required
+now
+versus what has to exist before a single real customer is onboarded. Both columns matter — the second is what makes the build credible as a product artifact.
+Policy
+Needed for Phase 1 build
+Needed before real customers
+Note
+Credit Policy &amp; Underwriting
+Must
+Must
+Already implicit in 18 rules; needs writing down
+Policy Change Management
+Must
+Must
+The live gap — see
+Policy Gap Register
+Access Control &amp; SoD
+Must
+Must
+Role permissions are client-side only today
+Model Risk Management
+Must
+Must
+Model is live with no validation record
+KYC/AML/CFT
+Should
+Must
+Synthetic data now, but the flow shape must be right
+Data Protection &amp; Privacy
+Should
+Must
+PAN/mobile encryption written, not yet applied
+Fair Practices Code
+Should
+Must
+Letters already disclose rate and charges
+Grievance Redressal
+Could
+Must
+Not built
+Pricing
+Should
+Must
+Rate grid exists, policy does not
+Outsourcing / Vendor
+Could
+Must
+AWS + Supabase are material outsourcing
+Fraud Risk Management
+Could
+Must
+fraud_signals
+table exists, unused
+IT &amp; Cybersecurity
+Could
+Must
+BCP / DR
+Won't
+Must
+Liquidity, Capital Adequacy, ALCO
+Won't
+Must (as a licensed entity)
+Balance-sheet policies, not system policies — out of scope for the build
+CSR / ESG
+Won't
+Could
+The bottom three rows are worth stating explicitly: they are real obligations for an NBFC but they have no representation in this system and never will. A build like cercit should not pretend to cover them.
+Ownership and review calendar
+Policy
+Owner role
+Approver
+Review
+Credit Policy &amp; rule thresholds
+Policy Manager (author)
+Credit Head / Risk Committee
+Annual + on trigger
+Rate grid / pricing
+Policy Manager (author)
+Credit Head + CFO
+Quarterly
+Model Risk
+Model owner
+CRO / Risk Committee
+Annual + on drift breach
+KYC/AML
+Compliance Officer (MLRO)
+Board
+Annual
+Access &amp; SoD
+Admin
+Compliance
+Semi-annual access review
+Data Protection
+DPO / Legal
+Board
+Annual
+Fair Practices Code
+Business Head
+Board
+Bi-annual
+Ad-hoc review triggers, any policy: a regulatory change, a material incident (fraud, breach, mass decline), a model drift breach, a new product or segment, or an audit finding.
+The one structural decision
+Everything else follows from this:
+a Policy Manager must be able to author a policy change but never to activate one alone.
+Giving one role unilateral write access to the rule engine creates a larger blast radius than any underwriter has. An underwriter can mis-decide one case. A policy change mis-applied silently re-decides every case after it. So the role gets authoring rights plus a mandatory second approver, effective dating, and a full version history — see
+Policy Change Management
+.
+Open questions
+Does the Policy Manager sit under Credit or under Risk? Under Risk gives better independence from the sales-side pressure to loosen rules; under Credit gives faster turnaround. Recommendation: Risk, with a service-level commitment on turnaround so Credit does not lose speed.
+Who is the second approver when the change is small (a fee, a display label) versus material (a bureau cut-off)? A single approval path for both will get bypassed. See the change-tiering proposal in
+Policy Change Management
+.
+Should a model version promotion follow the same workflow as a rule change? They have different risk shapes but the same need for a sign-off record.
+01-Role-Policy-Manager.md
+Policy Manager role
+draft for review
+Created: 16 Sep 2026
+Related:
+Policy Framework Overview
+·
+Access Control and SoD
+·
+Policy Change Management
+The problem this role solves
+cercit's credit rules live in a database table that any authenticated user can currently write to.
+togglePolicyRule()
+flips
+policy_rules.is_active
+directly, with no role check, no approval, and no audit event. There is also no owner: nobody is accountable for whether the FOIR cap is still the right number, or whether the bureau floor should have moved after the Feb 2026 recalibration.
+Two gaps, one role. Policy needs an author who is accountable for it, and policy changes need a control path.
+Mandate
+The Policy Manager owns the written credit policy and its machine representation, and keeps the two in sync. That second part is the job that does not exist anywhere today — the 18 rules in
+policy-rule-engine.ts
+are the real policy, and no document describes them.
+Specifically:
+Author and maintain the credit policy document, underwriting guidelines, and the deviation matrix
+Translate approved policy into rule parameters: thresholds, operators, severity, reason codes
+Own the rate grid and employer categorisation parameters
+Maintain the policy version register and the effective-dating calendar
+Run impact analysis before a change goes live — how many of the last N applications would flip decision
+Maintain the deviation and exception register, and report patterns back into policy
+Track regulatory change and raise the policy amendments it forces
+Present the change pack to the approver, and to the Risk Committee periodically
+What the role explicitly cannot do
+This is the part that makes the role safe, and it should be enforced in code, not just written here.
+Cannot decision a loan application.
+No approve, reject, refer, or override on any individual case. A person who writes the rules and also applies them to cases can shape an outcome for a specific borrower and make it look like policy.
+Cannot activate their own change.
+Authoring and approving are separate acts by separate people. No self-approval, even for a trivial change.
+Cannot edit a live rule in place.
+Changes create a new version; the live version is immutable once active.
+Cannot delete policy history or audit events.
+Cannot see full customer PII.
+The role works on parameters and aggregates, not on individual borrowers. No need for the
+fn_customer_pii
+reveal path.
+Cannot change access rights or create users.
+That last set is what separates this from an admin. The Policy Manager is powerful over the rules and deliberately powerless over the cases and the people.
+Segregation of duties
+Act
+Underwriter
+Manager
+Policy Manager
+Credit Head / Approver
+Compliance / Audit
+Decision a case within limit
+Yes
+Yes
+No
+Yes
+No
+Override / deviate on a case
+No
+Yes
+No
+Yes
+No
+Propose a policy rule change
+No
+Suggest only
+Yes
+Yes
+Suggest only
+Approve a policy rule change
+No
+No
+No
+Yes
+No
+Activate an approved change
+No
+No
+Schedule only
+Yes
+No
+Change rate grid
+No
+No
+Propose
+Approve
+No
+Promote a model version
+No
+No
+Propose
+Approve (with CRO)
+No
+View full PII
+Yes (own cases)
+Yes
+No
+Yes
+Yes (audit)
+Read policy history &amp; audit
+Yes
+Yes
+Yes
+Yes
+Yes
+Manage users and roles
+No
+No
+No
+No
+No (admin only)
+The bolded cells are the controls. If a single person ends up holding both "propose" and "approve", the framework has failed regardless of what this document says.
+Where it sits
+Recommendation: reporting to Risk, not to Credit.
+The pressure on a policy parameter is almost always in one direction — loosen it, so more files pass. If the Policy Manager reports to the same leader whose numbers improve when rules loosen, the control is decorative. Sitting under Risk costs some turnaround speed, which is worth buying back with an explicit service level (say, five working days for a standard change, one for an emergency tightening).
+For a small team where that separation is not practical yet, the fallback is: Policy Manager authors, and the approver must be someone outside the credit-decisioning line — a compliance officer or the founder. The principle to preserve is that the approver has no volume target.
+System role
+Proposed identifier:
+policy_manager
+in
+users.role
+.
+Permission set, expressed the way
+ROLE_PERMISSIONS
+already works — though note these must move to server-side enforcement before they mean anything (see
+Access Control and SoD
+):
+policy_manager: [
+view_assigned,          // read-only, aggregate views
+view_reports,
+export,
+policy_author,          // create a draft policy version
+policy_submit,          // submit draft for approval
+policy_simulate,        // run impact analysis against historical applications
+rate_grid_author,
+model_propose,
+audit                   // read audit trail
+]
+Notably absent:
+approve
+,
+decline
+,
+override
+,
+create
+,
+manage_users
+,
+evaluate
+.
+And the approver role needs a matching new permission,
+policy_approve
+, which the Policy Manager never holds.
+How this changes the existing designations
+Existing
+Change
+Underwriter (
+credit_officer
+)
+Loses nothing. Gains a clearer statement that policy suggestions go through a register rather than a direct toggle.
+Manager (
+credit_manager
+/ current
+reviewer
+)
+Loses the ability to toggle rules from the Policy Rules screen. Keeps case-level override, which is the right tool for a one-off.
+Admin
+Keeps user management. Should lose direct policy write — an admin flipping a rule bypasses the whole control.
+The distinction worth holding on to: a
+deviation
+is a documented departure from policy for one case, approved by someone with authority and recorded in the exception register. A
+policy change
+alters the rule for everyone going forward. The system currently makes the second one as easy as the first, which is backwards — the second should be much harder.
+Success measures
+Zero policy changes reaching production without a recorded approver
+Every live decision traceable to the exact policy version in force at decision time
+Deviation rate by rule, trending — a rule deviated from constantly is a rule with the wrong threshold
+Turnaround on standard policy change requests against the service level
+Time from a regulatory change to the corresponding policy amendment going live
+02-Access-Control-and-SoD.md
+Access control &amp; SoD
+draft for review
+Created: 16 Sep 2026
+Related:
+Policy Framework Overview
+·
+Role Policy Manager
+·
+Policy Gap Register
+Current state
+Three findings from reading the code, not from theory.
+Permissions are advisory.
+ROLE_PERMISSIONS
+and
+hasPermission()
+in
+src/lib/auth.ts
+are client-side objects. Nothing on the server consults them. Any caller holding the anon key and a session can reach any PostgREST endpoint the RLS policies allow, regardless of what role the UI thinks they have. The UI hides buttons; it does not withhold capability.
+RLS is written but not applied.
+sql/009_rls_policies.sql
+exists and is thorough. It has never been run. Until it is, row-level security is off across every table.
+Roles are coarse.
+Four roles —
+admin
+,
+credit_officer
+,
+reviewer
+,
+viewer
+— and
+admin
+carries everything including
+manage_users
+and, implicitly, policy write. There is no role that can author policy without also being able to decision cases, and no role that can approve a policy change as a distinct act.
+Target role model
+Six roles. The two new ones are
+policy_manager
+and
+credit_head
+.
+Role
+Real-world designation
+Core purpose
+credit_officer
+Underwriter
+Decision cases within a sanction limit
+credit_manager
+Manager
+Decision above officer limit; case-level override and deviation
+credit_head
+Credit Head
+Approve policy changes, rate grid, model promotion; high-value sanction
+policy_manager
+Policy Manager
+Author policy, rules, pricing parameters. No case decisions
+compliance
+Compliance / Audit
+Read everything including PII and audit; change nothing
+admin
+System Admin
+Users, roles, configuration. No policy write, no case decisions
+Splitting
+admin
+matters. A single super-role that can both create users and change credit rules can grant itself whatever it needs and erase the distinction the rest of this document depends on.
+Permission matrix
+Permission
+officer
+manager
+head
+policy_mgr
+compliance
+admin
+view_assigned
+own
+team
+all
+aggregate
+all
+none
+create
+(application)
+yes
+yes
+yes
+no
+no
+no
+evaluate
+(run assessment)
+yes
+yes
+yes
+no
+no
+no
+approve
+/
+decline
+≤ limit
+≤ limit
+yes
+no
+no
+no
+override
+(case deviation)
+no
+yes
+yes
+no
+no
+no
+policy_author
+no
+no
+yes
+yes
+no
+no
+policy_approve
+no
+no
+yes
+no
+no
+no
+policy_simulate
+no
+no
+yes
+yes
+yes
+no
+rate_grid_author
+no
+no
+yes
+yes
+no
+no
+model_propose
+no
+no
+yes
+yes
+no
+no
+model_approve
+no
+no
+yes (+CRO)
+no
+no
+no
+reveal_pii
+own cases
+team
+all
+no
+all
+no
+view_reports
+yes
+yes
+yes
+yes
+yes
+no
+audit
+(read trail)
+no
+yes
+yes
+yes
+yes
+yes
+manage_users
+no
+no
+no
+no
+no
+yes
+export
+yes
+yes
+yes
+yes
+yes
+no
+Two cells deserve comment.
+admin
+has no
+reveal_pii
+— a system administrator has no business reason to see a borrower's PAN, and denying it removes a standing risk. And
+policy_manager
+has no
+reveal_pii
+for the reason in
+Role Policy Manager
+: the role works on parameters, never on named borrowers.
+Enforcement, in order of dependence
+Client-side checks stay — they make the UI coherent — but they stop being the control.
+Apply RLS.
+Run
+009_rls_policies.sql
+. Nothing below matters until this is done, because without it every table is open to the anon key.
+Put role checks inside SECURITY DEFINER functions.
+fn_officer_decision
+,
+fn_customer_pii
+, and any future
+fn_policy_</em>
+should read the caller's role from
+users
+via
+auth.uid()
+and raise on mismatch.
+fn_customer_pii
+already does this — it is the pattern to copy.
+Enforce sanction limits server-side.
+users.max_sanction_amount
+exists in the schema. Nothing checks it. An officer decisioning a case above their limit should be rejected by the database, not by a disabled button.
+Make policy writes go through an RPC.
+Revoke direct UPDATE on
+policy_rules
+and
+rate_grid
+from
+authenticated
+. All changes route through the workflow in
+Policy Change Management
+.
+Log every privileged act.
+Decisions, overrides, PII reveals, policy changes, role changes.
+audit_events
+already exists and takes
+actor_id
+and
+actor_type
+.
+Conflicting duty pairs
+Combinations that must never sit with one person. Worth checking as a query against
+users
+periodically, not just asserting here.
+Pair
+Why
+Author policy + approve policy
+Removes the second pair of eyes entirely
+Author policy + decision cases
+Lets a rule be shaped around a specific borrower
+Decision a case + approve the same case's override
+Self-approval of one's own deviation
+Manage users + any policy or decision right
+Can self-grant the rights needed to do either
+Operate the system + audit it
+Cannot review one's own trail
+Access review
+Quarterly: every active user's role, against their actual job. Recertified by the role owner, not by the user.
+On exit or transfer: revoke same day. A transferred employee accumulating a second role is the most common way these matrices quietly break.
+Semi-annual: a report of anyone holding a conflicting pair above. Should return zero rows.
+Annual: review of
+max_sanction_amount
+and
+daily_case_limit
+per officer.
+Every privileged account gets MFA. This includes
+policy_manager
+and
+credit_head
+.
+Known gaps to close
+These are tracked with owners in
+Policy Gap Register
+.
+RLS not applied
+No server-side role enforcement
+Sanction limits unenforced
+[email removed]
+bypasses authentication even when Supabase is configured
+No
+policy_manager
+or
+credit_head
+role exists yet
+No periodic access review process
+No MFA on any account
+03-Policy-Change-Management.md
+Policy change management
+draft for review
+Created: 16 Sep 2026
+Related:
+Role Policy Manager
+·
+Access Control and SoD
+·
+Model Risk Management
+·
+Policy Gap Register
+What is wrong today
+togglePolicyRule(ruleId, isActive)
+in
+src/lib/api.ts
+runs:
+supabase.from("policy_rules").update({ is_active }).eq("rule_id", ruleId)
+One statement. No role check, no second approval, no audit event, no record of the previous value, no effective date. The Policy Rules screen calls it directly from a switch control.
+The consequences, in order of severity:
+A credit rule can be disabled by anyone who reaches the screen, and nothing records it.
+There is no way to answer "what rule set was in force when this loan was decided?" —
+policy_version
+is a string on the rule row, and rules mutate in place. A decision made in August cannot be reconstructed after a September change.
+There is no rollback. The prior threshold is simply gone.
+is_active
+is the only thing the UI changes, but the same table holds
+threshold_value
+and
+severity_on_fail
+— an UPDATE could change a cut-off with the same lack of ceremony.
+Point 2 is the one that would fail an audit. Everything else is recoverable; an unreconstructible decision is not.
+Change tiering
+A single approval path for every change gets bypassed, because most changes are trivial and the ceremony feels absurd. Three tiers, distinguished by whether the change can alter an outcome.
+Tier
+What it covers
+Approver
+Notice
+Material
+Anything that can flip a decision: rule threshold, severity, activating or deactivating a rule, rate grid rates, LTV/FOIR/tenure caps, band boundaries, model promotion
+Credit Head + Risk Committee noting
+5 working days; effective from next business day at earliest
+Standard
+New reason code wording, display order, rule description, employer category label, non-pricing fee text
+Credit Head
+2 working days
+Cosmetic
+Typo, label, help text, sort order — provably cannot affect an outcome
+Policy Manager self-serve, logged
+Immediate
+The test for material versus standard: run the change through impact simulation. If zero of the last 1,000 applications change decision, it is standard. If any change, it is material. That makes the tier a fact rather than an opinion.
+Emergency tightening is a fourth path, below.
+Lifecycle
+flowchart TD
+A[Change requested] --&gt; B[Policy Manager drafts version]
+B --&gt; C[Impact simulation vs last 1000 applications]
+C --&gt; D{Any decision flips?}
+D -- No --&gt; E[Tier: Standard]
+D -- Yes --&gt; F[Tier: Material]
+E --&gt; G[Submit for approval]
+F --&gt; G
+G --&gt; H{Approver review}
+H -- Reject --&gt; I[Back to draft with comments]
+I --&gt; B
+H -- Approve --&gt; J[Scheduled with effective date]
+J --&gt; K[Activate at effective date]
+K --&gt; L[Previous version marked superseded]
+L --&gt; M[Post-change monitoring 30 days]
+M --&gt; N{Behaving as modelled?}
+N -- No --&gt; O[Rollback or corrective change]
+N -- Yes --&gt; P[Close change record]
+The two states that do not exist today and matter most are
+scheduled
+and
+superseded
+. Scheduled lets a change be approved now and take effect on a date, which is how you avoid mid-day rule switches. Superseded keeps the old version readable forever instead of overwriting it.
+Version model
+The proposal, described rather than coded — implementation is a separate decision.
+A
+policy_versions
+record carries the state, not the individual rules. Rules belong to a version.
+policy_versions
+version_id        e.g. 2026.09.01
+status            DRAFT | PENDING_APPROVAL | APPROVED | ACTIVE | SUPERSEDED | REJECTED | ROLLED_BACK
+tier              MATERIAL | STANDARD | COSMETIC
+authored_by       -&gt; users (must hold policy_author)
+submitted_at
+approved_by       -&gt; users (must hold policy_approve, must differ from authored_by)
+approved_at
+effective_from    timestamptz
+effective_to      timestamptz, null while active
+rationale         text, mandatory
+regulatory_ref    text, nullable — the circular or direction that forced it
+simulation_id     -&gt; the impact run that supported approval
+Two constraints carry the control:
+approved_by &lt;&gt; authored_by
+, enforced by the database, not by the UI
+exactly one version may hold
+status = ACTIVE
+per product at any timestamp
+And the rule rows become version-scoped: a rule change writes a new rule row against a new version rather than updating the existing row. The current
+policy_rules
+table already has
+policy_version
+; what is missing is that it is not a foreign key to anything and rules are edited in place.
+Pinning decisions to policy
+The audit-critical piece. Every credit decision must record the exact policy version that produced it.
+credit_decisions
+and
+recommendations
+should carry
+policy_version_id
+written at decision time.
+policy_results
+already stores per-rule outcomes per application, which is most of the way there — but without a version pin, a rule that later changes its threshold makes the stored result uninterpretable. You can see that
+FOIR_CAP
+failed; you cannot see what the cap was that day.
+Same for the model: store
+model_version
+alongside.
+MODEL_VERSION
+is already a constant in
+onnx-inference.ts
+; it just is not persisted with the decision.
+Impact simulation
+Before approval, a change is run against recent applications in a sandbox, producing:
+Count and percentage of decisions that flip, in each direction
+The flip breakdown by decision band — approve to reject is a very different event from maybe to approve
+Affected volume by employer category and by CIBIL band
+Estimated effect on approval rate and on weighted average rate
+This is the artifact the approver actually reads. "Tighten FOIR from 50 to 45" means nothing on its own; "would have declined 34 of the last 1,000, of which 29 were Category C" is a decision.
+The infrastructure is largely there —
+scripts/run-test-cases.ts
+already runs 40 scenarios through the policy engine. Simulation is that, pointed at historical applications instead of fixtures.
+Emergency changes
+Only for tightening, never for loosening. A rule can be made stricter, or switched on, without the full notice period when there is an active fraud pattern or a regulatory instruction with immediate effect.
+Activated by Credit Head with a written reason
+Effective immediately
+Ratified by the Risk Committee within 5 working days, or it lapses automatically
+Logged and reported at the next committee meeting regardless of outcome
+Loosening always takes the full path. The asymmetry is deliberate: an over-tight rule declines good business, which is visible and recoverable; an over-loose rule writes bad loans, which surfaces months later.
+Rollback
+Because versions are immutable and superseded ones are retained, rollback is activating a prior version rather than reversing an edit. It follows the same approval path as a material change, except when reverting an emergency change within its ratification window.
+Anything already decided under the rolled-back version stays decided under it. Rollback is never retrospective — the pinned version on each decision is the record of what actually applied.
+Post-change monitoring
+For 30 days after a material change:
+Actual decision mix against what the simulation predicted
+Deviation and override rate on the affected rules — a spike means the threshold is wrong, not that officers are misbehaving
+Approval rate, and early delinquency once the vintage is old enough to read
+A change whose actual behaviour diverges materially from its simulation is a finding about the simulation, and should be raised as one.
+Records
+Every version retained indefinitely, including rejected drafts
+Change records, rationale, simulation output, and approvals kept 10 years
+Audit events for submit, approve, reject, activate, supersede, rollback
+An annual report to the Risk Committee: changes by tier, emergency changes and their ratification, rollbacks, and rules with persistently high deviation rates
+04-Model-Risk-Management.md
+Model risk
+draft for review
+Created: 16 Sep 2026
+Applies to:
+cercit-risk-v1
+(XGBoost, ONNX) and any successor
+Related:
+Policy Framework Overview
+·
+Policy Change Management
+·
+Credit Policy
+Scope
+Any analytical model whose output influences a credit decision, price, or limit. Today that is one model, plus several rule-based calculators that are deliberately excluded because they are deterministic arithmetic, not inference.
+Component
+In scope
+Why
+cercit-risk-v1
+XGBoost classifier
+Yes
+Probabilistic, trained, drifts
+risk-score-model.ts
+grade bands
+Yes
+Maps model output to a decision-relevant grade
+policy-rule-engine.ts
+No
+Deterministic rules — governed by
+Policy Change Management
+FOIR, LTV, EMI calculators
+No
+Fixed formulas
+bureau-score-interpreter.ts
+Borderline
+Rule-based today; in scope if it becomes fitted
+Model inventory
+Field
+Current value
+Model ID
+cercit-risk-v1
+Type
+XGBoost binary classifier
+Target
+30+ DPD within 12 months
+Features
+18
+Training data
+10,000 synthetic profiles generated from industry benchmarks
+AUC-ROC
+0.91
+PR-AUC
+0.61
+Brier
+0.023
+Base rates in training
+bad30 4.0%, default90 1.1%
+Serving
+ONNX via
+onnxruntime-web
+, wasm, in the browser
+Output use
+P(30+DPD) mapped to grades A–E; advisory to the officer
+Owner
+Unassigned —
+gap
+Validation
+None performed —
+gap
+Approval to deploy
+None recorded —
+gap
+Tiering
+Tier the model by consequence, and let the tier drive how much governance it attracts.
+Tier
+Definition
+This model
+Critical
+Auto-decisions without human review
+Phase 2 target
+High
+Materially shapes a human decision, or sets price
+Current — Phase 1
+Low
+Informational, no decision influence
+cercit is Phase 1: the officer decides and the model advises. That is High, not Critical. But the gap between the two is one product decision — the moment auto-approval turns on, this becomes Critical and needs independent validation before, not after.
+Findings on the current model
+Four, from reading the implementation. The first two are governance; the last two are design choices that are defensible but must be written down rather than discovered.
+The model file is publicly served.
+public/models/cercit-risk-v1.onnx
+ships as a static asset, so anyone who loads the site can download the trained model. Two consequences: the model is extractable IP, and more importantly it is probeable — a broker can run it offline and find the exact feature combination that lands grade A, then shape applications to hit it. For a Phase 1 demo on synthetic data this is acceptable and worth noting. Before real lending, scoring moves server-side.
+Inference runs on the client.
+The score is computed in the borrower-facing or officer-facing browser. Anything computed client-side can be manipulated client-side. If a score computed in the browser is ever written back and stored as the official risk score, the trust boundary is broken — the server would be accepting a number it did not compute. This needs checking before launch, and server-side scoring is the fix.
+Contributions are counterfactual, not SHAP.
+risk-score-model.ts
+produces per-feature deltas by swapping a feature to its training mean and re-running inference. That is a reasonable, cheap approximation and it is honest — but it is not Shapley, and the UI should not imply it is. True SHAP importances exist only as global values in the meta JSON. If an officer or a regulator is told "this is why the model scored the file", the method has to be stated accurately.
+The known limitation is a policy dependency, not a defect.
+A clean file with one blemish — bureau 640, nothing else wrong — still scores grade A, because in the training data such files mostly perform. The policy engine catches it with a hard floor at 650. This is the intended division of labour, and it means the model's weakness is load-bearing on a specific rule. If
+BUREAU_FLOOR
+is ever relaxed, this limitation becomes live exposure. That coupling should be recorded against both the model and the rule.
+Development standards
+Training data lineage documented: source, generation method, date, row count, base rates. For synthetic data, the benchmark assumptions have to be written down and attributed — they currently live in
+car-loan-industry-knowledge
+and
+scripts/generate-training-data.ts
+and nowhere else.
+Feature definitions with the exact transformation, and an explicit check that no feature is a proxy for a protected attribute
+Train/test split and its rationale; no leakage from target into features
+Reproducible: seed, versions, and a regenerable pipeline
+Model card per version covering intended use, out-of-scope use, performance by segment, and known failure modes
+Synthetic training data deserves its own caution. A model fitted to data generated from assumptions will reproduce those assumptions with high confidence and no external validation. AUC 0.91 against synthetic holdout says the model learned the generator, not that it predicts real defaults. That distinction must be stated wherever the metric is quoted, including in portfolio material.
+Validation
+Independent of the developer. For a team too small for a separate function, an external reviewer or a structured self-challenge with documented dissent.
+Before any version goes live:
+Conceptual soundness — do the features make credit sense, and is the target definition right
+Performance on a holdout the developer did not see
+Performance by segment: employer category, CIBIL band, ticket size, geography. A model that is strong overall and weak on Category C is a model that misprices a specific population.
+Stability — PSI on features between training and recent applications
+Calibration, not just discrimination. Grade bands are cut on absolute probability thresholds (A &lt; 1%, B &lt; 2.5%), so a mis-calibrated model puts files in the wrong band even with a good AUC. Brier 0.023 is a start; a reliability curve is the actual test.
+Benchmark against the rules-only baseline.
+computeRiskScoreLegacy
+still exists and is the natural challenger — if the model does not beat it, it is complexity without return.
+Bias testing across age, gender, and geography, given DPDP and fairness expectations
+Approval and deployment
+Model promotion follows the material-change path in
+Policy Change Management
+:
+Model owner proposes with the model card and validation report
+Impact simulation against recent applications — decision flips in each direction
+Credit Head plus CRO approve; Risk Committee notes
+Effective date scheduled;
+model_version
+pinned to every decision from that point
+Prior version retained and re-activatable
+No model version reaches production without a recorded approver, the same rule as policy.
+Ongoing monitoring
+Check
+Frequency
+Trigger
+Score distribution vs training
+Monthly
+Mean shift beyond tolerance
+Feature PSI
+Monthly
+PSI &gt; 0.2 on any feature
+Grade band mix
+Monthly
+Material shift in band proportions
+Calibration — predicted vs actual bad rate by band
+Quarterly, once vintages mature
+Actual outside predicted band range
+Discrimination — AUC on realised outcomes
+Semi-annual
+Drop below an agreed floor
+Override rate against model grade
+Monthly
+Officers systematically disagreeing is a signal about the model
+Segment performance
+Semi-annual
+Any segment materially worse
+Two of these cannot run yet and should be stated as such: calibration and realised AUC need actual repayment outcomes, which a synthetic-data Phase 1 does not have. Until real vintages exist, the model is unvalidated against reality regardless of its holdout metrics.
+Retirement
+A version is retired when a successor is approved, when monitoring breaches persist without remediation, or when the portfolio it was fitted on no longer resembles the book. Retired versions stay archived and readable — decisions made under them must remain reconstructible.
+Gaps to close, in order
+Assign a model owner — nobody is accountable today
+Record a deployment approval for
+cercit-risk-v1
+, retrospectively if need be
+Write the model card, including the synthetic-data caveat
+Pin
+model_version
+to stored decisions
+Move scoring server-side before any real customer data
+Stand up drift monitoring
+Independent validation before Phase 2 auto-decisioning
+05-Credit-Policy.md
+Credit policy
+draft for review
+Created: 16 Sep 2026
+Policy version in code: 2026.08
+Related:
+Policy Change Management
+·
+Model Risk Management
+·
+Policy Gap Register
+Why write this down
+The 18 rules in
+policy-rule-engine.ts
+are
+the credit policy. No document describes them, which means the code is the only statement of what cercit will and will not lend against. That is backwards: the document should be the policy and the code its implementation, so the two can be reconciled and a reviewer can challenge a threshold without reading TypeScript.
+This document states the policy as currently implemented, and flags where the implementation disagrees with itself.
+Product scope
+Dimension
+Phase 1
+Product
+New car loans only
+Segment
+Salaried, single applicant
+Source
+Direct leads
+Excluded
+Used vehicles, CV, 3W, top-ups, renewals, restructured, title loans, self-employed, co-applicants
+Bureau
+Mandatory — no file proceeds without one
+Anything outside this needs a policy amendment, not an exception.
+Decision bands
+Band
+CIBIL
+Outcome
+Indicative rate
+Approve
+750–900
+Auto-approve subject to all hard rules passing
+8.99%
+Maybe
+650–749
+Route to officer review
+9.90%
+Reject
+300–649
+Auto-decline
+Not offered
+Rate is then loaded by employer category — A +0.00%, B +0.40%, C +1.25%. Band caps on LTV, FOIR and tenure interact with category caps; the tighter of the two applies.
+The rule set
+Nine hard rules and nine soft. A hard failure declines the file regardless of model grade. A soft failure flags for review and can affect pricing but does not by itself decline.
+Hard rules
+Rule
+Threshold
+Rationale
+AGE_MIN
+Applicant ≥ 21
+Contractual capacity and income stability
+BUREAU_FLOOR
+Score ≥ 650
+Below this, observed default rates do not support the product. Also the backstop for a known model weakness — see below.
+FOIR_LIMIT
+Fixed obligations ≤ 50% of income
+Repayment capacity ceiling
+LTV_LIMIT
+Loan ≤ 120% of ex-showroom
+On-road funding ceiling, covering registration and insurance
+NO_SEVERE_DPD
+No 90+ DPD or write-off in 12 months
+Recent severe delinquency is the strongest single predictor
+GOVT_EMPLOYEE_CHECK
+Govt applicants need 3+ years permanent service
+Excludes contract and probationary staff whose tenure looks stable but is not
+FREE_INCOME_FLOOR
+≥ 15% of net salary remains after all EMIs including the proposed one
+FOIR alone passes thin files at low incomes; this is the absolute floor
+TENURE_CAP
+Max 84 months; up to 120 only for a govt employee on a car under Rs 12L
+Long tenures on depreciating assets go underwater
+LTV_100_SALARIED
+Above 100% of on-road needs verified salary and FOIR within limit; above 90% without verified income fails
+Caps unverified-income exposure
+Soft rules
+Rule
+Threshold
+Effect
+AGE_MAX
+≤ 65 at maturity
+Review; may shorten tenure
+BUREAU_GOOD
+≥ 700 for preferential terms
+Pricing
+FOIR_OPTIMAL
+≤ 40% for best rates
+Pricing
+NO_RECENT_DPD
+No 30/60 DPD in 6 months
+Review flag
+LOW_BOUNCES
+No bounces in statement period
+Review flag
+SALARY_REGULAR
+Salary credits in 5+ of last 6 months
+Review flag
+EMPLOYER_VERIFIED
+Employer on the verified master
+Review flag; drives category
+CC_SERVICING
+Card not serviced at minimum-due only
+Review flag — revolving behaviour predicts stress
+BUREAU_RECALIBRATED
+≥ 700 for bank-grade terms; 650–699 priced as NBFC
+Pricing, post Feb-2026 recalibration (~50 point industry drop)
+Known inconsistencies
+Three, surfaced by writing this down. Each needs a decision, not a code change made quietly.
+FOIR base is ambiguous.
+FOIR_LIMIT
+is described in code as "Fixed obligations ≤ 50% of
+gross
+income". The project specification says FOIR max 50% on
+net
+salary. These are materially different — a 50% gross FOIR is far more permissive than 50% net. Whichever is intended, both the code comment and the spec must say the same thing, and the
+FREE_INCOME_FLOOR
+rule (defined on net) should use a consistent base.
+LTV is measured on two different denominators.
+LTV_LIMIT
+caps at 120% of
+ex-showroom
+.
+LTV_100_SALARIED
+caps at 100% of
+on-road
+. Both are legitimate measures and they are not comparable. A file can pass one and fail the other in ways that are hard to reason about. The policy should state which is the primary control and what the other is doing.
+Tenure cap interacts with the band cap.
+TENURE_CAP
+allows 84 months, while
+rate_grid
+carries
+max_tenure_months
+of 96 for the Approve band and 84 for Maybe, and employer categories cap at 84 or 60. Three sources for one number. The rule should state the precedence explicitly: the tightest of rule, band, and category.
+Model interaction
+The model advises; policy decides. In practice that means:
+The model produces P(30+DPD), mapped to grades A (&lt;1%), B (&lt;2.5%), C (&lt;6%), D (&lt;15%), E (≥15%)
+A hard rule failure declines the file whatever the grade
+A grade E file passing all hard rules still goes to officer review, not auto-approve
+One coupling must be recorded rather than left implicit: the model scores a clean file with a single blemish — bureau 640, nothing else adverse — as grade A, because in the training data such files mostly perform.
+BUREAU_FLOOR
+is what catches this. That rule is therefore load-bearing on a model weakness, and cannot be relaxed without first retraining or revalidating the model. See
+Model Risk Management
+.
+Deviations and exceptions
+A deviation is a documented departure from policy for one case. It is not a policy change.
+Only
+credit_manager
+and above may approve a deviation, and never on their own case
+Every deviation records the rule deviated from, the reason, the approver, and compensating factors
+Hard rules on
+BUREAU_FLOOR
+,
+NO_SEVERE_DPD
+and
+FREE_INCOME_FLOOR
+should be non-deviable — if they need deviating regularly, the threshold is wrong and belongs in a policy change
+Deviations are reviewed monthly. A rule with a persistently high deviation rate is a standing agenda item for the Policy Manager.
+override_logs
+exists in the schema for this. It is not yet wired to a rule-level reason.
+Delegation of authority
+To be set. The schema already carries
+users.max_sanction_amount
+and
+daily_case_limit
+, and nothing enforces either. Proposed shape:
+Role
+Sanction limit
+Deviation authority
+Underwriter
+Up to their configured limit
+None
+Manager
+Higher limit
+Soft rules only
+Credit Head
+All
+Soft and non-listed hard rules
+Risk Committee
+—
+Policy change only
+Enforcement must be server-side — see
+Access Control and SoD
+.
+Review
+Annual, and on any of: an RBI change affecting credit norms, a bureau recalibration, a model version promotion, a material shift in portfolio performance, or three consecutive months of elevated deviation on any rule.
+06-KYC-Policy.md
+KYC policy
+draft for review
+Created: 16 Sep 2026
+Source research:
+Downloads/KYC Policy.md
+(Sameer, Sep 2026)
+Related:
+Policy Framework Overview
+·
+Access Control and SoD
+·
+Policy Gap Register
+Standing caveat
+cercit runs on synthetic data and is not a licensed lender. Nothing here is being applied to a real customer. The point of writing it now is that the
+shape
+of the onboarding flow has to be right — retrofitting KYC into a flow designed without it is the expensive path, and the data model decisions being made now (what gets stored, masked, retained) are hard to reverse later.
+Where the build already diverges from what a real deployment needs, that is called out rather than papered over.
+Regulatory basis
+RBI Master Direction on KYC (2016, as updated), PMLA 2002 and Rules, Aadhaar Act 2016 and UIDAI regulations, IT Act 2000 s.43A and s.72A, DPDP Act 2023. RBI requires a Board-approved KYC policy built on four elements: Customer Acceptance Policy, Risk Management, Customer Identification Procedure, and ongoing monitoring.
+Scope for Phase 1
+Individual salaried borrowers, single applicant, Indian resident, new car loan. Not covered: NRI, non-individuals, joint applicants, minors, PEPs as a served segment (they are an EDD trigger, not a product).
+Customer acceptance
+No anonymous or fictitious-name relationships
+No onboarding where identity cannot be verified against an OVD
+No onboarding where the applicant appears on a sanctions or watchlist
+Sole proprietors and self-employed are out of Phase 1 scope entirely
+Identification — what is required
+Item
+Requirement
+In cercit today
+Identity + address
+One OVD: passport, driving licence, Aadhaar (proof of possession), voter ID, NREGA job card, NPR letter
+Apply form collects Aadhaar and PAN
+Address, if OVD lacks current
+Deemed OVD — utility bill, property tax receipt, pension order, employer accommodation letter. Current proof within 3 months
+Address fields collected; no document-level proof flow
+Tax ID
+PAN, or Form 60 where unavailable
+PAN collected and validated by
+pan-validator.ts
+Live photograph
+Required in the customer file
+Not implemented
+Contact
+Mobile and email, mobile OTP-verified
+Collected; OTP verification not implemented
+Consent
+Explicit, before any Aadhaar or CKYCR use
+Not implemented
+Income documents are not a KYC requirement — they come from the credit policy. Worth keeping separate so the two do not get conflated in the document checklist.
+Onboarding methods
+Three are permitted. Phase 1 should pick one and design for the others.
+In-person.
+Originals verified, copies captured, live photo and signature taken. Fully compliant, slowest.
+Aadhaar e-KYC.
+OTP or biometric against UIDAI, with consent. Returns demographic data only. Non-face-to-face, so RBI treats the resulting account as higher risk until address is positively verified. Only masked Aadhaar may be retained.
+Video KYC (V-CIP).
+Live geo-tagged video call, PAN and OVD shown on camera, liveness check through interactive questions, session recorded and retained. Treated on par with in-person once all criteria are met.
+Recommendation for cercit: design the data model for V-CIP and Aadhaar e-KYC, since a digital-first car loan will not send people to branches. But the flow must record
+which method
+was used per customer, because the risk treatment differs. That field does not exist today.
+Risk categorisation
+Every customer gets a rating, and the rating drives re-KYC frequency and the depth of due diligence.
+Rating
+Examples
+Re-KYC
+Low
+Salaried, verified employer, local address, Aadhaar-verified
+10 years
+Medium
+Address mismatch, employer unverified, non-face-to-face onboarding
+8 years
+High
+PEP or related, adverse media, sanctions near-match, unusual transaction patterns, cash-intensive profile
+2 years
+Non-face-to-face onboarding is high-risk by default until address is positively verified. Additional controls RBI expects there: one-to-one mobile binding so no alternate number can be linked post-CIP, and first credit from a known source.
+Enhanced due diligence
+Triggered by high risk. Measures: source of funds and wealth verification, senior management approval before onboarding, mandatory PAN verification, and closer transaction monitoring. Every EDD case and its outcome is documented and auditable.
+Data handling — the part that binds the build
+This is where KYC policy and the data model meet, and where decisions made now are costly to undo.
+Aadhaar is never stored in full.
+Not the number, not an unmasked image, not in logs. Only the last four digits, or an irreversible hash. The schema gets this right —
+customers.aadhaar_last_four VARCHAR(4)
+and no full-Aadhaar column.
+Biometrics are never stored.
+UIDAI prohibits it. If biometric authentication is used, only the authentication result may be retained.
+PAN is masked in storage and display.
+Migration
+012
+encrypts PAN at rest and serves a masked form; full value is available only through
+fn_customer_pii
+, which checks the caller is an active officer and writes a
+PII_REVEAL
+audit event. That is the right shape. It is written and not yet applied.
+Document images are access-controlled and hashed.
+Store one copy, keep a hash for tamper detection, watermark "for KYC use only". Not implemented.
+Encryption.
+TLS 1.2+ in transit, AES-256 at rest, keys in a managed store with rotation. Migration
+012
+uses pgcrypto with the key in a locked-down
+app_secrets
+table — workable, though a managed key service is better before real data.
+Retention
+Data
+Period
+Basis
+KYC identification records
+5 years after relationship ends
+RBI / PMLA
+Transaction records
+5 years from transaction
+RBI / PMLA
+Video KYC recordings
+5 years after closure
+RBI MD
+Audit and access logs
+5 years
+Reconstruction
+E-KYC tokens, UIDAI responses
+Discard on completion
+UIDAI — never persist
+Anonymised analytics
+Indefinite
+Outside DPDP if irreversible
+Where tax law requires longer (often 8 years for financial records), the longer period wins. DPDP requires erasure once the purpose is served and no law mandates retention, so a retention schedule with enforced purge is required — not just a stated period. Legal holds suspend purge and are reviewed periodically so nothing is held indefinitely by default.
+None of this is implemented. There is no retention field, no purge job, and no legal-hold concept in the schema.
+Re-KYC
+Triggered by schedule (per risk rating above) or by event: address change, risk re-rating, adverse media, unusual activity, or a minor turning adult. If nothing has changed, a self-declaration suffices. If address changed, fresh proof is required. Re-rating upward requires fresh OVD for identity and address.
+Gaps for Phase 1, in priority order
+No consent capture anywhere in the apply flow — this is foundational for both Aadhaar use and DPDP
+No onboarding-method field, so risk treatment cannot differ by method
+No customer risk rating, and therefore no re-KYC schedule
+No mobile OTP verification
+No live photograph capture
+No document hash or tamper detection
+No retention schedule, purge job, or legal hold
+PII encryption written but not applied
+No sanctions or watchlist screening
+No CKYCR integration — worth designing for, since it removes most of the document collection burden
+Items 1 to 3 change the data model and should be settled before more screens are built on top of the current shape. The rest can follow.
+07-Policy-Gap-Register.md
+Gap register
+Policy and control gap register
+live register
+Created: 16 Sep 2026
+Related:
+Policy Framework Overview
+·
+Role Policy Manager
+·
+Access Control and SoD
+·
+Policy Change Management
+·
+Model Risk Management
+·
+Credit Policy
+·
+KYC Policy
+Every item here was found by reading the cercit code and schema, not from a generic checklist. Severity is judged against Phase 1 (synthetic data, portfolio build) and separately against a real deployment, because they differ sharply.
+Severity key
+P1
+— blocks credible Phase 1 completion; the control gap is visible in the product itself
+P2
+— must exist before any real customer data
+P3
+— needed for a licensed operation, not for the build
+Register</p>
+<h2></h2>
+<p>Gap
+Where
+P1/P2/P3
+Fix
+1
+Policy rules writable with no approval or audit.
+togglePolicyRule()
+does a direct UPDATE on
+is_active
+api.ts
+,
+policy-rules.tsx:115
+P1
+Route all policy writes through the workflow in
+Policy Change Management
+; revoke direct UPDATE from
+authenticated
+2
+No policy version pinned to decisions — past decisions cannot be reconstructed after a rule changes
+credit_decisions
+,
+recommendations
+P1
+Add
+policy_version_id
+and
+model_version
+, written at decision time
+3
+Rules are edited in place; no history, no rollback
+policy_rules
+P1
+Version-scoped rule rows; superseded versions retained
+4
+No
+policy_manager
+or
+credit_head
+role exists
+users.role
+,
+auth.ts
+P1
+Add both, with the permission split in
+Access Control and SoD
+5
+Role permissions are client-side only; nothing enforces them server-side
+auth.ts
+ROLE_PERMISSIONS
+P1
+Enforce in RLS and SECURITY DEFINER functions.
+fn_customer_pii
+is the pattern
+6
+RLS written but never applied — every table open to the anon key
+sql/009_rls_policies.sql
+P1
+Run it
+7
+Sanction limits not enforced.
+max_sanction_amount
+exists and nothing reads it
+users
+,
+fn_officer_decision
+P1
+Check in the decision RPC
+8
+Model deployed with no owner, no validation record, no approval
+cercit-risk-v1
+P1
+Assign owner, write the model card, record approval retrospectively
+9
+[email removed]
+bypasses authentication even when Supabase is configured
+login.tsx
+P1
+Product decision — documented backdoor or remove
+10
+No deviation register at rule level;
+override_logs
+not wired to a rule reason
+override_logs
+P2
+Capture rule deviated from, reason, approver, compensating factors
+11
+Model file publicly downloadable and inference runs client-side — model is extractable and probeable
+public/models/*.onnx
+P2
+Move scoring server-side before real data
+12
+No consent capture anywhere in the apply flow
+/apply
+P2
+Foundational for Aadhaar use and DPDP
+13
+No customer risk rating, so no re-KYC schedule can exist
+customers
+P2
+Add rating and next-review date
+14
+No onboarding-method field; risk treatment cannot differ by method
+customers
+P2
+Add method; drive risk rating from it
+15
+PII encryption written but not applied
+sql/012
+,
+sql/013
+P2
+Run after review
+16
+No retention schedule, purge job, or legal-hold concept
+schema-wide
+P2
+Retention fields plus an enforced purge
+17
+No sanctions or watchlist screening
+—
+P2
+Required before any real onboarding
+18
+No mobile OTP verification, no live photograph
+/apply
+P2
+Both are RBI CIP expectations
+19
+No document hash or tamper detection
+documents
+P2
+Store a hash per file
+20
+No MFA on any account, including privileged roles
+auth
+P2
+Enable for
+policy_manager
+,
+credit_head
+,
+admin
+at minimum
+21
+No periodic access review
+—
+P2
+Quarterly recertification; conflicting-pair report
+22
+fraud_signals
+table exists but is unused; no fraud risk policy
+fraud_signals
+P2
+Wire or remove — an empty control table reads as a control that exists
+23
+No grievance redressal mechanism
+not built
+P2
+RBI FPC requirement
+24
+No drift monitoring on the model
+—
+P2
+PSI, score distribution, calibration once vintages exist
+25
+Pricing policy undocumented though the rate grid exists
+rate_grid
+P2
+Write it; tie changes to the material-change path
+26
+Two sources of truth for pricing —
+engine.ts
+uses a 5-band mock matrix, DB has 3 bands
+engine.ts
+,
+rate_grid
+P1
+Reconcile; one of them is wrong
+27
+FOIR base ambiguous — code says gross, spec says net
+policy-rule-engine.ts
+P1
+Decide and align both
+28
+LTV measured on two denominators — 120% ex-showroom vs 100% on-road
+LTV_LIMIT
+,
+LTV_100_SALARIED
+P2
+State which is primary
+29
+Tenure cap has three sources — rule 84, band 96, category 84/60
+rule engine,
+rate_grid
+,
+employer_category_pricing
+P2
+State precedence: tightest wins
+30
+Model's known weakness is load-bearing on
+BUREAU_FLOOR
+, recorded nowhere
+—
+P2
+Record the coupling against both
+31
+Outsourcing policy absent though AWS and Supabase are material outsourcing
+—
+P3
+Register, due diligence, exit plan
+32
+No BCP/DR, IT/IS, or fraud policy documents
+—
+P3
+Required for a licensed entity
+33
+Synthetic-data caveat not stated wherever AUC 0.91 is quoted
+docs, LinkedIn, review report
+P2
+The metric measures fit to a generator, not prediction of real defaults
+Themes
+The control gaps cluster in one place.
+Items 1, 2, 3, 4, 5, 7 are all the same underlying problem: the system has no concept of
+authority
+. It knows who a user is, and it knows what they did, but it has no server-side notion of what they are allowed to do or what approval a change required. That is the Phase 1 work.
+Reconstructibility is the audit-critical one.
+Item 2 is the single gap most likely to fail a review. Everything else is a control that can be added; an unreconstructible decision is permanently unrecoverable. Any application decided before version pinning exists has no defensible record of what rules produced it.
+Three internal inconsistencies were found by writing the policy down
+— items 26, 27, 29. None was visible from the code alone; each surfaced from comparing the implementation against a plain-language statement of intent. That is the argument for the document existing.
+Sequence
+Items 26, 27 — resolve the contradictions before building governance on top of them
+Items 6, 5, 7 — apply RLS, enforce roles and limits server-side
+Items 4, 1, 3, 2 — the roles, then the change workflow, then versioning, then decision pinning
+Item 8 — model governance record
+Item 9 — decide on the demo backdoor
+Everything P2, before any real customer
+Found during the build (17 Sep 2026)
+Found while writing and testing foundation migrations 015–020 on a local Postgres. "Fixed" means fixed in code on local
+main
+; it takes effect when the migration is run in Supabase.</p>
+<h2></h2>
+<p>Gap
+Where
+Status
+34
+fn_officer_decision
+was explicitly granted to
+anon
+— anyone holding the public anon key could record approve/reject decisions without logging in
+sql/007
+Fixed in 018 (needs
+app.decide
+; anon cannot execute)
+35
+Every SECURITY DEFINER function was executable by
+PUBLIC
+by default, including
+fn_list_applications
+, which returns every applicant's name and email
+sql/004
+,
+006
+Fixed in 018/019 (permission check + execute revoked); internal pipeline steps closed to the API
+36
+Decision audit events and override logs recorded
+(SELECT id FROM users LIMIT 1)
+as the actor — the first user in the table, not the person who acted
+sql/007
+Fixed in 018
+37
+fn_submit_full_application
+accepts the CIBIL score as a caller-supplied parameter (default 750), so the assessment trusts a number the browser sends
+sql/006
+Open — Underwriting UW3 (score must come from the bureau report)
+38
+Most SECURITY DEFINER functions in 004/006 have no pinned
+search_path
+sql/004
+,
+006
+Partly fixed (submission, decision, list, PII); rest retired with the engine move (FD4)
+39
+Migration 012 would have failed on Supabase twice: on the required
+mobile
+column, and because pgcrypto lives in the
+extensions
+schema there
+sql/012
+Fixed before anyone ran it
+40
+When the database refuses a request,
+getApplications
+silently shows mock applications
+src/lib/api.ts
+Open — replaced as each module moves off mock data
+41
+src/lib/supabase-rpc.ts
+calls eight functions that do not exist; nothing imports it
+src/lib
+Open — FD6.1 cleanup
+42
+togglePolicyRule
+reported success even when row-level security changed nothing
+src/lib/api.ts
+Fixed (counts returned rows)
+Status updates to earlier items:</p>
+<h2>1</h2>
+<p>(policy rules writable) — 020 written, run when ready (it disables the Policy Rules switches until Credit control replaces them).</p>
+<h2>2, #3</h2>
+<p>(no versioning) — tables and guards in 016/017; decisions start recording the version in CC5.</p>
+<h2>5</h2>
+<p>(no server-side role checks) — 018.</p>
+<h2>6</h2>
+<p>(RLS not applied) — still open until 009 is run (FD3).</p>
+<h2>43 PII key handling (17 Sep 2026, open).</h2>
+<p>The key created by migration 012 was read back and pasted into the assistant chat window during the first run. Test data only, no customer records, so no real exposure. Before any real data is loaded: generate a fresh key, re-encrypt the stored values in one transaction, and keep the spare copy in a password manager. Rule for the build: secrets are never pasted into chat, email, or any file inside the public repository.
+00-REVIEW-NOTES.md
+Hermes drafts — review
+Run overnight 16–17 Sep 2026 through
+hermes -z
+(free model). Seven drafts, about seven minutes of model time in total. Claude did a first-pass check the same night; the verdicts below are from that check, not a full review.
+Draft
+Size
+First-pass verdict
+What to do
+H1 Admin Field Tooltips
+229 tooltips
+Usable.
+Covers every field in the register, no invented numbers
+Light edit during T1.12
+H2 Lending Glossary
+45 terms
+Was wrong, now corrected.
+Hermes misdefined 11 terms (AUA/KUA, KIN, RLS, PSI, blind index, cooling-off, CTR, LSP, OVD, UCIC, effective dating) and claimed cercit already does things it does not. Claude rewrote it
+Use the corrected version; check the one remaining
+verify
+H3 SOP Policy Change
+~6 KB
+Mostly faithful.
+One inversion: says the Credit Head "notes" material changes — the policy says the Credit Head approves and the Risk Committee notes
+Fix that line, then review in T1.6
+H5 RBAC Test Cases
+30 negative + 10 positive
+Good.
+Stays close to the access-control policy. N11/N12 overlap; N26 is not testable as written
+Merge N11/N12, rewrite N26, then build as T1.19
+H6 Admin Console User Stories
+29 stories
+Thin.
+Asked for 35–45 with 3–5 criteria each; got 29 with one compressed Given/When/Then each. The "mover" story is mislabelled as a suspension
+Expand acceptance criteria before loading into Jira
+H7 SOP KYC
+~4.6 KB
+Faithful.
+Every number matches the KYC policy (3 months, 2/8/10 years)
+Review during T2.4
+H8 P1 Policy Drafts
+4 policies
+Usable.
+One invented number: "post-release verification within 24 hours" in the release-control policy — not from any source
+Decide the number or remove it; review in T1.21
+Pattern worth noting
+Where Hermes was handed a source document (H3, H5, H7), it stayed close to it. Where it was asked to write from general knowledge (H2), it produced confident, wrong definitions. That matches your routing guide: give free models the facts, let them do the writing, and have Claude check anything they state on their own.</p>
+</div>
+</article>
+<section class="more">
+<h2>Linked notes</h2><ul><li><a href="../cercit-policy-framework-overview/">Cercit policy framework overview</a></li><li><a href="../platform-architecture-for-cercit-lending-platform/">Platform architecture for cercit lending platform</a></li></ul><h2>More on cercit</h2><ul><li><a href="../access-control-and-segregation-of-duties/">Access control and segregation of duties</a></li><li><a href="../ai-powered-credit-appraisal-system-for-new-vehicle-finance/">AI-powered credit appraisal system for new vehicle finance</a></li><li><a href="../cercit-core-rule-ai-assists-appraisal-policy-decides-humans-handle/">Cercit core rule: AI assists appraisal, policy decides, humans handle exceptions</a></li><li><a href="../cercit-phase-1-kyc-policy/">Cercit phase 1 KYC policy</a></li><li><a href="../credit-policy-for-cercit-phase-1/">Credit policy for cercit Phase 1</a></li><li><a href="../kyc-norms-in-india/">KYC norms in India</a></li><li><a href="../lending-and-compliance-glossary/">Lending and compliance glossary</a></li><li><a href="../model-risk-management-for-cercit-risk-v1/">Model risk management for cercit-risk-v1</a></li></ul>
+<a class="back" href="../../#b199ebed">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>

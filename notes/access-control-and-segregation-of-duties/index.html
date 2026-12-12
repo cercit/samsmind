@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access control and segregation of duties | SamsMind notes</title>
+<meta name="description" content="Access control and segregation of duties outlines current flaws, a six‑role model, permission matrix, enforcement steps, conflicting duties, and review…">
+<meta name="author" content="Sameer Mittimani">
+<link rel="canonical" href="https://samsm.vercel.app/samsmind/notes/access-control-and-segregation-of-duties/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SamsMind">
+<meta property="og:title" content="Access control and segregation of duties">
+<meta property="og:description" content="Access control and segregation of duties outlines current flaws, a six‑role model, permission matrix, enforcement steps, conflicting duties, and review…">
+<meta property="og:url" content="https://samsm.vercel.app/samsmind/notes/access-control-and-segregation-of-duties/">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/samsmind.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://samsm.vercel.app/samsmind/notes/access-control-and-segregation-of-duties/#article","headline":"Access control and segregation of duties","description":"Access control and segregation of duties outlines current flaws, a six‑role model, permission matrix, enforcement steps, conflicting duties, and review…","url":"https://samsm.vercel.app/samsmind/notes/access-control-and-segregation-of-duties/","mainEntityOfPage":"https://samsm.vercel.app/samsmind/notes/access-control-and-segregation-of-duties/","inLanguage":"en","image":"https://samsm.vercel.app/assets/images/samsmind.jpg","articleSection":"cercit","keywords":"access-control, segregation-of-duties, role-policy, rls-policies, policy-manager, credit-head","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/samsmind/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"SamsMind","item":"https://samsm.vercel.app/samsmind/"},{"@type":"ListItem","position":3,"name":"Access control and segregation of duties","item":"https://samsm.vercel.app/samsmind/notes/access-control-and-segregation-of-duties/"}]}]}</script>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--text:#1f2328;--muted:#545c66;--line:#e3e1da;--accent:#2f5f9e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--text:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+nav.crumbs a,a{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 8px}
+.byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 22px}
+.body{overflow-wrap:anywhere}
+.body table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92rem;margin:12px 0}
+.body td,.body th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.body pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.88rem}
+.body blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+.body img{max-width:100%;height:auto}
+section.more{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+section.more h2{font-size:1.1rem;margin:0 0 8px}
+section.more ul{padding-left:20px;margin:0 0 16px}
+section.more li{margin:6px 0}
+.back{display:inline-block;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+@media (max-width:600px){body{font-size:16px}.wrap{padding:14px 16px 48px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://samsm.vercel.app/">Home</a> › <a href="../../">SamsMind</a> › cercit</nav>
+<article>
+<h1>Access control and segregation of duties</h1>
+<p class="byline">By <a href="https://samsm.vercel.app/" rel="author">Sameer Mittimani</a> · cercit · access-control, segregation-of-duties, role-policy, rls-policies, policy-manager, credit-head</p>
+<p class="summary">Access control and segregation of duties outlines current flaws, a six‑role model, permission matrix, enforcement steps, conflicting duties, and review processes.</p>
+
+<div class="body">
+<h2>Access control and segregation of duties</h2>
+<p>Status: draft for review
+Created: 16 Sep 2026
+Related: [[00-Policy-Framework-Overview]] · [[01-Role-Policy-Manager]] · [[07-Policy-Gap-Register]]</p>
+<hr />
+<h3>Current state</h3>
+<p>Three findings from reading the code, not from theory.</p>
+<p><strong>Permissions are advisory.</strong> <code>ROLE_PERMISSIONS</code> and <code>hasPermission()</code> in <code>src/lib/auth.ts</code> are client-side objects. Nothing on the server consults them. Any caller holding the anon key and a session can reach any PostgREST endpoint the RLS policies allow, regardless of what role the UI thinks they have. The UI hides buttons; it does not withhold capability.</p>
+<p><strong>RLS is written but not applied.</strong> <code>sql/009_rls_policies.sql</code> exists and is thorough. It has never been run. Until it is, row-level security is off across every table.</p>
+<p><strong>Roles are coarse.</strong> Four roles — <code>admin</code>, <code>credit_officer</code>, <code>reviewer</code>, <code>viewer</code> — and <code>admin</code> carries everything including <code>manage_users</code> and, implicitly, policy write. There is no role that can author policy without also being able to decision cases, and no role that can approve a policy change as a distinct act.</p>
+<h3>Target role model</h3>
+<p>Six roles. The two new ones are <code>policy_manager</code> and <code>credit_head</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Real-world designation</th>
+<th>Core purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>credit_officer</code></td>
+<td>Underwriter</td>
+<td>Decision cases within a sanction limit</td>
+</tr>
+<tr>
+<td><code>credit_manager</code></td>
+<td>Manager</td>
+<td>Decision above officer limit; case-level override and deviation</td>
+</tr>
+<tr>
+<td><code>credit_head</code></td>
+<td>Credit Head</td>
+<td>Approve policy changes, rate grid, model promotion; high-value sanction</td>
+</tr>
+<tr>
+<td><code>policy_manager</code></td>
+<td>Policy Manager</td>
+<td>Author policy, rules, pricing parameters. No case decisions</td>
+</tr>
+<tr>
+<td><code>compliance</code></td>
+<td>Compliance / Audit</td>
+<td>Read everything including PII and audit; change nothing</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>System Admin</td>
+<td>Users, roles, configuration. No policy write, no case decisions</td>
+</tr>
+</tbody>
+</table>
+<p>Splitting <code>admin</code> matters. A single super-role that can both create users and change credit rules can grant itself whatever it needs and erase the distinction the rest of this document depends on.</p>
+<h3>Permission matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th style="text-align: center;">officer</th>
+<th style="text-align: center;">manager</th>
+<th style="text-align: center;">head</th>
+<th style="text-align: center;">policy_mgr</th>
+<th style="text-align: center;">compliance</th>
+<th style="text-align: center;">admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>view_assigned</code></td>
+<td style="text-align: center;">own</td>
+<td style="text-align: center;">team</td>
+<td style="text-align: center;">all</td>
+<td style="text-align: center;">aggregate</td>
+<td style="text-align: center;">all</td>
+<td style="text-align: center;">none</td>
+</tr>
+<tr>
+<td><code>create</code> (application)</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>evaluate</code> (run assessment)</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>approve</code> / <code>decline</code></td>
+<td style="text-align: center;">≤ limit</td>
+<td style="text-align: center;">≤ limit</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;"><strong>no</strong></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>override</code> (case deviation)</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;"><strong>no</strong></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>policy_author</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;"><strong>yes</strong></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>policy_approve</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;"><strong>yes</strong></td>
+<td style="text-align: center;"><strong>no</strong></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>policy_simulate</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>rate_grid_author</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>model_propose</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>model_approve</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes (+CRO)</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>reveal_pii</code></td>
+<td style="text-align: center;">own cases</td>
+<td style="text-align: center;">team</td>
+<td style="text-align: center;">all</td>
+<td style="text-align: center;"><strong>no</strong></td>
+<td style="text-align: center;">all</td>
+<td style="text-align: center;"><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>view_reports</code></td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><code>audit</code> (read trail)</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr>
+<td><code>manage_users</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+</tr>
+</tbody>
+</table>
+<p>Two cells deserve comment. <code>admin</code> has no <code>reveal_pii</code> — a system administrator has no business reason to see a borrower's PAN, and denying it removes a standing risk. And <code>policy_manager</code> has no <code>reveal_pii</code> for the reason in [[01-Role-Policy-Manager]]: the role works on parameters, never on named borrowers.</p>
+<h3>Enforcement, in order of dependence</h3>
+<p>Client-side checks stay — they make the UI coherent — but they stop being the control.</p>
+<ol>
+<li><strong>Apply RLS.</strong> Run <code>009_rls_policies.sql</code>. Nothing below matters until this is done, because without it every table is open to the anon key.</li>
+<li><strong>Put role checks inside SECURITY DEFINER functions.</strong> <code>fn_officer_decision</code>, <code>fn_customer_pii</code>, and any future <code>fn_policy_*</code> should read the caller's role from <code>users</code> via <code>auth.uid()</code> and raise on mismatch. <code>fn_customer_pii</code> already does this — it is the pattern to copy.</li>
+<li><strong>Enforce sanction limits server-side.</strong> <code>users.max_sanction_amount</code> exists in the schema. Nothing checks it. An officer decisioning a case above their limit should be rejected by the database, not by a disabled button.</li>
+<li><strong>Make policy writes go through an RPC.</strong> Revoke direct UPDATE on <code>policy_rules</code> and <code>rate_grid</code> from <code>authenticated</code>. All changes route through the workflow in [[03-Policy-Change-Management]].</li>
+<li><strong>Log every privileged act.</strong> Decisions, overrides, PII reveals, policy changes, role changes. <code>audit_events</code> already exists and takes <code>actor_id</code> and <code>actor_type</code>.</li>
+</ol>
+<h3>Conflicting duty pairs</h3>
+<p>Combinations that must never sit with one person. Worth checking as a query against <code>users</code> periodically, not just asserting here.</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author policy + approve policy</td>
+<td>Removes the second pair of eyes entirely</td>
+</tr>
+<tr>
+<td>Author policy + decision cases</td>
+<td>Lets a rule be shaped around a specific borrower</td>
+</tr>
+<tr>
+<td>Decision a case + approve the same case's override</td>
+<td>Self-approval of one's own deviation</td>
+</tr>
+<tr>
+<td>Manage users + any policy or decision right</td>
+<td>Can self-grant the rights needed to do either</td>
+</tr>
+<tr>
+<td>Operate the system + audit it</td>
+<td>Cannot review one's own trail</td>
+</tr>
+</tbody>
+</table>
+<h3>Access review</h3>
+<ul>
+<li>Quarterly: every active user's role, against their actual job. Recertified by the role owner, not by the user.</li>
+<li>On exit or transfer: revoke same day. A transferred employee accumulating a second role is the most common way these matrices quietly break.</li>
+<li>Semi-annual: a report of anyone holding a conflicting pair above. Should return zero rows.</li>
+<li>Annual: review of <code>max_sanction_amount</code> and <code>daily_case_limit</code> per officer.</li>
+<li>Every privileged account gets MFA. This includes <code>policy_manager</code> and <code>credit_head</code>.</li>
+</ul>
+<h3>Known gaps to close</h3>
+<p>These are tracked with owners in [[07-Policy-Gap-Register]].</p>
+<ul>
+<li>RLS not applied</li>
+<li>No server-side role enforcement</li>
+<li>Sanction limits unenforced</li>
+<li><code>[email removed]</code> bypasses authentication even when Supabase is configured</li>
+<li>No <code>policy_manager</code> or <code>credit_head</code> role exists yet</li>
+<li>No periodic access review process</li>
+<li>No MFA on any account</li>
+</ul>
+</div>
+</article>
+<section class="more">
+<h2>More on cercit</h2><ul><li><a href="../ai-powered-credit-appraisal-system-for-new-vehicle-finance/">AI-powered credit appraisal system for new vehicle finance</a></li><li><a href="../cercit-core-rule-ai-assists-appraisal-policy-decides-humans-handle/">Cercit core rule: AI assists appraisal, policy decides, humans handle exceptions</a></li><li><a href="../cercit-lending-platform-blueprint/">Cercit lending platform blueprint</a></li><li><a href="../cercit-phase-1-kyc-policy/">Cercit phase 1 KYC policy</a></li><li><a href="../cercit-policy-framework-overview/">Cercit policy framework overview</a></li><li><a href="../credit-policy-for-cercit-phase-1/">Credit policy for cercit Phase 1</a></li><li><a href="../kyc-norms-in-india/">KYC norms in India</a></li><li><a href="../lending-and-compliance-glossary/">Lending and compliance glossary</a></li></ul>
+<a class="back" href="../../#31c8e136">See this note on the SamsMind map</a>
+</section>
+</div>
+</body>
+</html>
