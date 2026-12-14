@@ -1,7 +1,8 @@
-# SamsMind, public notes
+# SamsMind, public notes (retired)
 
-A read-only slice of my second brain: 47 notes I chose to share, shown as a map. Each dot is a note and lines join related notes. Hover to preview, click to read, or search.
+This was a read-only map of 47 notes I chose to share from a notes app I built for myself. I retired the app and the map in December 2026, and this repo is archived.
 
-Live: https://samsm.vercel.app/samsmind/
+The part that stayed is Ask Sameer, the chatbot on my website that answers questions about my work from my public notes.
 
-The app itself (capture, sorting, linking and Ask) runs on my laptop and is not public. Only notes I approved and marked shareable are here.
+- How it works: https://samsm.vercel.app/projects/samsmind.html
+- Try it: the chat button on https://samsm.vercel.app/
