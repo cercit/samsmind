@@ -30,6 +30,11 @@
       "permanent": true
     },
     {
+      "source": "/:path*/",
+      "destination": "https://samsm.vercel.app/projects/samsmind.html",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://samsm.vercel.app/projects/samsmind.html",
       "permanent": true
